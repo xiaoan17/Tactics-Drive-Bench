@@ -60,8 +60,6 @@ def main():
     specs = [
         ("log_reference", "log", dict(name="Human Log Reference", family="Reference", kind="human_log"), "参考轨迹（非参赛）"),
         ("textdrive-v021", "text", dict(name="TextDrive (v0.2.1)", family="TextDrive", kind="local_llm"), "本文模型 v0.2.1 组合配置"),
-        ("riskplan-v021", "risk", dict(name="RiskPlan (v0.2.1)", family="RiskPlan", kind="local_nn"), "稠密候选风险规划 v0.2.1"),
-        ("gameformer-v021", "game", dict(name="GameFormer (v0.2.1)", family="GameFormer", kind="local_nn"), "博弈规划基线 v0.2.1"),
     ]
     for run_id, arm, model, label in specs:
         t0 = time.time()
@@ -100,7 +98,7 @@ def main():
         print(f"  ({time.time()-t0:.1f}s)")
 
     # Rule baselines under the exact C2 closed-loop executor
-    for key, label in [("cv", "匀速外推 CV (C2 跟踪)"), ("follow", "沿线跟随 Follow (C2 跟踪)"), ("stop", "静止停车 Stop (C2 跟踪)")]:
+    for key, label in [("cv", "匀速外推 CV (C2 跟踪)")]: 
         eps, traces = [], {}
         for k in pack.scenes:
             z, calls = run_closed_loop(pack, k, POLICIES[key], filter_traffic=True)

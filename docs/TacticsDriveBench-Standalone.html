@@ -204,9 +204,10 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
       </label>
       <label>参与绘图的方法范围
         <select id="scopeSel">
-          <option value="llm_api">仅云端 LLM API 模型</option>
-          <option value="llm_all">全部 LLM（含本地 LLM，本地 API 费用为 $0）</option>
-          <option value="all">全部非参考方法（含本地规划器与规则基线）</option>
+          <option value="llm_api">云端 LLM API 模型</option>
+          <option value="llm_all">全部 LLM（云端 + 本地 TextDrive）</option>
+          <option value="with_cv">LLM 模型 + CV 基线</option>
+          <option value="all">全部条目（LLM + CV + 实测 Log 参考）</option>
         </select>
       </label>
     </div>
@@ -235,11 +236,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
       <input type="search" id="searchInput" placeholder="搜索模型名称、配置或 family…" class="search">
       <select id="kindFilter">
         <option value="all">全部类别</option>
-        <option value="llm_api">仅云端 LLM API</option>
-        <option value="local">本地模型（非规则）</option>
-        <option value="rule">规则基线</option>
+        <option value="llm_api">云端 LLM API</option>
+        <option value="local_llm">本地 LLM（TextDrive）</option>
+        <option value="cv">CV 匀速基线</option>
       </select>
-      <label class="chk"><input type="checkbox" id="showRefChk"> 显示实测参考轨迹 (Human Log)</label>
+      <label class="chk"><input type="checkbox" id="showRefChk" checked> 显示实测参考轨迹 (Human Log)</label>
       <button class="btn btn-small" id="downloadJsonBtn" type="button">下载当前榜单 JSON</button>
     </div>
     <div class="table-wrap">
@@ -524,367 +525,6 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
     {
       "schema_version": "1.0",
       "track": "hurong-20s-v0.2.1",
-      "run_id": "gameformer-v021",
-      "model": {
-        "name": "GameFormer (v0.2.1)",
-        "family": "GameFormer",
-        "kind": "local_nn"
-      },
-      "config": {
-        "label": "GameFormer (v0.2.1)",
-        "protocol_group": "v0.2.1_C2_combined",
-        "tracker": "C2KinematicSmoothTracker",
-        "replan_period_s": 0.5,
-        "horizon_s": 20.0,
-        "reanalyzed_from_main_session": true
-      },
-      "cost": {
-        "basis": "zero_api_local",
-        "total_usd": 0.0,
-        "currency": "USD",
-        "requests": 0,
-        "usage": null,
-        "pricing": null
-      },
-      "metrics": {
-        "cls": 0.0,
-        "nc": 52.529411764705884,
-        "no": 135.76470588235293,
-        "ds": 34.96053277371818,
-        "jerk": 2.708231587696444,
-        "cmin": 0.9595763256534788,
-        "ttc": 0.19206684976813923,
-        "speed": 1.957794594251106,
-        "stop": 6.858823529411765,
-        "collision_rate": 0.7058823529411765,
-        "off_corridor_rate": 1.0,
-        "collision_free_rate": 0.2941176470588235,
-        "event_free_rate": 0.0,
-        "completed_rate": 0.0,
-        "clean_completed_rate": 0.0,
-        "n": 17,
-        "windows_3s_cls": 6.492318323686821,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "cohorts": {
-        "permitted": {
-          "cls": 0.0,
-          "nc": 52.529411764705884,
-          "no": 135.76470588235293,
-          "ds": 34.96053277371817,
-          "jerk": 2.7082315876964445,
-          "cmin": 0.9595763256534791,
-          "ttc": 0.1920668497681392,
-          "speed": 1.957794594251106,
-          "stop": 6.858823529411765,
-          "collision_rate": 0.7058823529411765,
-          "off_corridor_rate": 1.0,
-          "collision_free_rate": 0.2941176470588235,
-          "event_free_rate": 0.0,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 17,
-          "windows_3s_cls": 6.492318323686821,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "core": {
-          "cls": 0.0,
-          "nc": 61.0,
-          "no": 111.28571428571429,
-          "ds": 26.62673732396231,
-          "jerk": 3.26946543129799,
-          "cmin": 0.08608542723278989,
-          "ttc": 0.021894577101492035,
-          "speed": 1.3850415383985926,
-          "stop": 7.442857142857143,
-          "collision_rate": 0.8571428571428571,
-          "off_corridor_rate": 1.0,
-          "collision_free_rate": 0.1428571428571429,
-          "event_free_rate": 0.0,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 7,
-          "windows_3s_cls": 7.861782302139462,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_in_run": {
-          "cls": 0.0,
-          "nc": 55.0,
-          "no": 137.6315789473684,
-          "ds": 36.42820163805937,
-          "jerk": 2.752712889758642,
-          "cmin": 0.8585682913741655,
-          "ttc": 0.17184928663465085,
-          "speed": 1.9299025048363994,
-          "stop": 7.421052631578949,
-          "collision_rate": 0.7368421052631579,
-          "off_corridor_rate": 1.0,
-          "collision_free_rate": 0.26315789473684215,
-          "event_free_rate": 0.0,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 19,
-          "windows_3s_cls": 5.808916394877682,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_19": {
-          "cls": 0.0,
-          "nc": 55.0,
-          "no": 137.6315789473684,
-          "ds": 36.42820163805937,
-          "jerk": 2.752712889758642,
-          "cmin": 0.8585682913741655,
-          "ttc": 0.17184928663465085,
-          "speed": 1.9299025048363994,
-          "stop": 7.421052631578949,
-          "collision_rate": 0.7368421052631579,
-          "off_corridor_rate": 1.0,
-          "collision_free_rate": 0.26315789473684215,
-          "event_free_rate": 0.0,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 19,
-          "windows_3s_cls": 5.808916394877682,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        }
-      },
-      "episodes_file": "episodes.jsonl",
-      "traces_file": "traces.json.gz",
-      "source": {
-        "kind": "imported_verified_run",
-        "reference_only": false,
-        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
-      },
-      "verification": {
-        "status": "verified",
-        "trace_replay_checked": true,
-        "scenes_present": 19,
-        "leaderboard_eligible": true,
-        "missing_permitted_scenes": [],
-        "episodes_sha256": "6f94c35b51bfd87b9fd414cf97b5f6c975b71d4b40fa8b51a5cb1a0ec3db11ca"
-      },
-      "leaderboard_metrics": {
-        "cls": 0.0,
-        "nc": 52.529411764705884,
-        "no": 135.76470588235293,
-        "ds": 34.96053277371817,
-        "jerk": 2.7082315876964445,
-        "cmin": 0.9595763256534791,
-        "ttc": 0.1920668497681392,
-        "speed": 1.957794594251106,
-        "stop": 6.858823529411765,
-        "collision_rate": 0.7058823529411765,
-        "off_corridor_rate": 1.0,
-        "collision_free_rate": 0.2941176470588235,
-        "event_free_rate": 0.0,
-        "completed_rate": 0.0,
-        "clean_completed_rate": 0.0,
-        "n": 17,
-        "windows_3s_cls": 6.492318323686821,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "episodes_compact": [
-        {
-          "scene": "C3_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 132.00913972991066,
-          "jerk": 2.421709181869641,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C3_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 24.54594555937804,
-          "jerk": 1.8025517093675796,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 48.571604403213485,
-          "jerk": 1.3400014959316793,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_S",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 46.1164635395013,
-          "jerk": 1.848377476045746,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 42.96905493769769,
-          "jerk": 2.281598508018389,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_S",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 36.81856954758946,
-          "jerk": 2.4661754175977735,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 87.5590171326213,
-          "jerk": 2.0967401729224435,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 17.686740497455986,
-          "jerk": 2.562499955558621,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 20.59916437170864,
-          "jerk": 2.8502246286525974,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 20.61523457043762,
-          "jerk": 1.686054948166159,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 69.43807892973165,
-          "jerk": 1.7296828829502338,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 25.326363371388794,
-          "jerk": 2.544057617189535,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 23.53613942159312,
-          "jerk": 2.4711822233487273,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 10.247756837297828,
-          "jerk": 4.1648677416522055,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 14.547840569933243,
-          "jerk": 5.194959222708183,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 28.894806712938717,
-          "jerk": 3.577506321700275,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 13.1179497747884,
-          "jerk": 5.079467886516183,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 12.238302312811044,
-          "jerk": 2.8581113289557054,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 17.297658903131193,
-          "jerk": 3.3257761862625226,
-          "completed": 0,
-          "completed_s": null
-        }
-      ]
-    },
-    {
-      "schema_version": "1.0",
-      "track": "hurong-20s-v0.2.1",
       "run_id": "llm-deepseek-flash-none",
       "model": {
         "name": "DeepSeek V4.1 Flash",
@@ -951,9 +591,9 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -972,7 +612,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 44.857142857142854,
           "no": 100.42857142857143,
           "ds": 57.053357842123695,
-          "jerk": 6.7703720013421655,
+          "jerk": 6.770372001342166,
           "cmin": 3.6522587873009265,
           "ttc": 0.988940135097671,
           "speed": 3.235229913086948,
@@ -993,9 +633,9 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -1048,9 +688,9 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "nc": 47.294117647058826,
         "no": 68.3529411764706,
         "ds": 84.96460679923678,
-        "jerk": 5.484628923512919,
+        "jerk": 5.48462892351292,
         "cmin": 1.878004023854118,
-        "ttc": 0.4450293796073846,
+        "ttc": 0.44502937960738465,
         "speed": 4.492896554518643,
         "stop": 0.4176470588235294,
         "collision_rate": 0.7647058823529411,
@@ -1309,7 +949,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -1327,11 +967,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 68.0,
           "no": 48.0,
           "ds": 63.92668540867929,
-          "jerk": 2.863141954185576,
+          "jerk": 2.8631419541855765,
           "cmin": 0.08472570116336091,
           "ttc": 0.17234004759906457,
           "speed": 3.182295528279883,
-          "stop": 2.6000000000000005,
+          "stop": 2.6,
           "collision_rate": 0.8571428571428571,
           "off_corridor_rate": 0.5714285714285714,
           "collision_free_rate": 0.1428571428571429,
@@ -1339,7 +979,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.0,
           "n": 7,
-          "windows_3s_cls": 27.772530597845286,
+          "windows_3s_cls": 27.772530597845293,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -1351,7 +991,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -1406,7 +1046,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "jerk": 2.613829881296374,
         "cmin": 0.03840719797622594,
         "ttc": 0.0717797250970589,
-        "speed": 4.6434035141378125,
+        "speed": 4.643403514137813,
         "stop": 1.6294117647058826,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.5294117647058824,
@@ -1661,11 +1301,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -1682,7 +1322,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 77.71428571428571,
           "no": 1.7142857142857142,
           "ds": 58.57346718370208,
-          "jerk": 2.807154639106574,
+          "jerk": 2.8071546391065736,
           "cmin": 0.18385205277535407,
           "ttc": 0.19023858150160722,
           "speed": 2.9394490918119973,
@@ -1703,11 +1343,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -1758,11 +1398,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "nc": 56.588235294117645,
         "no": 4.411764705882353,
         "ds": 83.16651760768309,
-        "jerk": 2.5460380867247703,
+        "jerk": 2.54603808672477,
         "cmin": 0.0757037864369105,
         "ttc": 0.07833353355948533,
-        "speed": 4.171558165042824,
-        "stop": 0.13529411764705881,
+        "speed": 4.171558165042822,
+        "stop": 0.13529411764705884,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.29411764705882354,
         "collision_free_rate": 0.11764705882352944,
@@ -1999,10 +1639,10 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 15.647058823529411,
           "no": 16.823529411764707,
           "ds": 144.2582976921505,
-          "jerk": 51.29246584130233,
+          "jerk": 51.292465841302324,
           "cmin": 0.34240734156474806,
           "ttc": 0.10089620814868869,
-          "speed": 7.255247261371738,
+          "speed": 7.255247261371737,
           "stop": 0.0,
           "collision_rate": 0.5882352941176471,
           "off_corridor_rate": 0.47058823529411764,
@@ -2011,7 +1651,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 1.0,
           "clean_completed_rate": 0.17647058823529413,
           "n": 17,
-          "windows_3s_cls": 50.60012413760237,
+          "windows_3s_cls": 50.600124137602364,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -2020,10 +1660,10 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "nc": 1.2857142857142858,
           "no": 6.285714285714286,
           "ds": 129.70043331877497,
-          "jerk": 41.485789888972526,
-          "cmin": 0.4219363005536571,
+          "jerk": 41.48578988897253,
+          "cmin": 0.42193630055365705,
           "ttc": 0.21145814502635532,
-          "speed": 6.4545201313058715,
+          "speed": 6.454520131305871,
           "stop": 0.0,
           "collision_rate": 0.14285714285714285,
           "off_corridor_rate": 0.42857142857142855,
@@ -2040,8 +1680,8 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -2061,8 +1701,8 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -2099,10 +1739,10 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "nc": 15.647058823529411,
         "no": 16.823529411764707,
         "ds": 144.2582976921505,
-        "jerk": 51.29246584130233,
+        "jerk": 51.292465841302324,
         "cmin": 0.34240734156474806,
         "ttc": 0.10089620814868869,
-        "speed": 7.255247261371738,
+        "speed": 7.255247261371737,
         "stop": 0.0,
         "collision_rate": 0.5882352941176471,
         "off_corridor_rate": 0.47058823529411764,
@@ -2111,7 +1751,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "completed_rate": 1.0,
         "clean_completed_rate": 0.17647058823529413,
         "n": 17,
-        "windows_3s_cls": 50.60012413760237,
+        "windows_3s_cls": 50.600124137602364,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -2311,367 +1951,6 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
     {
       "schema_version": "1.0",
       "track": "hurong-20s-v0.2.1",
-      "run_id": "riskplan-v021",
-      "model": {
-        "name": "RiskPlan (v0.2.1)",
-        "family": "RiskPlan",
-        "kind": "local_nn"
-      },
-      "config": {
-        "label": "RiskPlan (v0.2.1)",
-        "protocol_group": "v0.2.1_C2_combined",
-        "tracker": "C2KinematicSmoothTracker",
-        "replan_period_s": 0.5,
-        "horizon_s": 20.0,
-        "reanalyzed_from_main_session": true
-      },
-      "cost": {
-        "basis": "zero_api_local",
-        "total_usd": 0.0,
-        "currency": "USD",
-        "requests": 0,
-        "usage": null,
-        "pricing": null
-      },
-      "metrics": {
-        "cls": 5.387844523657874,
-        "nc": 46.411764705882355,
-        "no": 61.588235294117645,
-        "ds": 50.74644485315357,
-        "jerk": 0.8991364376592265,
-        "cmin": 0.844892913775875,
-        "ttc": 0.17470936983069993,
-        "speed": 2.5830531152074165,
-        "stop": 11.0,
-        "collision_rate": 0.8235294117647058,
-        "off_corridor_rate": 0.4117647058823529,
-        "collision_free_rate": 0.17647058823529416,
-        "event_free_rate": 0.058823529411764705,
-        "completed_rate": 0.11764705882352941,
-        "clean_completed_rate": 0.058823529411764705,
-        "n": 17,
-        "windows_3s_cls": 30.82602317918685,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "cohorts": {
-        "permitted": {
-          "cls": 5.387844523657874,
-          "nc": 46.411764705882355,
-          "no": 61.588235294117645,
-          "ds": 50.74644485315357,
-          "jerk": 0.8991364376592264,
-          "cmin": 0.8448929137758752,
-          "ttc": 0.17470936983069996,
-          "speed": 2.5830531152074165,
-          "stop": 11.000000000000002,
-          "collision_rate": 0.8235294117647058,
-          "off_corridor_rate": 0.4117647058823529,
-          "collision_free_rate": 0.17647058823529416,
-          "event_free_rate": 0.058823529411764705,
-          "completed_rate": 0.11764705882352941,
-          "clean_completed_rate": 0.058823529411764705,
-          "n": 17,
-          "windows_3s_cls": 30.82602317918685,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "core": {
-          "cls": 13.084765271740551,
-          "nc": 54.42857142857143,
-          "no": 61.857142857142854,
-          "ds": 58.523057505396366,
-          "jerk": 0.8682449867774842,
-          "cmin": 1.8986900722681361,
-          "ttc": 0.4125312328689551,
-          "speed": 2.9782423750721763,
-          "stop": 9.442857142857145,
-          "collision_rate": 0.7142857142857143,
-          "off_corridor_rate": 0.42857142857142855,
-          "collision_free_rate": 0.2857142857142857,
-          "event_free_rate": 0.14285714285714285,
-          "completed_rate": 0.2857142857142857,
-          "clean_completed_rate": 0.14285714285714285,
-          "n": 7,
-          "windows_3s_cls": 38.341397308020866,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_in_run": {
-          "cls": 4.820702994851782,
-          "nc": 47.473684210526315,
-          "no": 74.94736842105263,
-          "ds": 47.67067611711041,
-          "jerk": 0.8527200329374538,
-          "cmin": 0.7559568175889408,
-          "ttc": 0.156318909848521,
-          "speed": 2.4228904977565255,
-          "stop": 11.600000000000001,
-          "collision_rate": 0.8421052631578947,
-          "off_corridor_rate": 0.47368421052631576,
-          "collision_free_rate": 0.1578947368421053,
-          "event_free_rate": 0.05263157894736842,
-          "completed_rate": 0.10526315789473684,
-          "clean_completed_rate": 0.05263157894736842,
-          "n": 19,
-          "windows_3s_cls": 27.581178634009287,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_19": {
-          "cls": 4.820702994851782,
-          "nc": 47.473684210526315,
-          "no": 74.94736842105263,
-          "ds": 47.67067611711041,
-          "jerk": 0.8527200329374538,
-          "cmin": 0.7559568175889408,
-          "ttc": 0.156318909848521,
-          "speed": 2.4228904977565255,
-          "stop": 11.600000000000001,
-          "collision_rate": 0.8421052631578947,
-          "off_corridor_rate": 0.47368421052631576,
-          "collision_free_rate": 0.1578947368421053,
-          "event_free_rate": 0.05263157894736842,
-          "completed_rate": 0.10526315789473684,
-          "clean_completed_rate": 0.05263157894736842,
-          "n": 19,
-          "windows_3s_cls": 27.581178634009287,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        }
-      },
-      "episodes_file": "episodes.jsonl",
-      "traces_file": "traces.json.gz",
-      "source": {
-        "kind": "imported_verified_run",
-        "reference_only": false,
-        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
-      },
-      "verification": {
-        "status": "verified",
-        "trace_replay_checked": true,
-        "scenes_present": 19,
-        "leaderboard_eligible": true,
-        "missing_permitted_scenes": [],
-        "episodes_sha256": "62558e38b2f46a707fc9646d4dec973cc284dabbd585d2046449b7f373916125"
-      },
-      "leaderboard_metrics": {
-        "cls": 5.387844523657874,
-        "nc": 46.411764705882355,
-        "no": 61.588235294117645,
-        "ds": 50.74644485315357,
-        "jerk": 0.8991364376592264,
-        "cmin": 0.8448929137758752,
-        "ttc": 0.17470936983069996,
-        "speed": 2.5830531152074165,
-        "stop": 11.000000000000002,
-        "collision_rate": 0.8235294117647058,
-        "off_corridor_rate": 0.4117647058823529,
-        "collision_free_rate": 0.17647058823529416,
-        "event_free_rate": 0.058823529411764705,
-        "completed_rate": 0.11764705882352941,
-        "clean_completed_rate": 0.058823529411764705,
-        "n": 17,
-        "windows_3s_cls": 30.82602317918685,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "episodes_compact": [
-        {
-          "scene": "C3_L",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 89.1899199592415,
-          "jerk": 1.1457983459308896,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 45.60293360921999,
-          "jerk": 0.45542761793561815,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 71.6267858329428,
-          "jerk": 0.6288779759850166,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 64.57437020873911,
-          "jerk": 1.4970113162061671,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 68.38151845512884,
-          "jerk": 1.1572652659913358,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 34.53862631321971,
-          "jerk": 0.7577111908762976,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 39.10257313560026,
-          "jerk": 0.6002928729744077,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 10.812371384835188,
-          "jerk": 0.40755594640831594,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_L",
-          "cls": 91.59335690218386,
-          "col": 0,
-          "off": 0,
-          "ds": 126.8915234258572,
-          "jerk": 1.7233618350523094,
-          "completed": 1,
-          "completed_s": 12.7
-        },
-        {
-          "scene": "D2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 5.135320343628237,
-          "jerk": 0.32381785649987826,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 89.02538214069254,
-          "jerk": 1.4039107196908522,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 14.60627896880473,
-          "jerk": 0.36995265851628995,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 5.8415693811997755,
-          "jerk": 0.35586690450812236,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 3.9507105858868954,
-          "jerk": 0.316068312630366,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 76.6535033799631,
-          "jerk": 0.9522659657211321,
-          "completed": 1,
-          "completed_s": 14.0
-        },
-        {
-          "scene": "E2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 3.957960287313881,
-          "jerk": 0.30970419179378555,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 51.33773977173354,
-          "jerk": 0.8986837264904934,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 47.114482998894786,
-          "jerk": 1.0254599340180262,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 57.399276042195694,
-          "jerk": 1.8726479885823195,
-          "completed": 0,
-          "completed_s": null
-        }
-      ]
-    },
-    {
-      "schema_version": "1.0",
-      "track": "hurong-20s-v0.2.1",
       "run_id": "rule-cv-c2",
       "model": {
         "name": "匀速外推 CV (C2 跟踪)",
@@ -2719,7 +1998,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 0.0,
           "nc": 38.411764705882355,
           "no": 123.29411764705883,
-          "ds": 88.40185168468541,
+          "ds": 88.40185168468543,
           "jerk": 0.19227712786372037,
           "cmin": 2.110099216309989,
           "ttc": 0.49537371000300245,
@@ -2761,11 +2040,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -2782,11 +2061,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -2818,7 +2097,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "cls": 0.0,
         "nc": 38.411764705882355,
         "no": 123.29411764705883,
-        "ds": 88.40185168468541,
+        "ds": 88.40185168468543,
         "jerk": 0.19227712786372037,
         "cmin": 2.110099216309989,
         "ttc": 0.49537371000300245,
@@ -3031,724 +2310,6 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
     {
       "schema_version": "1.0",
       "track": "hurong-20s-v0.2.1",
-      "run_id": "rule-follow-c2",
-      "model": {
-        "name": "沿线跟随 Follow (C2 跟踪)",
-        "family": "RuleBaseline",
-        "kind": "rule"
-      },
-      "config": {
-        "label": "沿线跟随 Follow (C2 跟踪)",
-        "protocol_group": "v0.2.1_C2_combined",
-        "tracker": "C2KinematicSmoothTracker",
-        "replan_period_s": 0.5,
-        "horizon_s": 20.0
-      },
-      "cost": {
-        "basis": "zero_api_local",
-        "total_usd": 0.0,
-        "currency": "USD",
-        "requests": 0,
-        "usage": null,
-        "pricing": null
-      },
-      "metrics": {
-        "cls": 11.189056760822192,
-        "nc": 56.294117647058826,
-        "no": 4.705882352941177,
-        "ds": 131.3401181566392,
-        "jerk": 0.3628896866513363,
-        "cmin": 0.05878496627197792,
-        "ttc": 0.027616257296331066,
-        "speed": 6.6164261941092315,
-        "stop": 0.0,
-        "collision_rate": 0.7647058823529411,
-        "off_corridor_rate": 0.17647058823529413,
-        "collision_free_rate": 0.23529411764705888,
-        "event_free_rate": 0.17647058823529413,
-        "completed_rate": 0.6470588235294118,
-        "clean_completed_rate": 0.11764705882352941,
-        "n": 17,
-        "windows_3s_cls": 42.13646357309422,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "cohorts": {
-        "permitted": {
-          "cls": 11.189056760822192,
-          "nc": 56.294117647058826,
-          "no": 4.705882352941177,
-          "ds": 131.34011815663916,
-          "jerk": 0.3628896866513363,
-          "cmin": 0.05878496627197792,
-          "ttc": 0.027616257296331066,
-          "speed": 6.616426194109232,
-          "stop": 0.0,
-          "collision_rate": 0.7647058823529411,
-          "off_corridor_rate": 0.17647058823529413,
-          "collision_free_rate": 0.23529411764705888,
-          "event_free_rate": 0.17647058823529413,
-          "completed_rate": 0.6470588235294118,
-          "clean_completed_rate": 0.11764705882352941,
-          "n": 17,
-          "windows_3s_cls": 42.13646357309421,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "core": {
-          "cls": 17.52841234703916,
-          "nc": 61.57142857142857,
-          "no": 0.0,
-          "ds": 95.92382698233291,
-          "jerk": 0.17761144133898385,
-          "cmin": 0.12245416555072516,
-          "ttc": 0.06452053149183794,
-          "speed": 4.8057446526234004,
-          "stop": 0.0,
-          "collision_rate": 0.7142857142857143,
-          "off_corridor_rate": 0.0,
-          "collision_free_rate": 0.2857142857142857,
-          "event_free_rate": 0.2857142857142857,
-          "completed_rate": 0.42857142857142855,
-          "clean_completed_rate": 0.14285714285714285,
-          "n": 7,
-          "windows_3s_cls": 39.59873869467863,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_in_run": {
-          "cls": 10.011261312314593,
-          "nc": 59.68421052631579,
-          "no": 10.105263157894736,
-          "ds": 133.2407213625806,
-          "jerk": 0.5534987600985019,
-          "cmin": 0.05259707508545393,
-          "ttc": 0.02470928284408569,
-          "speed": 6.84804304783301,
-          "stop": 0.0,
-          "collision_rate": 0.7894736842105263,
-          "off_corridor_rate": 0.2631578947368421,
-          "collision_free_rate": 0.21052631578947367,
-          "event_free_rate": 0.15789473684210525,
-          "completed_rate": 0.5789473684210527,
-          "clean_completed_rate": 0.10526315789473684,
-          "n": 19,
-          "windows_3s_cls": 38.450154132566816,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_19": {
-          "cls": 10.011261312314593,
-          "nc": 59.68421052631579,
-          "no": 10.105263157894736,
-          "ds": 133.2407213625806,
-          "jerk": 0.5534987600985019,
-          "cmin": 0.05259707508545393,
-          "ttc": 0.02470928284408569,
-          "speed": 6.84804304783301,
-          "stop": 0.0,
-          "collision_rate": 0.7894736842105263,
-          "off_corridor_rate": 0.2631578947368421,
-          "collision_free_rate": 0.21052631578947367,
-          "event_free_rate": 0.15789473684210525,
-          "completed_rate": 0.5789473684210527,
-          "clean_completed_rate": 0.10526315789473684,
-          "n": 19,
-          "windows_3s_cls": 38.450154132566816,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        }
-      },
-      "episodes_file": "episodes.jsonl",
-      "traces_file": "traces.json.gz",
-      "source": {
-        "kind": "public_simulation",
-        "notes": "使用公开 arena.run_closed_loop 与 C2 跟踪器在公开输入包上直接运行。"
-      },
-      "verification": {
-        "status": "verified",
-        "trace_replay_checked": true,
-        "scenes_present": 19,
-        "leaderboard_eligible": true,
-        "missing_permitted_scenes": [],
-        "episodes_sha256": "19b9c5a34c14a91f770449912c54ccd6415f9e5ecf90b2c4295d7de316d2b255"
-      },
-      "leaderboard_metrics": {
-        "cls": 11.189056760822192,
-        "nc": 56.294117647058826,
-        "no": 4.705882352941177,
-        "ds": 131.34011815663916,
-        "jerk": 0.3628896866513363,
-        "cmin": 0.05878496627197792,
-        "ttc": 0.027616257296331066,
-        "speed": 6.616426194109232,
-        "stop": 0.0,
-        "collision_rate": 0.7647058823529411,
-        "off_corridor_rate": 0.17647058823529413,
-        "collision_free_rate": 0.23529411764705888,
-        "event_free_rate": 0.17647058823529413,
-        "completed_rate": 0.6470588235294118,
-        "clean_completed_rate": 0.11764705882352941,
-        "n": 17,
-        "windows_3s_cls": 42.13646357309421,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "episodes_compact": [
-        {
-          "scene": "C3_L",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 268.0915261906102,
-          "jerk": 2.420458974342637,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C3_R",
-          "cls": 67.51507850470311,
-          "col": 0,
-          "off": 0,
-          "ds": 150.96986103589614,
-          "jerk": 0.08758645288093803,
-          "completed": 1,
-          "completed_s": 9.0
-        },
-        {
-          "scene": "C4_R",
-          "cls": 69.09044386698515,
-          "col": 0,
-          "off": 0,
-          "ds": 222.0136414219215,
-          "jerk": 0.33221492711617273,
-          "completed": 1,
-          "completed_s": 8.7
-        },
-        {
-          "scene": "C4_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 116.57671594516003,
-          "jerk": 0.07118011638898603,
-          "completed": 1,
-          "completed_s": 12.9
-        },
-        {
-          "scene": "C4_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 114.51754980560314,
-          "jerk": 0.05863170226847414,
-          "completed": 1,
-          "completed_s": 13.0
-        },
-        {
-          "scene": "D1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 226.46169742487632,
-          "jerk": 0.40746850982107397,
-          "completed": 1,
-          "completed_s": 10.5
-        },
-        {
-          "scene": "D1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 235.03972186180292,
-          "jerk": 4.301710346014431,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 117.66801178200538,
-          "jerk": 0.11116442845650365,
-          "completed": 1,
-          "completed_s": 10.2
-        },
-        {
-          "scene": "D2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 56.729525546514736,
-          "jerk": 0.524845264290316,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 86.00201597341649,
-          "jerk": 0.03421190452713008,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 151.5768398542312,
-          "jerk": 0.09154541544201544,
-          "completed": 1,
-          "completed_s": 12.1
-        },
-        {
-          "scene": "E1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 142.38052692462955,
-          "jerk": 0.2102550965265855,
-          "completed": 1,
-          "completed_s": 8.6
-        },
-        {
-          "scene": "E1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 83.58977645336329,
-          "jerk": 0.033266058960597755,
-          "completed": 1,
-          "completed_s": 17.3
-        },
-        {
-          "scene": "E1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 63.75197536436232,
-          "jerk": 0.0456414227843871,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 56.88530805989649,
-          "jerk": 0.07997616237520289,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 50.01067794185232,
-          "jerk": 0.10989488165473515,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_R",
-          "cls": 53.60844256228897,
-          "col": 0,
-          "off": 0,
-          "ds": 53.64207431853677,
-          "jerk": 0.02655272321148261,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 196.70313114923738,
-          "jerk": 0.057680731104723826,
-          "completed": 1,
-          "completed_s": 10.1
-        },
-        {
-          "scene": "E3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 138.9631288351153,
-          "jerk": 1.5121913237051428,
-          "completed": 1,
-          "completed_s": 8.8
-        }
-      ]
-    },
-    {
-      "schema_version": "1.0",
-      "track": "hurong-20s-v0.2.1",
-      "run_id": "rule-stop-c2",
-      "model": {
-        "name": "静止停车 Stop (C2 跟踪)",
-        "family": "RuleBaseline",
-        "kind": "rule"
-      },
-      "config": {
-        "label": "静止停车 Stop (C2 跟踪)",
-        "protocol_group": "v0.2.1_C2_combined",
-        "tracker": "C2KinematicSmoothTracker",
-        "replan_period_s": 0.5,
-        "horizon_s": 20.0
-      },
-      "cost": {
-        "basis": "zero_api_local",
-        "total_usd": 0.0,
-        "currency": "USD",
-        "requests": 0,
-        "usage": null,
-        "pricing": null
-      },
-      "metrics": {
-        "cls": 1.8795093112000012,
-        "nc": 63.11764705882353,
-        "no": 120.70588235294117,
-        "ds": 7.968530004228235,
-        "jerk": 0.5715545064258069,
-        "cmin": 0.6627563684640524,
-        "ttc": 0.12916180640628136,
-        "speed": 0.43180736597550995,
-        "stop": 18.0,
-        "collision_rate": 0.7058823529411765,
-        "off_corridor_rate": 0.6470588235294118,
-        "collision_free_rate": 0.2941176470588235,
-        "event_free_rate": 0.058823529411764705,
-        "completed_rate": 0.0,
-        "clean_completed_rate": 0.0,
-        "n": 17,
-        "windows_3s_cls": 3.1660910903999375,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "cohorts": {
-        "permitted": {
-          "cls": 1.8795093112000012,
-          "nc": 63.11764705882353,
-          "no": 120.70588235294117,
-          "ds": 7.968530004228235,
-          "jerk": 0.5715545064258067,
-          "cmin": 0.6627563684640524,
-          "ttc": 0.1291618064062814,
-          "speed": 0.43180736597550995,
-          "stop": 18.0,
-          "collision_rate": 0.7058823529411765,
-          "off_corridor_rate": 0.6470588235294118,
-          "collision_free_rate": 0.2941176470588235,
-          "event_free_rate": 0.058823529411764705,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 17,
-          "windows_3s_cls": 3.1660910903999375,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "core": {
-          "cls": 4.564522612914288,
-          "nc": 75.14285714285714,
-          "no": 82.14285714285714,
-          "ds": 4.806599306999502,
-          "jerk": 0.5391769410405567,
-          "cmin": 0.57424264648106,
-          "ttc": 0.17027420788353217,
-          "speed": 0.264586261230675,
-          "stop": 18.571428571428573,
-          "collision_rate": 0.5714285714285714,
-          "off_corridor_rate": 0.42857142857142855,
-          "collision_free_rate": 0.4285714285714286,
-          "event_free_rate": 0.14285714285714285,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 7,
-          "windows_3s_cls": 4.8493688339659204,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_in_run": {
-          "cls": 1.6816662258105273,
-          "nc": 63.578947368421055,
-          "no": 128.52631578947367,
-          "ds": 8.004154224326541,
-          "jerk": 0.5832080955099619,
-          "cmin": 0.5929925402046784,
-          "ttc": 0.11556582678456755,
-          "speed": 0.4399337271394465,
-          "stop": 17.989473684210527,
-          "collision_rate": 0.7368421052631579,
-          "off_corridor_rate": 0.6842105263157895,
-          "collision_free_rate": 0.26315789473684215,
-          "event_free_rate": 0.05263157894736842,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 19,
-          "windows_3s_cls": 2.8328183440420496,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        },
-        "all_19": {
-          "cls": 1.6816662258105273,
-          "nc": 63.578947368421055,
-          "no": 128.52631578947367,
-          "ds": 8.004154224326541,
-          "jerk": 0.5832080955099619,
-          "cmin": 0.5929925402046784,
-          "ttc": 0.11556582678456755,
-          "speed": 0.4399337271394465,
-          "stop": 17.989473684210527,
-          "collision_rate": 0.7368421052631579,
-          "off_corridor_rate": 0.6842105263157895,
-          "collision_free_rate": 0.26315789473684215,
-          "event_free_rate": 0.05263157894736842,
-          "completed_rate": 0.0,
-          "clean_completed_rate": 0.0,
-          "n": 19,
-          "windows_3s_cls": 2.8328183440420496,
-          "cv_fallback_episodes": 0,
-          "cv_fallbacks_total": 0
-        }
-      },
-      "episodes_file": "episodes.jsonl",
-      "traces_file": "traces.json.gz",
-      "source": {
-        "kind": "public_simulation",
-        "notes": "使用公开 arena.run_closed_loop 与 C2 跟踪器在公开输入包上直接运行。"
-      },
-      "verification": {
-        "status": "verified",
-        "trace_replay_checked": true,
-        "scenes_present": 19,
-        "leaderboard_eligible": true,
-        "missing_permitted_scenes": [],
-        "episodes_sha256": "27594d15b8373ffbc8487249ac0b34b0073cb93d8f5bd8b7ab7dcfd28b077c19"
-      },
-      "leaderboard_metrics": {
-        "cls": 1.8795093112000012,
-        "nc": 63.11764705882353,
-        "no": 120.70588235294117,
-        "ds": 7.968530004228235,
-        "jerk": 0.5715545064258067,
-        "cmin": 0.6627563684640524,
-        "ttc": 0.1291618064062814,
-        "speed": 0.43180736597550995,
-        "stop": 18.0,
-        "collision_rate": 0.7058823529411765,
-        "off_corridor_rate": 0.6470588235294118,
-        "collision_free_rate": 0.2941176470588235,
-        "event_free_rate": 0.058823529411764705,
-        "completed_rate": 0.0,
-        "clean_completed_rate": 0.0,
-        "n": 17,
-        "windows_3s_cls": 3.1660910903999375,
-        "cv_fallback_episodes": 0,
-        "cv_fallbacks_total": 0
-      },
-      "episodes_compact": [
-        {
-          "scene": "C3_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 18.878304176058208,
-          "jerk": 0.9177813249832557,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 9.40166508275611,
-          "jerk": 0.4955631269703127,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 16.468887317097256,
-          "jerk": 0.36578918721417814,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 5.9412446704752995,
-          "jerk": 0.5039522619187099,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "C4_L",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 5.294101491093997,
-          "jerk": 0.41604717286969617,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_S",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 20.775597475710995,
-          "jerk": 0.49922923158351096,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 14.709516243810292,
-          "jerk": 0.7998964247130648,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 5.469487609195966,
-          "jerk": 0.5200908672267469,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 1.7571110823395344,
-          "jerk": 0.9460617299489783,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 3.066397683885981,
-          "jerk": 0.446896852419381,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "D2_R",
-          "cls": 0.0,
-          "col": 0,
-          "off": 1,
-          "ds": 9.273505655759337,
-          "jerk": 0.5402740009359825,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 8.706585574501489,
-          "jerk": 0.4610782317427504,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 2.8520250222747876,
-          "jerk": 0.38797700299126636,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E1_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 1.9044039465140088,
-          "jerk": 0.5646307807374937,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 1.7090217120345415,
-          "jerk": 0.5415958063805107,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_L",
-          "cls": 0.0,
-          "col": 1,
-          "off": 0,
-          "ds": 1.4192187489145596,
-          "jerk": 0.5372505821815631,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E2_R",
-          "cls": 31.95165829040002,
-          "col": 0,
-          "off": 0,
-          "ds": 1.528367188320658,
-          "jerk": 0.4474032414622237,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_S",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 15.175020403784558,
-          "jerk": 0.31712201771445003,
-          "completed": 0,
-          "completed_s": null
-        },
-        {
-          "scene": "E3_R",
-          "cls": 0.0,
-          "col": 1,
-          "off": 1,
-          "ds": 7.7484691776766965,
-          "jerk": 1.3723139706952003,
-          "completed": 0,
-          "completed_s": null
-        }
-      ]
-    },
-    {
-      "schema_version": "1.0",
-      "track": "hurong-20s-v0.2.1",
       "run_id": "textdrive-v021",
       "model": {
         "name": "TextDrive (v0.2.1)",
@@ -3797,11 +2358,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 18.985694465632484,
           "nc": 34.588235294117645,
           "no": 18.0,
-          "ds": 89.73405591689172,
-          "jerk": 0.9504207824335099,
+          "ds": 89.7340559168917,
+          "jerk": 0.9504207824335101,
           "cmin": 0.2968891095577789,
           "ttc": 0.09553611612401829,
-          "speed": 4.481734486332584,
+          "speed": 4.481734486332585,
           "stop": 1.5176470588235293,
           "collision_rate": 0.7058823529411765,
           "off_corridor_rate": 0.47058823529411764,
@@ -3810,12 +2371,12 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 0.35294117647058826,
           "clean_completed_rate": 0.11764705882352941,
           "n": 17,
-          "windows_3s_cls": 43.9356139106232,
+          "windows_3s_cls": 43.93561391062322,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
         "core": {
-          "cls": 27.2265930182508,
+          "cls": 27.226593018250803,
           "nc": 54.285714285714285,
           "no": 7.0,
           "ds": 61.73401286311624,
@@ -3831,7 +2392,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.14285714285714285,
           "n": 7,
-          "windows_3s_cls": 38.73943200823336,
+          "windows_3s_cls": 38.73943200823337,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3839,11 +2400,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -3852,7 +2413,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3860,11 +2421,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -3873,7 +2434,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         }
@@ -3897,11 +2458,11 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "cls": 18.985694465632484,
         "nc": 34.588235294117645,
         "no": 18.0,
-        "ds": 89.73405591689172,
-        "jerk": 0.9504207824335099,
+        "ds": 89.7340559168917,
+        "jerk": 0.9504207824335101,
         "cmin": 0.2968891095577789,
         "ttc": 0.09553611612401829,
-        "speed": 4.481734486332584,
+        "speed": 4.481734486332585,
         "stop": 1.5176470588235293,
         "collision_rate": 0.7058823529411765,
         "off_corridor_rate": 0.47058823529411764,
@@ -3910,7 +2471,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
         "completed_rate": 0.35294117647058826,
         "clean_completed_rate": 0.11764705882352941,
         "n": 17,
-        "windows_3s_cls": 43.9356139106232,
+        "windows_3s_cls": 43.93561391062322,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -4152,7 +2713,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
     sortDir: -1,
     search: "",
     kindFilter: "all",
-    showRef: false,
+    showRef: true,
     expanded: new Set(),
     epCache: {},
     lastFrontierIds: new Set(),
@@ -4226,12 +2787,13 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
 
   function filteredForPareto() {
     return allEntries().filter((e) => {
-      if (e.model.kind === "human_log") return false;
+      if (e.model.kind === "human_log" && state.scope !== "all") return false;
       if (!e.verification || !e.verification.leaderboard_eligible) {
         if (!e.local) return false;
       }
       if (state.scope === "llm_api") return e.model.kind === "llm_api";
       if (state.scope === "llm_all") return e.model.kind === "llm_api" || e.model.kind === "local_llm";
+      if (state.scope === "with_cv") return e.model.kind !== "human_log" && e.model.kind !== "rule" || (e.run_id || "").startsWith("rule-cv");
       return true;
     });
   }
@@ -4501,8 +3063,8 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
     return allEntries().filter((e) => {
       if (!state.showRef && e.model.kind === "human_log") return false;
       if (state.kindFilter === "llm_api") return e.model.kind === "llm_api";
-      if (state.kindFilter === "local") return ["local_llm", "local_nn", "classical"].includes(e.model.kind);
-      if (state.kindFilter === "rule") return e.model.kind === "rule";
+      if (state.kindFilter === "local_llm") return e.model.kind === "local_llm";
+      if (state.kindFilter === "cv") return (e.run_id || "").startsWith("rule-cv") || (e.config.label || "").includes("CV");
       return true;
     }).filter((e) => {
       if (!state.search) return true;
@@ -4533,6 +3095,8 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
   function renderTable() {
     const rows = visibleTableEntries();
     rows.sort((a, b) => {
+      const ar = a.model.kind === "human_log" ? 1 : 0, br = b.model.kind === "human_log" ? 1 : 0;
+      if (ar !== br) return ar - br;
       const va = sortVal(a), vb = sortVal(b);
       if (typeof va === "string") return va.localeCompare(vb) * state.sortDir;
       return (va - vb) * state.sortDir;
@@ -4555,7 +3119,7 @@ body.embed-table #leaderboard-card { margin-bottom: 0; }
       const costTxt = e.model.kind === "llm_api" ? `$${num(e.cost.total_usd, 3)}` : `$0 <span class="sub-text">(本地)</span>`;
       const verifyTxt = e.local ? `<span class="pill pill-local">未核验</span>` : `<span class="pill pill-verify">✓ 轨迹重放</span>`;
       tr.innerHTML =
-        `<td>${rankMap.get(e.run_id) || "—"}</td>` +
+        `<td>${e.model.kind === "human_log" ? "参考" : (rankMap.get(e.run_id) || "—")}</td>` +
         `<td><div class="model-cell">${escapeHtml(e.model.name)}${pBadge}${badge}</div><div class="sub-text">${escapeHtml(e.config.short_label || e.config.label || "")} · ${escapeHtml(e.model.family || "")}</div></td>` +
         `<td><strong>${num(m.cls, 2)}</strong></td>` +
         `<td>${num(m.windows_3s_cls, 2)}</td>` +

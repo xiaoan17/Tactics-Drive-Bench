@@ -268,12 +268,18 @@ def build_leaderboard(results_dir, out_path, pack=None):
     # Compact per-scene series for expandable leaderboard rows
     ep_dir = out_path.parent / "episodes"
     ep_dir.mkdir(parents=True, exist_ok=True)
+    expected_ep_files = set()
     for entry in entries:
         run_dir = results_dir / entry["run_id"]
         eps = load_episodes_jsonl(run_dir / entry.get("episodes_file", "episodes.jsonl"))
         compact = [{k: e[k] for k in ("scene", "cls", "col", "off", "ds", "jerk", "completed", "completed_s") if k in e} for e in eps]
         entry["episodes_compact"] = compact
-        (ep_dir / f"{entry['run_id']}.json").write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        ep_file = ep_dir / f"{entry['run_id']}.json"
+        ep_file.write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        expected_ep_files.add(ep_file.name)
+    for stale in ep_dir.glob("*.json"):
+        if stale.name not in expected_ep_files:
+            stale.unlink()
     # Re-write with embedded compact episodes so JSON and JS carry per-scene breakdown
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     js_path.write_text("window.TDB_LEADERBOARD = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

@@ -40,7 +40,7 @@
     sortDir: -1,
     search: "",
     kindFilter: "all",
-    showRef: false,
+    showRef: true,
     expanded: new Set(),
     epCache: {},
     lastFrontierIds: new Set(),
@@ -114,12 +114,13 @@
 
   function filteredForPareto() {
     return allEntries().filter((e) => {
-      if (e.model.kind === "human_log") return false;
+      if (e.model.kind === "human_log" && state.scope !== "all") return false;
       if (!e.verification || !e.verification.leaderboard_eligible) {
         if (!e.local) return false;
       }
       if (state.scope === "llm_api") return e.model.kind === "llm_api";
       if (state.scope === "llm_all") return e.model.kind === "llm_api" || e.model.kind === "local_llm";
+      if (state.scope === "with_cv") return e.model.kind !== "human_log" && e.model.kind !== "rule" || (e.run_id || "").startsWith("rule-cv");
       return true;
     });
   }
@@ -389,8 +390,8 @@
     return allEntries().filter((e) => {
       if (!state.showRef && e.model.kind === "human_log") return false;
       if (state.kindFilter === "llm_api") return e.model.kind === "llm_api";
-      if (state.kindFilter === "local") return ["local_llm", "local_nn", "classical"].includes(e.model.kind);
-      if (state.kindFilter === "rule") return e.model.kind === "rule";
+      if (state.kindFilter === "local_llm") return e.model.kind === "local_llm";
+      if (state.kindFilter === "cv") return (e.run_id || "").startsWith("rule-cv") || (e.config.label || "").includes("CV");
       return true;
     }).filter((e) => {
       if (!state.search) return true;
@@ -421,6 +422,8 @@
   function renderTable() {
     const rows = visibleTableEntries();
     rows.sort((a, b) => {
+      const ar = a.model.kind === "human_log" ? 1 : 0, br = b.model.kind === "human_log" ? 1 : 0;
+      if (ar !== br) return ar - br;
       const va = sortVal(a), vb = sortVal(b);
       if (typeof va === "string") return va.localeCompare(vb) * state.sortDir;
       return (va - vb) * state.sortDir;
@@ -443,7 +446,7 @@
       const costTxt = e.model.kind === "llm_api" ? `$${num(e.cost.total_usd, 3)}` : `$0 <span class="sub-text">(本地)</span>`;
       const verifyTxt = e.local ? `<span class="pill pill-local">未核验</span>` : `<span class="pill pill-verify">✓ 轨迹重放</span>`;
       tr.innerHTML =
-        `<td>${rankMap.get(e.run_id) || "—"}</td>` +
+        `<td>${e.model.kind === "human_log" ? "参考" : (rankMap.get(e.run_id) || "—")}</td>` +
         `<td><div class="model-cell">${escapeHtml(e.model.name)}${pBadge}${badge}</div><div class="sub-text">${escapeHtml(e.config.short_label || e.config.label || "")} · ${escapeHtml(e.model.family || "")}</div></td>` +
         `<td><strong>${num(m.cls, 2)}</strong></td>` +
         `<td>${num(m.windows_3s_cls, 2)}</td>` +

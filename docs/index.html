@@ -77,9 +77,10 @@
       </label>
       <label>参与绘图的方法范围
         <select id="scopeSel">
-          <option value="llm_api">仅云端 LLM API 模型</option>
-          <option value="llm_all">全部 LLM（含本地 LLM，本地 API 费用为 $0）</option>
-          <option value="all">全部非参考方法（含本地规划器与规则基线）</option>
+          <option value="llm_api">云端 LLM API 模型</option>
+          <option value="llm_all">全部 LLM（云端 + 本地 TextDrive）</option>
+          <option value="with_cv">LLM 模型 + CV 基线</option>
+          <option value="all">全部条目（LLM + CV + 实测 Log 参考）</option>
         </select>
       </label>
     </div>
@@ -108,11 +109,11 @@
       <input type="search" id="searchInput" placeholder="搜索模型名称、配置或 family…" class="search">
       <select id="kindFilter">
         <option value="all">全部类别</option>
-        <option value="llm_api">仅云端 LLM API</option>
-        <option value="local">本地模型（非规则）</option>
-        <option value="rule">规则基线</option>
+        <option value="llm_api">云端 LLM API</option>
+        <option value="local_llm">本地 LLM（TextDrive）</option>
+        <option value="cv">CV 匀速基线</option>
       </select>
-      <label class="chk"><input type="checkbox" id="showRefChk"> 显示实测参考轨迹 (Human Log)</label>
+      <label class="chk"><input type="checkbox" id="showRefChk" checked> 显示实测参考轨迹 (Human Log)</label>
       <button class="btn btn-small" id="downloadJsonBtn" type="button">下载当前榜单 JSON</button>
     </div>
     <div class="table-wrap">
