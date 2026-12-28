@@ -209,8 +209,8 @@
       xmax = xmax + padX * 1.25;
     }
     const padY = (ymax - ymin) * 0.18 || 2;
-    ymin = Math.max(state.yMetric.endsWith("_rate") ? -5 : 0, ymin - padY);
-    ymax = Math.min(state.yMetric.endsWith("_rate") ? 105 : 105, ymax + padY);
+    ymin = Math.max(state.yMetric.endsWith("_rate") ? -5 : -Math.max(2, padY), ymin - padY);
+    ymax = Math.min(105, ymax + padY);
 
     const xPos = (c) => {
       const cc = state.logX ? Math.max(1e-3, c) : c;
@@ -248,17 +248,14 @@
     const yTitleEl = el("text", { x: 20, y: mt + ph / 2, "text-anchor": "middle", fill: "#263b56", "font-size": 14, "font-weight": 600, transform: `rotate(-90 20 ${mt + ph / 2})` }, svg);
     yTitleEl.textContent = meta.label + " ↑";
 
-    // Pareto step line (upper-left staircase: vertical then horizontal as cost increases)
-    if (state.showFrontier && front.length > 1) {
-      let d = "";
-      front.forEach((p, i) => {
-        const x = xPos(p.cost), y = yPos(p.metric);
-        if (i === 0) d += `M ${x} ${mt} L ${x} ${y}`;
-        else {
-          const px = xPos(front[i - 1].cost), py = yPos(front[i - 1].metric);
-          d += ` L ${x} ${py} L ${x} ${y}`;
-        }
-      });
+    // Pareto envelope (max metric, min cost): horizontal run then vertical step up as cost increases
+    if (state.showFrontier && front.length) {
+      let d = `M ${ml} ${yPos(front[0].metric)} L ${xPos(front[0].cost)} ${yPos(front[0].metric)}`;
+      for (let i = 1; i < front.length; i++) {
+        const px = xPos(front[i - 1].cost), py = yPos(front[i - 1].metric);
+        const x = xPos(front[i].cost), y = yPos(front[i].metric);
+        d += ` L ${x} ${py} L ${x} ${y}`;
+      }
       el("path", { d, fill: "none", stroke: "#0e8a72", "stroke-width": 2.4, "stroke-dasharray": "7 5", "stroke-linejoin": "round" }, svg);
     }
 

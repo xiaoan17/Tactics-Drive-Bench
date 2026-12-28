@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "track": "hurong-20s-v0.2.1",
+  "run_id": "llm-step5-low",
+  "model": {
+    "name": "Step 5",
+    "family": "Step",
+    "kind": "llm_api",
+    "api_model_id": "stepfun-cn/step-5"
+  },
+  "config": {
+    "label": "Step 5 (low)",
+    "short_label": "Step 5 (low)",
+    "reasoning_effort": "low",
+    "input_mode": "统一结构化文本 (ego + guide + neighbors)",
+    "protocol_group": "v0.2.1_C2_combined",
+    "tracker": "C2KinematicSmoothTracker",
+    "replan_period_s": 0.5,
+    "horizon_s": 20.0,
+    "cycles": 40,
+    "max_tokens": 4096,
+    "temperature": "server_default",
+    "cohort": "permitted"
+  },
+  "cost": {
+    "basis": "token_usage_at_pricing",
+    "currency": "USD",
+    "total_usd": 1.87629,
+    "cost_per_1000_episodes_usd": 110.37,
+    "requests": 680,
+    "usage": {
+      "prompt_tokens": 1378900,
+      "cached_tokens": 165888,
+      "completion_tokens": 194813,
+      "reasoning_tokens": 157384
+    },
+    "pricing": {
+      "input_per_million": 1.05043,
+      "cached_input_per_million": 0.10504000000000001,
+      "output_per_million": 3.00124,
+      "source_note": "From http://127.0.0.1:3425/v1/models model pricing metadata at run time"
+    }
+  },
+  "latency": {
+    "mean_s": 3.129,
+    "median_s": 2.662,
+    "p95_s": 5.92
+  },
+  "episodes_file": "episodes.jsonl",
+  "traces_file": "traces.json.gz",
+  "raw_calls_file": "../../outputs/llm-step5-low/calls.jsonl.gz",
+  "source": {
+    "kind": "public_llm_run",
+    "completed_at": "2026-12-28T04:04:33.773176+00:00",
+    "parallel_wall_s": 605.0,
+    "client_concurrency": 4,
+    "api_errors": 0,
+    "raw_calls_sha256": "1f99da35b4967c11ea885c991b193735a5e2ad3bb1be5b739a35d44e794d70c8",
+    "system_prompt": "You are the motion planner of an autonomous ego vehicle in a continuous closed-loop driving benchmark. At every 0.5 s replanning step you receive only past and current observations (no future ground truth). Plan a smooth, safe 3.0 s local trajectory that follows the specified navigation maneuver and reference route, keeps the entire rectangular ego vehicle footprint inside the drivable corridor (corridor half-widths left_w and right_w are given along route points), and avoids collisions with any surrounding vehicle from any direction. Balance forward progress, safety clearance, and ride comfort: avoid both hitting lead vehicles and unnecessary hard braking or prolonged standstill in flowing traffic that could cause a following vehicle to rear-end the ego vehicle.\n\nCoordinates and dimensions are in metres in the current ego frame: x forward, y left, positive heading indicates turning left. Return ONLY a valid JSON object with exactly one field named \"xy\". Its value must be an array of exactly six numeric [x, y] pairs for times 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 seconds from now, in that order. Do not include the origin at time 0. Do not include Markdown code fences, commentary, or explanations.",
+    "notes": "全部请求原始提示与响应保存在 outputs/<run_id>/calls.jsonl.gz。成本由总 token usage 乘以 pricing 字段计算；本地本地模型 API 费用为 $0 另列。"
+  },
+  "cohorts": {
+    "permitted": {
+      "cls": 5.499483599956645,
+      "nc": 56.588235294117645,
+      "no": 4.411764705882353,
+      "ds": 83.16651760768309,
+      "jerk": 2.54603808672477,
+      "cmin": 0.0757037864369105,
+      "ttc": 0.07833353355948533,
+      "speed": 4.171558165042822,
+      "stop": 0.13529411764705884,
+      "collision_rate": 0.8823529411764706,
+      "off_corridor_rate": 0.29411764705882354,
+      "collision_free_rate": 0.11764705882352944,
+      "event_free_rate": 0.11764705882352941,
+      "completed_rate": 0.4117647058823529,
+      "clean_completed_rate": 0.058823529411764705,
+      "n": 17,
+      "windows_3s_cls": 35.0952795810107,
+      "cv_fallback_episodes": 2,
+      "cv_fallbacks_total": 2
+    },
+    "core": {
+      "cls": 13.355888742751853,
+      "nc": 77.71428571428571,
+      "no": 1.7142857142857142,
+      "ds": 58.57346718370208,
+      "jerk": 2.8071546391065736,
+      "cmin": 0.18385205277535407,
+      "ttc": 0.19023858150160722,
+      "speed": 2.9394490918119973,
+      "stop": 0.2285714285714286,
+      "collision_rate": 0.7142857142857143,
+      "off_corridor_rate": 0.2857142857142857,
+      "collision_free_rate": 0.2857142857142857,
+      "event_free_rate": 0.2857142857142857,
+      "completed_rate": 0.14285714285714285,
+      "clean_completed_rate": 0.14285714285714285,
+      "n": 7,
+      "windows_3s_cls": 29.952972783624464,
+      "cv_fallback_episodes": 1,
+      "cv_fallbacks_total": 1
+    },
+    "all_in_run": {
+      "cls": 5.499483599956645,
+      "nc": 56.588235294117645,
+      "no": 4.411764705882353,
+      "ds": 83.16651760768309,
+      "jerk": 2.54603808672477,
+      "cmin": 0.0757037864369105,
+      "ttc": 0.07833353355948533,
+      "speed": 4.171558165042822,
+      "stop": 0.13529411764705884,
+      "collision_rate": 0.8823529411764706,
+      "off_corridor_rate": 0.29411764705882354,
+      "collision_free_rate": 0.11764705882352944,
+      "event_free_rate": 0.11764705882352941,
+      "completed_rate": 0.4117647058823529,
+      "clean_completed_rate": 0.058823529411764705,
+      "n": 17,
+      "windows_3s_cls": 35.0952795810107,
+      "cv_fallback_episodes": 2,
+      "cv_fallbacks_total": 2
+    }
+  },
+  "metrics": {
+    "cls": 5.499483599956645,
+    "nc": 56.588235294117645,
+    "no": 4.411764705882353,
+    "ds": 83.16651760768309,
+    "jerk": 2.54603808672477,
+    "cmin": 0.0757037864369105,
+    "ttc": 0.07833353355948533,
+    "speed": 4.171558165042822,
+    "stop": 0.13529411764705884,
+    "collision_rate": 0.8823529411764706,
+    "off_corridor_rate": 0.29411764705882354,
+    "collision_free_rate": 0.11764705882352944,
+    "event_free_rate": 0.11764705882352941,
+    "completed_rate": 0.4117647058823529,
+    "clean_completed_rate": 0.058823529411764705,
+    "n": 17,
+    "windows_3s_cls": 35.0952795810107,
+    "cv_fallback_episodes": 2,
+    "cv_fallbacks_total": 2
+  },
+  "cohort_cost_usd": {
+    "permitted": 1.87629,
+    "core": 0.799977
+  }
+}

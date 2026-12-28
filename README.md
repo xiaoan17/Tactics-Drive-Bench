@@ -25,11 +25,12 @@
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | TextDrive (v0.2.1) | Local LLM | 18.99 | 43.94 | 70.6% | 47.1% | 35.3% | 89.7 | 0.95 | 0 (local) |
 | 2 | 沿线跟随 Follow (C2 跟踪) | Rule | 11.19 | 42.14 | 76.5% | 17.6% | 64.7% | 131.3 | 0.36 | 0 (local) |
-| 3 | RiskPlan (v0.2.1) | Local NN | 5.39 | 30.83 | 82.4% | 41.2% | 11.8% | 50.7 | 0.90 | 0 (local) |
-| 4 | 静止停车 Stop (C2 跟踪) | Rule | 1.88 | 3.17 | 70.6% | 64.7% | 0.0% | 8.0 | 0.57 | 0 (local) |
-| 5 | GameFormer (v0.2.1) | Local NN | 0.00 | 6.49 | 70.6% | 100.0% | 0.0% | 35.0 | 2.71 | 0 (local) |
-| 6 | DeepSeek (none) | Cloud LLM | 0.00 | 15.47 | 76.5% | 82.4% | 41.2% | 85.0 | 5.48 | 0.213 |
-| 7 | 匀速外推 CV (C2 跟踪) | Rule | 0.00 | 15.33 | 64.7% | 100.0% | 17.6% | 88.4 | 0.19 | 0 (local) |
+| 3 | Step 5 (low) | Cloud LLM | 5.50 | 35.10 | 88.2% | 29.4% | 41.2% | 83.2 | 2.55 | 1.876 |
+| 4 | RiskPlan (v0.2.1) | Local NN | 5.39 | 30.83 | 82.4% | 41.2% | 11.8% | 50.7 | 0.90 | 0 (local) |
+| 5 | 静止停车 Stop (C2 跟踪) | Rule | 1.88 | 3.17 | 70.6% | 64.7% | 0.0% | 8.0 | 0.57 | 0 (local) |
+| 6 | GameFormer (v0.2.1) | Local NN | 0.00 | 6.49 | 70.6% | 100.0% | 0.0% | 35.0 | 2.71 | 0 (local) |
+| 7 | DeepSeek (none) | Cloud LLM | 0.00 | 15.47 | 76.5% | 82.4% | 41.2% | 85.0 | 5.48 | 0.213 |
+| 8 | 匀速外推 CV (C2 跟踪) | Rule | 0.00 | 15.33 | 64.7% | 100.0% | 17.6% | 88.4 | 0.19 | 0 (local) |
 | ref | Human Log Reference (non-competing) | Log | 11.79 | 50.60 | 58.8% | 47.1% | 100.0% | 144.3 | 51.29 | — |
 <!-- AUTO:LEADERBOARD:END -->
 
@@ -41,6 +42,7 @@
 | Model (short label) | API Model Route | Effort | Cost (17 scenes, USD) | Cost / 1k episodes ($) | Prompt / Cached / Completion Tokens | Median Latency (s) | CLS* | 3s CLS* | Pareto |
 |---|---|---|---:|---:|---|---:|---:|---:|---|
 | DeepSeek (none) | `deepseek/deepseek-flash` | none | $0.2129 | $12.52 | 1,359,180 / 87,936 / 36,564 | 0.63 | 0.00 | 15.47 | ★ |
+| Step 5 (low) | `stepfun-cn/step-5` | low | $1.8763 | $110.37 | 1,378,900 / 165,888 / 194,813 | 2.66 | 5.50 | 35.10 | ★ |
 <!-- AUTO:PARETO:END -->
 
 ## 3. 零依赖快速开始（Python ≥ 3.9 标准库）
