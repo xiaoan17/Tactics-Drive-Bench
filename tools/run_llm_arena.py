@@ -180,7 +180,8 @@ def main():
     ap.add_argument("--short-label", default=None)
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--effort", default="low")
-    ap.add_argument("--cohort", default="permitted", choices=["permitted", "core", "all"])
+    ap.add_argument("--cohort", default="permitted", choices=["permitted", "core", "all", "medium_jitter"])
+    ap.add_argument("--pack", default=None, help="Path to benchmark pack (defaults to DEFAULT_PACK)")
     ap.add_argument("--concurrency", type=int, default=5)
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--endpoint", default="http://127.0.0.1:3425/v1/chat/completions")
@@ -191,7 +192,7 @@ def main():
     ap.add_argument("--scenes-limit", type=int, default=0, help="Debug smoke test only: limit scenes (makes entry ineligible)")
     a = ap.parse_args()
 
-    pack = BenchPack()
+    pack = BenchPack(a.pack)
     scenes = pack.eligible_scenes(a.cohort)
     if a.scenes_limit:
         scenes = scenes[:a.scenes_limit]
@@ -203,7 +204,7 @@ def main():
     assert pricing is not None, "Pricing unavailable: pass --input-price and --output-price explicitly"
     assert float(pricing["input_per_million"]) > 0 and float(pricing["output_per_million"]) > 0
 
-    work = ROOT / "runs_local" / a.run_id
+    work = ROOT / "runs_local" / f"{pack.manifest['track']}__{a.run_id}"
     sdir = work / "scenes"
     sdir.mkdir(parents=True, exist_ok=True)
     planner = LLMPlanner(a.endpoint, a.model, a.effort, pricing, max_tokens=a.max_tokens)
@@ -281,7 +282,8 @@ def main():
             short_label=a.short_label or label,
             reasoning_effort=a.effort,
             input_mode="统一结构化文本 (ego + guide + neighbors)",
-            protocol_group="v0.2.1_C2_combined",
+            protocol_group=f"{pack.manifest['track']}_C2_combined",
+            prompt_version="llm_prompt_ego_frame_v2",
             tracker="C2KinematicSmoothTracker",
             replan_period_s=0.5,
             horizon_s=20.0,

@@ -62,15 +62,19 @@ def run_closed_loop(pack, k, policy, filter_traffic=True):
     return hist[9:], calls
 
 
-def score_trajectory(pack, k, ego_states):
+def score_trajectory(pack, k, ego_states, ego_corners=None):
     """Compute 20 s CLS* and 18 sliding 3 s CLS* windows on executed ego trajectory."""
     ref = pack.referee(k)
     bg_scored = ref["background"][9:]
+    bg_corners = ref["background_corners"][9:] if "background_corners" in ref else None
+    log_corners = ref.get("logged_corners")
+    road_union = pack.road_union(k)
+    btol = pack.boundary_tolerance_m()
     logged_states = ref["logged"]
     guide = pack.guide(k)
     history_speed = ref["history_speed_prev"]
-    series = compute_series(ego_states, bg_scored, guide, 3.5, history_speed)
-    log_series = compute_series(logged_states, bg_scored, guide, 3.5, history_speed)
+    series = compute_series(ego_states, bg_scored, guide, 3.5, history_speed, bg_corners=bg_corners, ego_corners=ego_corners, road_union=road_union, boundary_tol=btol)
+    log_series = compute_series(logged_states, bg_scored, guide, 3.5, history_speed, bg_corners=bg_corners, ego_corners=log_corners, road_union=road_union, boundary_tol=btol)
     full = rating(series, log_series, 0, 200)
     mission = mission_progress(ego_states, pack.scene_input(k)["mission"])
     windows = []

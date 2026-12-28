@@ -11,41 +11,41 @@
 - **原始榜单 JSON**：<https://github.com/xiaoan17/Tactics-Drive-Bench/raw/main/docs/data/leaderboard.json>（网站亦可直接读取同目录 `data/leaderboard.json`）
 - **English overview**: Tactics-Drive-Bench evaluates pure-trajectory motion planners in continuous 20 s closed-loop intersection driving. Planners output 30 global `(x, y)` positions at 10 Hz and are executed by a shared C2-continuous kinematic smooth tracker (`0.5 s` replanning, `40` replans per mission). Background traffic replays non-reactively from SWIFTraj recordings. Every official leaderboard entry is re-verified in CI by replaying its planning `previews` through the public C2 executor and re-scoring executed poses against the public referee (`CLS*`, collision, corridor departure, progress, jerk, mission completion) and recomputing API cost from recorded token usage.
 
-> **中文简介**：本仓库是面向纯轨迹规划模型（含云端 LLM、本地规划模型与规则基线）的连续 20 秒交叉口闭环评测基准。评测协议固定重规划频率、跟踪器、参考走廊与非反应式交通回放，采用与第五章一致的 **CLS\*** 综合得分（并单列任务完成率、碰撞率、越廊率、推进距离、jerk 与 3 秒滑窗 CLS\*）。仓库提供可直接下载的矢量场景输入、逐次规划输出回执、零依赖纯 Python 评分器、Leaderboard 网页和“成本—CLS\*”帕累托前沿图。主榜默认在 **17 个通过起点重叠准入的场景（`permitted`）** 上排名；**7 个 `paired` 场景（`core`）** 作为核心子榜。
+> **中文简介**：本仓库是面向纯轨迹规划模型（含云端 LLM、本地规划模型与规则基线）的连续 20 秒交叉口闭环评测基准。当前主赛道已升级至 **`hurong-20s-v2026.1228`**（**30 个洁净、车号与时间窗互斥的交叉口任务：10 左转 + 10 直行 + 10 右转**，全部通过原始 SWIFTraj 四角零重叠、因果长轴航向对齐与缝隙闭合标注道路多边形核验；旧版 `hurong-19` 结果已冻结归档于 `archive/hurong-19/`）。评测协议固定重规划频率、跟踪器、参考引导线与非反应式交通回放，采用与第五章一致的 **CLS\*** 综合得分（并单列任务完成率、碰撞率、越界率、推进距离、jerk 与 3 秒滑窗 CLS\*），仓库同时修复了 LLM 提示词中将世界坐标速度误作自车系速度的缺陷。
 
 ![Cost–CLS* Pareto frontier](docs/assets/pareto_preview.png)
 
 ![Leaderboard preview](docs/assets/leaderboard_preview.png)
 
-## 1. 当前榜单（主榜 · 17 个准入场景 `permitted`）
+## 1. 当前榜单（主榜 · 30 个洁净场景 `hurong-20s-v2026.1228`）
 
 表格由 `tools/generate_readme.py` 直接从已核验的 `results/` 生成；**CI 禁止手工篡改汇总数字**。点击 `docs/index.html` 可切换指标、样本组、查看帕累托前沿或拖入你自己的 `submission.json` 实时预览排名。
 
 <!-- AUTO:LEADERBOARD:START -->
 | Rank | Model / Configuration | Type | CLS* ↑ | 3s CLS* ↑ | Col. ↓ | Off. ↓ | Completion ↑ | Δs (m) | Jerk ↓ | API Cost ($) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | GPT-6.3 Astra (high) | Cloud LLM | 34.32 | 72.53 | 52.9% | 5.9% | 94.1% | 153.8 | 0.88 | 28.672 |
-| 2 | TextDrive (v0.2.1) | Local LLM | 18.99 | 43.94 | 70.6% | 47.1% | 35.3% | 89.7 | 0.95 | 0 (local) |
-| 3 | Step 5 (low) | Cloud LLM | 5.50 | 35.10 | 88.2% | 29.4% | 41.2% | 83.2 | 2.55 | 1.876 |
-| 4 | Kimi K3.1 Pro (low) | Cloud LLM | 3.88 | 34.20 | 88.2% | 52.9% | 52.9% | 93.0 | 2.61 | 9.227 |
-| 5 | DeepSeek (none) | Cloud LLM | 0.00 | 15.47 | 76.5% | 82.4% | 41.2% | 85.0 | 5.48 | 0.213 |
-| 6 | Kimi K3.2 Flash (low) | Cloud LLM | 0.00 | 22.07 | 82.4% | 41.2% | 29.4% | 65.1 | 3.82 | 0.517 |
-| 7 | 匀速外推 CV (C2 跟踪) | Rule | 0.00 | 15.33 | 64.7% | 100.0% | 17.6% | 88.4 | 0.19 | 0 (local) |
-| ref | Human Log Reference (non-competing) | Log | 11.79 | 50.60 | 58.8% | 47.1% | 100.0% | 144.3 | 51.29 | — |
+| 1 | GPT-6.3 Astra (low) | Cloud LLM | 40.43 | 73.05 | 26.7% | 20.0% | 96.7% | 131.8 | 0.90 | 28.967 |
+| 2 | Kimi K3.1 Pro (low) | Cloud LLM | 20.19 | 52.22 | 53.3% | 20.0% | 93.3% | 117.1 | 1.02 | 13.000 |
+| 3 | Kimi K3.2 Flash (low) | Cloud LLM | 18.81 | 47.86 | 70.0% | 16.7% | 83.3% | 109.0 | 1.05 | 0.977 |
+| 4 | Step 5 (low) | Cloud LLM | 10.32 | 40.30 | 80.0% | 16.7% | 63.3% | 101.9 | 1.14 | 3.462 |
+| 5 | TextDrive v0.2.1 | Local LLM | 9.75 | 24.58 | 70.0% | 23.3% | 10.0% | 45.9 | 1.13 | 0 (local) |
+| 6 | 匀速外推 CV (C2 跟踪) | Rule | 6.19 | 34.22 | 70.0% | 56.7% | 3.3% | 77.2 | 0.23 | 0 (local) |
+| 7 | DeepSeek V4.1 Flash (none) | Cloud LLM | 2.97 | 41.31 | 90.0% | 26.7% | 90.0% | 124.1 | 0.99 | 0.421 |
+| ref | Human Log Reference (non-competing) | Log | 58.27 | 72.24 | 0.0% | 0.0% | 100.0% | 145.4 | 55.09 | — |
 <!-- AUTO:LEADERBOARD:END -->
 
-## 2. 云端 LLM 实测与成本—性能明细（主榜 17 景）
+## 2. 云端 LLM 实测与成本—性能明细（主榜 30 景）
 
 成本提供两个透明口径：① **Formula Cost（统一横轴口径）**：token `usage` × 网关 `/v1/models` 公示 `pricing` 单价，任何模型都可按统一规则复算；② **Gateway-Recorded Cost（网关实计）**：逐请求响应 ID 与本地 Magpie 网关用量记录 1:1 匹配后的实际计费求和（回执存于各条目 `cost_receipt.json`）。两者差异来自网关内部计费单价与公示单价表的细微差别。单次请求延迟中位数、CV 回退次数和全部原始响应均公开可核查。
 
 <!-- AUTO:PARETO:START -->
-| Model (short label) | API Model Route | Effort | Formula Cost (17 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |
+| Model (short label) | API Model Route | Effort | Formula Cost (30 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| DeepSeek (none) | `deepseek/deepseek-flash` | none | $0.2129 | $0.4258 | $12.52 | 0.63 | 0.00 | 15.47 | ★ |
-| Kimi K3.2 Flash (low) | `kimi-code-cn/k3.2-flash` | low | $0.5170 | $0.5170 | $30.41 | 1.71 | 0.00 | 22.07 |  |
-| Step 5 (low) | `stepfun-cn/step-5` | low | $1.8763 | $1.8763 | $110.37 | 2.66 | 5.50 | 35.10 | ★ |
-| Kimi K3.1 Pro (low) | `volcengine/kimi-k3-1-pro-261024` | low | $9.2265 | $7.0033 | $542.74 | 13.12 | 3.88 | 34.20 |  |
-| GPT-6.3 Astra (high) | `nmfuture/gpt-6.3-astra` | high | $28.6716 | $28.6716 | $1686.56 | 12.54 | 34.32 | 72.53 | ★ |
+| DeepSeek V4.1 Flash (none) | `deepseek/deepseek-flash` | none | $0.4212 | $0.8424 | $14.04 | 0.92 | 2.97 | 41.31 | ★ |
+| Kimi K3.2 Flash (low) | `kimi-code-cn/k3.2-flash` | low | $0.9766 | $0.9766 | $32.55 | 1.68 | 18.81 | 47.86 | ★ |
+| Step 5 (low) | `stepfun-cn/step-5` | low | $3.4618 | $3.4618 | $115.39 | 2.42 | 10.32 | 40.30 |  |
+| Kimi K3.1 Pro (low) | `volcengine/kimi-k3-1-pro-261024` | low | $13.0005 | $8.5152 | $433.35 | 10.16 | 20.19 | 52.22 | ★ |
+| GPT-6.3 Astra (low) | `nmfuture/gpt-6.3-astra` | low | $28.9668 | $28.9668 | $965.56 | 6.05 | 40.43 | 73.05 | ★ |
 <!-- AUTO:PARETO:END -->
 
 ## 3. 零依赖快速开始（Python ≥ 3.9 标准库）
@@ -56,7 +56,7 @@
 git clone https://github.com/xiaoan17/Tactics-Drive-Bench.git
 cd Tactics-Drive-Bench
 
-# 1) 运行内置基线（cv / follow / stop）在指定场景或全部 19 景
+# 1) 运行内置基线（cv / follow / stop）在指定场景或全部 30 景
 python3 -m tactics_bench run --policy follow --scene all --out /tmp/tdb-follow --model-name "Follow Baseline"
 python3 -m tactics_bench score /tmp/tdb-follow
 
@@ -78,9 +78,10 @@ python3 -m http.server 8000 --directory docs
 ```bash
 export OPENAI_API_KEY=...    # 或使用 LLM_API_KEY（切勿提交到 git）
 python3 tools/run_llm_arena.py \
+  --pack benchmarks/hurong-30-v2026.1228 \
   --endpoint https://api.example.com/v1/chat/completions \
   --model your-model-id --name "Your LLM Name" --effort low \
-  --run-id llm-your-model --cohort permitted --concurrency 6 \
+  --run-id llm-your-model --cohort all --concurrency 6 \
   --input-price 2.0 --cached-price 0.2 --output-price 8.0
 ```
 
@@ -95,26 +96,20 @@ python3 tools/run_llm_arena.py \
 - **环境交通**：背景车辆按实测日志非反应式回放，不响应自车动作；模型可见的邻车历史采用与主会话 `v0.2.1` 一致的因果滤波（`tactics_bench/stabilize.py`），每轮选取当前 50 m 内最近的至多 16 辆车。
 - **任务完成**：自车需先正向穿过指定进口断面，再正向穿过目标出口断面，驶出方向与目标航向误差 ≤ 45°、位移超过 0.15 m，且继续沿出口法向越过断面至少 1 m。完成率单列，不直接并入 CLS*。
 
-### 4.2 CLS* 指标定义
+### 4.2 改版升级要点（`hurong-20s-v2026.1228` 相对旧版 `hurong-19`）
 
-参考第五章综合得分公式，其中可行驶区域用本景参考引导折线两侧半宽 `3.5 m` 的缓冲走廊近似（因此记作开发口径 `CLS*`）：
+- **原始四角几何与因果航向修复**：旧版 `hurong-19` 使用 `hypot(u,v) > 0.6` 时的速度方向推导航向，导致低速静止车出现高达 `88°` 的横摆伪影（如 `C4_R vid=23`）。`hurong-20s-v2026.1228` 直接在 `referee/` 保存 SWIFTraj 原始 `ground_corners` 供纯 Python SAT 判碰，并从四角长轴 + 因果滞回恢复车身 `yaw`（全量 856,859 车帧最大偏差 `0.002°`、中心偏差 `0.06 mm`）。
+- **真实标注道路多边形边界**：6 个有底图路口（`C4/D1/D2/E1/E2/E3`）均改用缝隙闭合后的 F1 标注道路多边形判定越界（`road_boundaries/<site>.json`），取代旧版 `±3.5 m` 代理走廊。
+- **均衡且独立的 30 景洁净主集**：固定 `10 左转 + 10 直行 + 10 右转`（覆盖 6 站 12 条路线、`support ≥ 3`），车号与时间窗严格互斥，人类回放 `0%` 碰撞、`0%` 越界、`100%` 完成（`CLS* = 58.27`，3s `CLS* = 72.24`）。
+- **LLM 提示词坐标系修复**：修复了 `tactics_bench/prompt.py` 中将世界坐标系速度误传作自车坐标系速度的缺陷。
+- **CLS\* 公式说明**：维持 `45/35/20` 权重与碰撞/越界清零；因真实路口净距通常 `< 1.5 m` 且原始 10 Hz 检测框存在帧间抖动（影响 `Human Log` 原始 `jerk`），理论 `100` 分为理想上限，`Human Log Reference` 实测参考分约 `58.27`（若 `jerk=0` 为 `78.27`）。
 
-```text
-若任一步发生车身接触（Col）或越廊（Off），CLS* = 0
-否则 CLS* = 45·clip(Δs / max(Δs_log, 2), 0, 1) + 35·clip(c_min / 1.5, 0, 1) + 20·clip(1 − j̄ / 4.1, 0, 1)
-```
+### 4.3 样本集说明
 
-- `Δs` 为沿参考折线的投影弧长推进；`Δs_log` 为同窗口实测自车弧长推进（分母下限 2 m）；`c_min` 为评价步内对全部有效背景车的最小 OBB 净距（上限 50 m）；`j̄` 为纵向加速度绝对差分均值（jerk 归一化上限 `4.1 m/s³`）。
-- 接触与越廊统计范围为第 1 至 200 个执行步。实测参考轨迹在矩形代理几何与走廊代理下也可能出现接触或越廊，因此 `Human Log Reference` 仅作非参赛对照展示。
-- **边界声明**：CLS* 中的越廊与接触来自局部几何代理，不等同于法定车道压线、信号灯违规或真实事故责任；非反应式回放也不等同于交通流与自车实时博弈的响应式仿真。本基准适合比较纯轨迹规划器的闭环稳定性、交通流适应性与信息利用能力。
-
-### 4.3 样本质量准入分层（固定规则，与模型成绩无关）
-
-| Cohort | 场景数 | 规则 |
+| Pack / Cohort | 场景数 | 规则 |
 |---|---:|---|
-| `permitted`（主榜默认） | **17** | 剔除接管瞬间已存在车框重叠的 `D1_L`、`E1_S`（`permitted == true`） |
-| `core` | **7** | `eligibility == paired`：实测轨迹在矩形与原始四角两种几何下均能无接触行驶满 20 s |
-| `all` / `all_in_run` | 19（或本次运行全集） | 含数据诊断场景，用于误差归因与几何敏感性分析 |
+| `hurong-30-v2026.1228`（当前主榜） | **30** | 10L / 10S / 10R；原始四角全 210 帧零重叠、严格道路内、完成于 `[0.5, 19.5] s`、`guide` 余量 `≥ 2 m` |
+| `hurong-19`（归档于 `archive/hurong-19/`） | 17/19 | 旧版 `v0.2.1` 冻结复现集（含 `source_overlap` 与低速航向瑕疵） |
 
 ## 5. 公开输入、输出与防篡改验证
 

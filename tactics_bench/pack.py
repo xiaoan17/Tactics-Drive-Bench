@@ -8,7 +8,7 @@ from .metrics import mission_progress
 from .stabilize import Traffic
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PACK = ROOT / "benchmarks" / "hurong-19"
+DEFAULT_PACK = ROOT / "benchmarks" / "hurong-30-v2026.1228"
 
 
 class BenchPack:
@@ -22,6 +22,7 @@ class BenchPack:
         self._inputs = {}
         self._referee = {}
         self._s_list = {}
+        self._road_unions = {}
 
     def scene_input(self, k):
         if k not in self._inputs:
@@ -37,6 +38,17 @@ class BenchPack:
     def guide(self, k):
         return self.scene_input(k)["guide"]
 
+    def road_union(self, k):
+        """Return seam-closed road polygons for v2 packs, or None for legacy corridor packs."""
+        site = self.scene_input(k)["mission"]["map_id"]
+        if site not in self._road_unions:
+            rbp = self.root / "road_boundaries" / f"{site}.json"
+            self._road_unions[site] = json.loads(rbp.read_text(encoding="utf-8"))["polygons"] if rbp.exists() else None
+        return self._road_unions[site]
+
+    def boundary_tolerance_m(self):
+        return float(self.manifest.get("boundary_tolerance_m", 0.05))
+
     def s_list(self, k):
         if k not in self._s_list:
             self._s_list[k] = polyline_metrics(self.guide(k))
@@ -51,13 +63,15 @@ class BenchPack:
         return project_polyline(x, y, self.guide(k), s_list)[0]
 
     def eligible_scenes(self, cohort="all"):
-        """cohort: 'all' (19) | 'permitted' (17) | 'core' (7 paired)."""
+        """cohort: 'all' | 'permitted' | 'core' (legacy hurong-19) | 'medium_jitter'."""
         out = []
         for k in self.scenes:
             a = self.admission[k]
             if cohort == "permitted" and not a["permitted"]:
                 continue
             if cohort == "core" and a["eligibility"] != "paired":
+                continue
+            if cohort == "medium_jitter" and float(a.get("d2p_p95_m", 999.0)) > 0.40:
                 continue
             out.append(k)
         return out

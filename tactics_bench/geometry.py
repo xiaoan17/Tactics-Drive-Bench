@@ -164,3 +164,66 @@ def obb_in_corridor(corners, polyline_points, half_width=3.5, s_list=None):
         if project_polyline(x, y, polyline_points, s_list)[1] > half_width + 1e-9:
             return False
     return True
+
+
+def _point_in_ring(px, py, ring):
+    inside = False
+    n = len(ring)
+    for i in range(n):
+        x1, y1 = ring[i]
+        x2, y2 = ring[(i + 1) % n]
+        if point_segment_distance(px, py, x1, y1, x2, y2) < 1e-9:
+            return True
+        if (y1 > py) != (y2 > py):
+            xin = (x2 - x1) * (py - y1) / (y2 - y1) + x1
+            if px < xin:
+                inside = not inside
+    return inside
+
+
+def _dist_to_ring(px, py, ring):
+    best = float("inf")
+    for i in range(len(ring)):
+        x1, y1 = ring[i]
+        x2, y2 = ring[(i + 1) % len(ring)]
+        d = point_segment_distance(px, py, x1, y1, x2, y2)
+        if d < best:
+            best = d
+    return best
+
+
+def _poly_bbox(ring):
+    xs = [p[0] for p in ring]
+    ys = [p[1] for p in ring]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def point_in_road_union(px, py, road_union, tol=0.05):
+    """Check if (px, py) lies inside (or within tol metres of) a list of {outer, holes} polygons."""
+    for poly in road_union:
+        bb = poly.get("_bbox")
+        if bb is None:
+            bb = _poly_bbox(poly["outer"])
+            poly["_bbox"] = bb
+        if px < bb[0] - tol or px > bb[2] + tol or py < bb[1] - tol or py > bb[3] + tol:
+            continue
+        if _point_in_ring(px, py, poly["outer"]):
+            in_hole = False
+            for h in poly.get("holes", ()):
+                if _point_in_ring(px, py, h):
+                    if _dist_to_ring(px, py, h) > tol + 1e-9:
+                        in_hole = True
+                        break
+            if not in_hole:
+                return True
+        elif tol > 0.0 and _dist_to_ring(px, py, poly["outer"]) <= tol + 1e-9:
+            return True
+    return False
+
+
+def poly_in_road_union(corners, road_union, tol=0.05):
+    """True iff every footprint corner is inside (or within tol m of) the road union."""
+    for px, py in corners:
+        if not point_in_road_union(px, py, road_union, tol=tol):
+            return False
+    return True

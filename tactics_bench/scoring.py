@@ -52,6 +52,10 @@ def cohorts_for_episodes(episodes, admission):
         "core": [e for e in episodes if admission[e["scene"]]["eligibility"] == "paired"],
         "all_in_run": list(episodes),
     }
+    if any("d2p_p95_m" in admission[e["scene"]] for e in episodes):
+        mj = [e for e in episodes if float(admission[e["scene"]].get("d2p_p95_m", 999.0)) <= 0.40]
+        if mj:
+            groups["medium_jitter"] = mj
     if len(episodes) != len([k for k in admission if admission[k]["permitted"]]):
         # also provide all_19 when run covers the full 19
         if len(episodes) == len(admission):
@@ -204,9 +208,14 @@ def verify_submission_dir(run_dir, pack=None, tol=1e-9):
             max_diff = max(abs(a - b) for row_a, row_b in zip(exec_states, tr["executed"]) for a, b in zip(row_a, row_b))
             assert max_diff < 1e-6, f"Executor replay mismatch in {run_dir} {k}: {max_diff}"
             bg_scored = ref["background"][9:]
+            bg_corners = ref["background_corners"][9:] if "background_corners" in ref else None
+            log_corners = ref.get("logged_corners")
+            ego_c = None if "previews" in tr else log_corners
+            road_union = pack.road_union(k)
+            btol = pack.boundary_tolerance_m()
             guide = pack.guide(k)
-            series = compute_series(exec_states, bg_scored, guide, 3.5, ref["history_speed_prev"])
-            log_series = compute_series(ref["logged"], bg_scored, guide, 3.5, ref["history_speed_prev"])
+            series = compute_series(exec_states, bg_scored, guide, 3.5, ref["history_speed_prev"], bg_corners=bg_corners, ego_corners=ego_c, road_union=road_union, boundary_tol=btol)
+            log_series = compute_series(ref["logged"], bg_scored, guide, 3.5, ref["history_speed_prev"], bg_corners=bg_corners, ego_corners=log_corners, road_union=road_union, boundary_tol=btol)
             full = rating(series, log_series, 0, 200)
             e = ep_by_scene[k]
             assert abs(full["cls"] - e["cls"]) < 1e-6 and full["col"] == e["col"] and full["off"] == e["off"], (

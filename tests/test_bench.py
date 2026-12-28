@@ -2,7 +2,7 @@ import math
 import unittest
 from pathlib import Path
 
-from tactics_bench.geometry import obb_corners, obb_distance, obb_overlap, project_polyline, obb_in_corridor
+from tactics_bench.geometry import obb_corners, obb_distance, obb_overlap, project_polyline, obb_in_corridor, poly_in_road_union
 from tactics_bench.metrics import rating, compute_series, mission_progress
 from tactics_bench.scoring import compute_cost_usd, pareto_frontier, verify_submission_dir
 from tactics_bench.pack import BenchPack
@@ -28,6 +28,13 @@ class TestGeometryAndMetrics(unittest.TestCase):
         s, d = project_polyline(7.0, 2.0, line)
         self.assertAlmostEqual(s, 7.0, places=6)
         self.assertAlmostEqual(d, 2.0, places=6)
+        road = [dict(
+            outer=[(0.0, 0.0), (20.0, 0.0), (20.0, 20.0), (0.0, 20.0)],
+            holes=[[(8.0, 8.0), (12.0, 8.0), (12.0, 12.0), (8.0, 12.0)]],
+        )]
+        self.assertTrue(poly_in_road_union(obb_corners(4, 4, 0, 2, 1), road, tol=0.05))
+        self.assertFalse(poly_in_road_union(obb_corners(10, 10, 0, 2, 1), road, tol=0.05))
+        self.assertFalse(poly_in_road_union(obb_corners(22, 10, 0, 2, 1), road, tol=0.05))
 
     def test_cls_zeroing_and_weights(self):
         n = 31
@@ -59,14 +66,16 @@ class TestGeometryAndMetrics(unittest.TestCase):
 class TestPackAndExecutor(unittest.TestCase):
     def test_pack_admission_and_input_isolation(self):
         pack = BenchPack()
-        self.assertEqual(len(pack.scenes), 19)
-        self.assertEqual(len(pack.eligible_scenes("permitted")), 17)
-        self.assertEqual(len(pack.eligible_scenes("core")), 7)
+        self.assertEqual(pack.manifest["track"], "hurong-20s-v2026.1228")
+        self.assertEqual(len(pack.scenes), 30)
+        self.assertEqual(len(pack.eligible_scenes("permitted")), 30)
         for k in pack.scenes:
             inp = pack.scene_input(k)
             self.assertNotIn("background", inp)
+            self.assertNotIn("background_corners", inp)
             self.assertNotIn("logged", inp)
             self.assertEqual(len(inp["history"]), 10)
+            self.assertIsNotNone(pack.road_union(k))
 
     def test_c2_track_deterministic_and_reference_entry(self):
         pack = BenchPack()

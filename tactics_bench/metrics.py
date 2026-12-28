@@ -1,41 +1,48 @@
 """CLS* and closed-loop metrics, matching Tactics-Drive-Bench Replay rating protocol."""
 import math
-from .geometry import obb_corners, obb_distance, obb_overlap, project_polyline, polyline_metrics
+from .geometry import obb_corners, obb_distance, obb_overlap, poly_in_road_union, project_polyline, polyline_metrics
 
 
 def clip(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def compute_series(ego_states, bg_frames, guide, half_width, history_speed):
-    """Compute per-step time series over 201 ego poses (t = 0.0 .. 20.0 s, 10 Hz)."""
+def compute_series(ego_states, bg_frames, guide, half_width, history_speed, bg_corners=None, ego_corners=None, road_union=None, boundary_tol=0.05):
+    """Compute per-step time series over 201 ego poses (t = 0.0 .. 20.0 s, 10 Hz).
+
+    For legacy hurong-19 packs (bg_corners=None, road_union=None), uses reconstructed
+    OBBs and +/-half_width corridor around guide. For v2026.1228+ packs, uses exact raw
+    4-corner polygons for SAT collision/clearance and real road_union polygons for off-road.
+    """
     s_list, _ = polyline_metrics(guide)
     n = len(ego_states)
-    boxes = [obb_corners(z[0], z[1], z[2], z[5], z[6]) for z in ego_states]
+    boxes = [list(ego_corners[j]) for j in range(n)] if ego_corners is not None else [obb_corners(z[0], z[1], z[2], z[5], z[6]) for z in ego_states]
     clear = [50.0] * n
     ttime = [10.0] * n
     hits = [[] for _ in range(n)]
     off = [False] * n
     for j in range(n):
         eg = boxes[j]
-        # corridor check: all 4 corners within half_width of guide polyline
-        in_corr = True
-        for px, py in eg:
-            if project_polyline(px, py, guide, s_list)[1] > half_width + 1e-7:
-                in_corr = False
-                break
-        off[j] = not in_corr
+        if road_union is not None:
+            off[j] = not poly_in_road_union(eg, road_union, tol=boundary_tol)
+        else:
+            # legacy corridor check: all 4 corners within half_width of guide polyline
+            in_corr = True
+            for px, py in eg:
+                if project_polyline(px, py, guide, s_list)[1] > half_width + 1e-7:
+                    in_corr = False
+                    break
+            off[j] = not in_corr
         frame = bg_frames[j] if j < len(bg_frames) else {}
+        cframe = bg_corners[j] if (bg_corners is not None and j < len(bg_corners)) else None
         for vid, b in frame.items():
             dx0, dy0 = b[0] - ego_states[j][0], b[1] - ego_states[j][1]
             d2 = dx0 * dx0 + dy0 * dy0
             half_diag_sum = 0.5 * (math.hypot(b[5], b[6]) + math.hypot(ego_states[j][5], ego_states[j][6]))
             lb = math.sqrt(d2) - half_diag_sum if d2 > half_diag_sum * half_diag_sum else 0.0
-            # Exact lower bound: gap cannot be smaller than lb. Skip only when it can
-            # neither improve current frame clearance nor affect TTC below its cap.
             if lb > clear[j] and lb > 50.0:
                 continue
-            bc = obb_corners(b[0], b[1], b[2], b[5], b[6])
+            bc = cframe[vid] if (cframe is not None and vid in cframe) else obb_corners(b[0], b[1], b[2], b[5], b[6])
             sep = obb_distance(eg, bc)
             if sep <= 1e-9:
                 sep = 0.0

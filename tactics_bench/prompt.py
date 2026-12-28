@@ -52,6 +52,7 @@ def render_user_prompt(obs):
     z = obs["ego"][-1]
     x0, y0, h0 = z[0], z[1], z[2]
     vx0, vy0 = z[3], z[4]
+    lvx0, lvy0 = to_local(vx0, vy0, h0, 0.0, 0.0, h0)
     L, W = z[5], z[6]
     lines = []
     lines.append("1. 自车状态（当前自车坐标系：x 向前，y 向左，单位 m；航向 rad）：")
@@ -59,14 +60,14 @@ def render_user_prompt(obs):
     for idx, st in enumerate(obs["ego"]):
         t_rel = (idx - 9) * 0.1
         lx, ly = to_local(st[0], st[1], st[2], x0, y0, h0)
-        lvx, lvy = to_local(st[3], st[4], st[2], 0.0, 0.0, 0.0)
+        lvx, lvy = to_local(st[3], st[4], st[2], 0.0, 0.0, h0)
         lh = _wrap(st[2] - h0)
         tag = "t-0s (当前)" if idx == 9 else f"t{t_rel:+.1f}s"
         lines.append(f"- {tag}: pos=({lx:.3f}, {ly:.3f}), heading={lh:.3f}, vel=({lvx:.3f}, {lvy:.3f})")
     lines.append(
         f"2. 导航任务：任务意图 maneuver={obs['nav']['command']}，当前阶段 phase={obs['nav']['phase']}，"
         f"当前引导指令 action={obs['nav']['action']}，目标出口道路编号={obs['nav']['target_road']}。"
-        f"当前自车速度 vx={vx0:.3f} m/s, vy={vy0:.3f} m/s。"
+        f"当前自车速度 vx={lvx0:.3f} m/s, vy={lvy0:.3f} m/s。"
     )
     hw = float(obs.get("corridor_half_width_m", 3.5))
     lines.append(
@@ -88,15 +89,14 @@ def render_user_prompt(obs):
         last_i, cur = valid[-1]
         first_i, first_q = valid[0]
         lx, ly = to_local(cur[0], cur[1], cur[2], x0, y0, h0)
-        lvx, lvy = to_local(cur[3], cur[4], cur[2], 0.0, 0.0, 0.0)
+        lvx, lvy = to_local(cur[3], cur[4], cur[2], 0.0, 0.0, h0)
         speed = math.hypot(lvx, lvy)
         lh = _wrap(cur[2] - h0)
-        dx = cur[0] - first_q[0]
-        dy = cur[1] - first_q[1]
+        dx, dy = to_local(cur[0] - first_q[0], cur[1] - first_q[1], cur[2], 0.0, 0.0, h0)
         elapsed = max(0.1, (last_i - first_i) * 0.1)
         dist = math.hypot(lx, ly)
-        nb_rows.append((dist, f"  - id={vid} | 相对位置=({lx:.2f}, {ly:.2f}) | 距离={dist:.1f}m | 航向={lh:.2f} | 速度={speed:.2f}m/s "
-                              f"| 近{elapsed:.1f}s位移=({dx:.2f}, {dy:.2f})m | 尺寸(L,W)=({cur[5]:.2f}, {cur[6]:.2f})"))
+        nb_rows.append((dist, f"  - id={vid} | 相对位置=({lx:.2f}, {ly:.2f}) | 距离={dist:.1f}m | 航向={lh:.2f} | 速度={speed:.2f}m/s (vx={lvx:.2f}, vy={lvy:.2f}) "
+                              f"| 近{elapsed:.1f}s自车系位移=({dx:.2f}, {dy:.2f})m | 尺寸(L,W)=({cur[5]:.2f}, {cur[6]:.2f})"))
     nb_rows.sort(key=lambda r: r[0])
     if nb_rows:
         lines.extend(r[1] for r in nb_rows[:16])

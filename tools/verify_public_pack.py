@@ -16,9 +16,9 @@ from tactics_bench.scoring import build_leaderboard
 def main():
     pack = BenchPack()
     m = pack.manifest
-    assert len(m["scenes"]) == 19
-    assert len(pack.eligible_scenes("permitted")) == 17
-    assert len(pack.eligible_scenes("core")) == 7
+    n_scenes = len(m["scenes"])
+    n_perm = len(pack.eligible_scenes("permitted"))
+    assert n_scenes == 30 and n_perm == 30, f"Expected 30 clean scenes in {pack.root}, got {n_scenes}/{n_perm}"
 
     # 1. File SHA-256 integrity
     for rel, digest in m["files_sha256"].items():
@@ -28,7 +28,7 @@ def main():
     # 2. Input / referee isolation: public input files must not leak future ego or future background
     for k in m["scenes"]:
         inp = pack.scene_input(k)
-        for forbidden in ("logged", "truth", "background", "referee", "future_ego"):
+        for forbidden in ("logged", "truth", "background", "background_corners", "logged_corners", "referee", "future_ego"):
             assert forbidden not in inp, f"Forbidden future field {forbidden} in public input {k}"
         assert len(inp["history"]) == 10
         assert len(inp["guide"]) >= 2
@@ -59,6 +59,11 @@ def main():
             print("Committed leaderboard.json matches recomputed cohorts (within 1e-7 tolerance).")
         for e in fresh["entries"]:
             assert e["verification"]["trace_replay_checked"], f"{e['run_id']} lacks trace replay"
+            if e["model"]["kind"] == "human_log":
+                lm = e["cohorts"]["permitted"]
+                assert lm["collision_rate"] == 0.0 and lm["off_corridor_rate"] == 0.0 and lm["completed_rate"] == 1.0, (
+                    f"Human Log Reference must be clean on {m['track']}: {lm}"
+                )
             print(f"  OK {e['run_id']}: n={e['verification']['scenes_present']} "
                   f"CLS*(permitted)={e['cohorts']['permitted']['cls']:.4f} cost=${e['cost']['total_usd']:.4f}")
 

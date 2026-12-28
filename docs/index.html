@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tactics-Drive-Bench · Leaderboard &amp; Pareto</title>
-<meta name="description" content="Pure-trajectory 20-second closed-loop intersection driving benchmark — Hurong-19.">
+<meta name="description" content="Pure-trajectory 20-second closed-loop intersection driving benchmark — Hurong-30 (v2026.1228).">
 <script>
   try {
     var qTheme = new URLSearchParams(location.search).get("theme");
@@ -58,7 +58,7 @@
   <div class="wrap hero-inner">
     <div class="hero-main">
       <h1>连续交叉口驾驶基准</h1>
-      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · 17 景评测集</p>
+      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · 30 景洁净集 (v2026.1228 · 10左/10直/10右)</p>
     </div>
 
     <div class="hero-stats" id="kpis">
@@ -88,7 +88,7 @@
     <div class="panel-head">
       <div class="head-title">
         <h2>排行榜</h2>
-        <span class="count-pill" id="lbCohortBadge">17 景</span>
+        <span class="count-pill" id="lbCohortBadge">30 景 · v2026.1228</span>
       </div>
       <div class="lb-tools">
         <div class="seg-light" id="kindSeg">
@@ -118,7 +118,7 @@
             <th data-key="cls" class="col-num is-sorted" data-dir="-1">CLS* <span class="th-dir">↑</span></th>
             <th data-key="windows_3s_cls" class="col-num">3s CLS* <span class="th-dir">↑</span></th>
             <th data-key="collision_rate" class="col-num">碰撞 <span class="th-dir">↓</span></th>
-            <th data-key="off_corridor_rate" class="col-num">越廊 <span class="th-dir">↓</span></th>
+            <th data-key="off_corridor_rate" class="col-num">越界 <span class="th-dir">↓</span></th>
             <th data-key="completed_rate" class="col-num">完成率 <span class="th-dir">↑</span></th>
             <th data-key="ds" class="col-num">推进 m</th>
             <th data-key="jerk" class="col-num">Jerk <span class="th-dir">↓</span></th>
@@ -200,13 +200,13 @@
     <div class="panel-head">
       <div class="head-title">
         <h2>逐场景结果</h2>
-        <span class="count-pill" id="matrixCountBadge">17 景</span>
+        <span class="count-pill" id="matrixCountBadge">30 景</span>
       </div>
       <div class="matrix-right">
         <div class="mx-keys">
           <span class="mk"><i class="mk-pass"></i>得分</span>
           <span class="mk"><i class="mk-col"></i>碰</span>
-          <span class="mk"><i class="mk-off"></i>越廊</span>
+          <span class="mk"><i class="mk-off"></i>越界</span>
           <span class="mk"><i class="mk-both"></i>碰+越</span>
           <span class="mk"><b class="mk-dot"></b>完成</span>
         </div>
@@ -220,7 +220,7 @@
   <!-- 4. COLLAPSIBLE SECONDARY PANELS -->
   <div class="drawer-stack">
     <details class="fold" id="methodology">
-      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 17 景</span></summary>
+      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 30 景 · v2026.1228</span></summary>
       <div class="fold-body method-grid">
         <div>
           <div class="eq-box">
@@ -239,9 +239,9 @@
         </div>
         <div>
           <div class="method-facts">
-            <span>评测场景：17 个有效交叉口任务（固定剔除起点重叠的 <code>D1_L</code>、<code>E1_S</code>）</span>
+            <span>评测场景：30 个洁净交叉口任务（v2026.1228，10 左 / 10 直 / 10 右，车号与时间窗互斥，人类回放 0 碰 0 越界）</span>
             <span>跟踪器：<code>C2KinematicSmoothTracker</code>（10 Hz，前 5 步）</span>
-            <span>走廊代理：参考线 ±3.5 m · 非反应式交通回放</span>
+            <span>碰撞与边界：原始 SWIFTraj 四角多边形 SAT 判碰 + 缝隙闭合标注道路边界</span>
             <span>成本双口径：Formula（主）与网关实计（<code>cost_receipt.json</code>）</span>
           </div>
         </div>

@@ -13,6 +13,7 @@ def fmt(v, d=2):
 
 def main():
     data = json.loads((ROOT / "docs" / "data" / "leaderboard.json").read_text(encoding="utf-8"))
+    n_perm = sum(1 for a in data.get("admission", {}).values() if a.get("permitted")) or 30
     entries = [e for e in data["entries"] if e.get("verification", {}).get("leaderboard_eligible")]
     non_ref = [e for e in entries if e["model"]["kind"] != "human_log"]
     non_ref.sort(key=lambda e: e["cohorts"]["permitted"]["cls"], reverse=True)
@@ -59,11 +60,11 @@ def main():
     front.sort(key=lambda e: e.get("cohort_cost_usd", {}).get("permitted", e["cost"]["total_usd"]))
 
     plines = [
-        "| Model (short label) | API Model Route | Effort | Formula Cost (17 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |",
+        f"| Model (short label) | API Model Route | Effort | Formula Cost ({n_perm} scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for e in llms:
-        c17 = e.get("cohort_cost_usd", {}).get("permitted", e["cost"]["total_usd"])
+        c_tot = e.get("cohort_cost_usd", {}).get("permitted", e["cost"]["total_usd"])
         m = e["cohorts"]["permitted"]
         lat = (e.get("latency") or {}).get("median_s")
         is_f = "★" if e in front else ""
@@ -71,7 +72,7 @@ def main():
         gw_txt = f"${gw:.4f}" if gw is not None else "—"
         plines.append(
             f"| {e['config'].get('short_label', e['model']['name'])} | `{e['model'].get('api_model_id', '')}` | "
-            f"{e['config'].get('reasoning_effort') or 'default'} | ${c17:.4f} | {gw_txt} | ${c17/17*1000:.2f} | "
+            f"{e['config'].get('reasoning_effort') or 'default'} | ${c_tot:.4f} | {gw_txt} | ${c_tot/n_perm*1000:.2f} | "
             f"{fmt(lat, 2)} | {fmt(m['cls'])} | {fmt(m['windows_3s_cls'])} | {is_f} |"
         )
 

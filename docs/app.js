@@ -101,9 +101,10 @@
   function cohortMetrics(e) { return (e.cohorts && e.cohorts[state.cohort]) || e.leaderboard_metrics || e.metrics || {}; }
   function pointCost(e) {
     const m = cohortMetrics(e);
-    const nTotal = (e.verification && e.verification.scenes_present) || m.n || 17;
+    const nPerm = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
+    const nTotal = (e.verification && e.verification.scenes_present) || m.n || nPerm;
     const total = Number((e.cost && e.cost.total_usd) || 0);
-    const nC = m.n || (state.cohort === "core" ? 7 : 17);
+    const nC = m.n || (state.cohort === "core" ? 7 : nPerm);
     let c = total;
     if (e.cohort_cost_usd && e.cohort_cost_usd[state.cohort] != null) c = Number(e.cohort_cost_usd[state.cohort]);
     else if (total > 0 && nC !== nTotal) c = total * (nC / nTotal);
@@ -155,8 +156,9 @@
 
   /* -------------------- HERO KPIs -------------------- */
   function updateKPIs(front) {
-    $("lbCohortBadge").textContent = "17 景";
-    $("matrixCountBadge").textContent = "17 景";
+    const nPermBadge = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
+    $("lbCohortBadge").textContent = `${nPermBadge} 景 · v2026.1228`;
+    $("matrixCountBadge").textContent = `${nPermBadge} 景`;
 
     const comp = allEntries().filter((e) => !e.local && e.model.kind !== "human_log" && e.verification && e.verification.leaderboard_eligible);
     const cloud = comp.filter((e) => e.model.kind === "llm_api");
@@ -310,8 +312,9 @@
 
     svgEl("line", { x1: ml, y1: mt + ph, x2: ml + pw, y2: mt + ph, stroke: axisCol, "stroke-width": 1.6 }, svg);
     svgEl("line", { x1: ml, y1: mt, x2: ml, y2: mt + ph, stroke: axisCol, "stroke-width": 1.6 }, svg);
+    const nAxis = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
     svgEl("text", { x: ml + pw / 2, y: H - 14, "text-anchor": "middle", fill: inkCol, "font-size": 12.5, "font-weight": 750 }, svg).textContent =
-      (state.xCost === "per1k" ? "USD / 千景" : `API 花费 (USD · ${state.cohort === "core" ? "7景" : "17景"})`) + (state.logX ? " · 对数" : "") + " →";
+      (state.xCost === "per1k" ? "USD / 千景" : `API 花费 (USD · ${state.cohort === "core" ? "7景" : nAxis + "景"})`) + (state.logX ? " · 对数" : "") + " →";
     svgEl("text", { x: 20, y: mt + ph / 2, "text-anchor": "middle", fill: inkCol, "font-size": 12.5, "font-weight": 750, transform: `rotate(-90 20 ${mt + ph / 2})` }, svg).textContent = meta.label + " ↑";
 
     const sorted = [...rawPts].sort((a, b) => (frontIds.has(a.id) ? 1 : 0) - (frontIds.has(b.id) ? 1 : 0));
@@ -392,7 +395,7 @@
             `<span class="tip-k">${esc(meta.short)}</span><span class="tip-v tip-v-acc">${fmtMetric(p.metric, meta)}</span>` +
             `<span class="tip-k">Formula</span><span class="tip-v">${fmtDollar(p.cost, p.cost < 10 ? 3 : 2)}</span>` +
             (state.cohort === "permitted" && e.cost.gateway_recorded_usd != null ? `<span class="tip-k">网关实计</span><span class="tip-v">$${num(e.cost.gateway_recorded_usd, 3)}</span>` : "") +
-            `<span class="tip-k">碰撞 / 越廊</span><span class="tip-v">${num(m.collision_rate * 100, 1)}% / ${num(m.off_corridor_rate * 100, 1)}%</span>` +
+            `<span class="tip-k">碰撞 / 越界</span><span class="tip-v">${num(m.collision_rate * 100, 1)}% / ${num(m.off_corridor_rate * 100, 1)}%</span>` +
             `<span class="tip-k">完成率</span><span class="tip-v">${num(m.completed_rate * 100, 1)}%</span>` +
             (e.latency && e.latency.median_s != null ? `<span class="tip-k">延迟 P50</span><span class="tip-v">${num(e.latency.median_s, 2)} s</span>` : "") +
             `</div>` +
@@ -446,7 +449,7 @@
       { k: "cls", t: "CLS*", d: "↑", max: Math.max(20, ...list.map((e) => cohortMetrics(e).cls || 0)) * 1.08, f: (v) => num(v, 2) },
       { k: "windows_3s_cls", t: "3s CLS*", d: "↑", max: Math.max(55, ...list.map((e) => cohortMetrics(e).windows_3s_cls || 0)) * 1.05, f: (v) => num(v, 2) },
       { k: "completed_rate", t: "完成率", d: "↑", max: 1, f: (v) => num(v * 100, 1) + "%" },
-      { k: "off_corridor_rate", t: "越廊率", d: "↓", max: 1, f: (v) => num(v * 100, 1) + "%", inv: true },
+      { k: "off_corridor_rate", t: "越界率", d: "↓", max: 1, f: (v) => num(v * 100, 1) + "%", inv: true },
       { k: "collision_rate", t: "碰撞率", d: "↓", max: 1, f: (v) => num(v * 100, 1) + "%", inv: true },
       { k: "ds", t: "推进 Δs", d: "m", max: Math.max(150, ...list.map((e) => cohortMetrics(e).ds || 0)) * 1.05, f: (v) => num(v, 1) + " m" },
     ];
@@ -586,7 +589,7 @@
     const fFull = Number(e.cost.total_usd || 0);
     const costCard = `<div class="drawer-card"><div class="dc-title">成本对账</div>
       <div class="kv"><span>当前组 (${m.n} 景)</span><b>${e.model.kind === "human_log" ? "—" : "$" + num(pointCost(e), 4)}</b></div>
-      ${gw != null ? `<div class="kv"><span>网关实计 (17 景)</span><b>$${num(gw, 4)} (${gw >= fFull ? "+" : ""}${(((gw - fFull) / fFull) * 100).toFixed(1)}%)</b></div>` : ""}
+      ${gw != null ? `<div class="kv"><span>网关实计 (${m.n || 30} 景)</span><b>$${num(gw, 4)} (${gw >= fFull ? "+" : ""}${(((gw - fFull) / fFull) * 100).toFixed(1)}%)</b></div>` : ""}
       ${e.cost.cost_per_1000_episodes_usd != null ? `<div class="kv"><span>每千景</span><b>$${num(e.cost.cost_per_1000_episodes_usd, 2)}</b></div>` : ""}
       ${pr ? `<div class="kv"><span>单价 $/M</span><b>${num(pr.input_per_million, 2)} / ${num(pr.cached_input_per_million, 2)} / ${num(pr.output_per_million, 2)}</b></div>` : ""}
     </div>`;
@@ -625,10 +628,10 @@
     const links = e.local ? "" : `<span class="drawer-links"><a href="${repo}/results/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">results/</a>${e.model.kind === "llm_api" ? `<a href="${repo}/outputs/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">outputs/</a>` : ""}</span>`;
     const tiles = eps.map((ep) => {
       const st = ep.col && ep.off ? "st-both" : (ep.col ? "st-col" : (ep.off ? "st-off" : "st-pass"));
-      const tag = [ep.col ? "碰" : "", ep.off ? "越廊" : "", ep.completed ? "✓完成" : ""].filter(Boolean).join("·") || "无事件";
+      const tag = [ep.col ? "碰" : "", ep.off ? "越界" : "", ep.completed ? "✓完成" : ""].filter(Boolean).join("·") || "无事件";
       return `<div class="scene-tile ${st}"><div class="st-id"><span>${esc(ep.scene)}</span></div><div class="st-score">${num(ep.cls, 1)}</div><div class="st-tag">${tag}</div></div>`;
     }).join("");
-    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景结果（17 景）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
+    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景结果（${eps.length} 景）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
   }
 
   /* -------------------- SCENARIO MATRIX -------------------- */
@@ -670,7 +673,7 @@
     $("scenarioMatrix").querySelectorAll(".mx-cell[data-ep]").forEach((cell) => {
       cell.addEventListener("mouseenter", (ev) => {
         const d = JSON.parse(cell.getAttribute("data-ep"));
-        const status = d.hit && d.off ? "碰撞 + 越廊" : (d.hit ? "碰撞" : (d.off ? "越廊" : "无事件"));
+        const status = d.hit && d.off ? "碰撞 + 越界" : (d.hit ? "碰撞" : (d.off ? "越界" : "无事件"));
         tip.innerHTML = `<div class="tip-head"><span class="tip-dot" style="background:${d.col}"></span>${esc(d.s)} · ${esc(d.sc)}</div>` +
           `<div class="tip-grid"><span class="tip-k">状态</span><span class="tip-v${!d.hit && !d.off ? " tip-v-acc" : ""}">${status}</span>` +
           `<span class="tip-k">CLS*</span><span class="tip-v">${num(d.cls, 2)}</span>` +
