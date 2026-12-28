@@ -319,6 +319,7 @@
       const tx = el("text", {
         x: bestBox.x, y: bestBox.y + 14, "font-size": fs,
         fill: isF ? "#0b5f4e" : "#263b56", "font-weight": isF ? 700 : 500,
+        "paint-order": "stroke", stroke: "#fcfdff", "stroke-width": 3.5, "stroke-linejoin": "round",
       }, g);
       tx.textContent = textLabel;
 
