@@ -261,47 +261,11 @@ h1 {
   color: #fff;
 }
 .hero-sub {
-  margin: 8px 0 18px;
-  font-size: 14.5px;
+  margin: 10px 0 0;
+  font-size: 15px;
   font-weight: 500;
-  color: #9fb4cc;
+  color: #a9bed4;
   letter-spacing: 0.01em;
-}
-.hero-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cohort-switch {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  gap: 4px;
-}
-.cs-btn {
-  border: 0;
-  background: transparent;
-  color: #c2d1e4;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 7px 16px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-.cs-btn:hover { color: #fff; }
-.cs-btn.active {
-  background: #14b8a6;
-  color: #04211e;
-  box-shadow: 0 2px 10px rgba(20, 184, 166, 0.4);
-}
-.hero-tag {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #5eead4;
-  background: rgba(45, 212, 191, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.3);
-  border-radius: 999px;
-  padding: 4px 10px;
 }
 
 .hero-stats {
@@ -799,12 +763,8 @@ tr.detail-row td {
 .matrix-scroll { overflow-x: auto; }
 .scenario-matrix { display: block; width: 100%; }
 .mx-table { border-collapse: separate; border-spacing: 3px; width: 100%; table-layout: fixed; font-size: 10.5px; }
-.mx-table th { font-family: var(--mono); font-weight: 700; color: var(--muted); font-size: 10px; padding: 3px 1px; text-align: center; }
-.mx-table th.mx-group-head { font-size: 10px; padding: 4px 6px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
-.mx-table th.mx-group-core { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-.mx-table th.mx-group-blk { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
-.mx-table th.mx-scene-col { padding-top: 5px; white-space: nowrap; }
-.mx-table th.mx-scene-col.mx-sep, .mx-table td.mx-sep { padding-left: 8px; }
+.mx-table th { font-family: var(--mono); font-weight: 700; color: var(--muted); font-size: 10.5px; padding: 5px 1px; text-align: center; }
+.mx-table th.mx-scene-col { white-space: nowrap; }
 .mx-table th.mx-row-label {
   text-align: left;
   font-family: var(--sans);
@@ -906,13 +866,7 @@ details.fold[open] summary::before { content: "▾"; }
 .wb-g { background: #2563eb; }
 .wb-c { background: #d97706; }
 
-.funnel { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.fn-step { flex: 1; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 650; }
-.fn-step strong { font-family: var(--display); font-size: 20px; font-weight: 820; color: var(--ink); }
-.fn-on { background: var(--accent-soft); border-color: var(--accent-border); }
-.fn-core { background: var(--blue-soft); border-color: rgba(29, 111, 184, 0.3); }
-.fn-arr { color: var(--muted); font-weight: 700; }
-.method-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12px; color: var(--ink-2); }
+.method-facts { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 
 .dropzone {
   border: 2px dashed var(--border);
@@ -1102,18 +1056,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
   <div class="wrap hero-inner">
     <div class="hero-main">
       <h1>连续交叉口驾驶基准</h1>
-      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · Hurong-19</p>
-      <div class="hero-controls">
-        <div class="cohort-switch" id="cohortSeg" role="tablist" aria-label="赛道样本组">
-          <button type="button" class="cs-btn active" data-cohort="permitted" role="tab" aria-selected="true">主榜 · 17 景</button>
-          <button type="button" class="cs-btn" data-cohort="core" role="tab" aria-selected="false">核心 · 7 景</button>
-        </div>
-        <select id="cohortSel" class="sr-select" aria-hidden="true" tabindex="-1">
-          <option value="permitted">permitted</option>
-          <option value="core">core</option>
-        </select>
-        <span class="hero-tag" id="cohortHint">permitted</span>
-      </div>
+      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · 17 景评测集</p>
     </div>
 
     <div class="hero-stats" id="kpis">
@@ -1265,7 +1208,6 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           <span class="mk"><i class="mk-both"></i>碰+越</span>
           <span class="mk"><b class="mk-dot"></b>完成</span>
         </div>
-        <label class="mini-switch"><input type="checkbox" id="showAllScenesChk"><span>含剔除 19</span></label>
       </div>
     </div>
     <div class="matrix-scroll">
@@ -1276,7 +1218,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
   <!-- 4. COLLAPSIBLE SECONDARY PANELS -->
   <div class="drawer-stack">
     <details class="fold" id="methodology">
-      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 19 → 17 → 7</span></summary>
+      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 17 景</span></summary>
       <div class="fold-body method-grid">
         <div>
           <div class="eq-box">
@@ -1294,16 +1236,9 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           </div>
         </div>
         <div>
-          <div class="funnel">
-            <div class="fn-step"><strong>19</strong><span>全集</span></div>
-            <span class="fn-arr">→</span>
-            <div class="fn-step fn-on"><strong>17</strong><span>permitted</span></div>
-            <span class="fn-arr">→</span>
-            <div class="fn-step fn-core"><strong>7</strong><span>core</span></div>
-          </div>
           <div class="method-facts">
-            <span>跟踪器：<code>C2KinematicSmoothTracker</code>（10 Hz, 前 5 步）</span>
-            <span>准入剔除：起点重叠 <code>D1_L</code> / <code>E1_S</code></span>
+            <span>评测场景：17 个有效交叉口任务（固定剔除起点重叠的 <code>D1_L</code>、<code>E1_S</code>）</span>
+            <span>跟踪器：<code>C2KinematicSmoothTracker</code>（10 Hz，前 5 步）</span>
             <span>走廊代理：参考线 ±3.5 m · 非反应式交通回放</span>
             <span>成本双口径：Formula（主）与网关实计（<code>cost_receipt.json</code>）</span>
           </div>
@@ -1678,9 +1613,9 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -1699,7 +1634,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 44.857142857142854,
           "no": 100.42857142857143,
           "ds": 57.053357842123695,
-          "jerk": 6.7703720013421655,
+          "jerk": 6.770372001342166,
           "cmin": 3.6522587873009265,
           "ttc": 0.988940135097671,
           "speed": 3.235229913086948,
@@ -1720,9 +1655,9 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -1775,9 +1710,9 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "nc": 47.294117647058826,
         "no": 68.3529411764706,
         "ds": 84.96460679923678,
-        "jerk": 5.484628923512919,
+        "jerk": 5.48462892351292,
         "cmin": 1.878004023854118,
-        "ttc": 0.4450293796073846,
+        "ttc": 0.44502937960738465,
         "speed": 4.492896554518643,
         "stop": 0.4176470588235294,
         "collision_rate": 0.7647058823529411,
@@ -2036,7 +1971,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -2054,11 +1989,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 68.0,
           "no": 48.0,
           "ds": 63.92668540867929,
-          "jerk": 2.863141954185576,
+          "jerk": 2.8631419541855765,
           "cmin": 0.08472570116336091,
           "ttc": 0.17234004759906457,
           "speed": 3.182295528279883,
-          "stop": 2.6000000000000005,
+          "stop": 2.6,
           "collision_rate": 0.8571428571428571,
           "off_corridor_rate": 0.5714285714285714,
           "collision_free_rate": 0.1428571428571429,
@@ -2066,7 +2001,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.0,
           "n": 7,
-          "windows_3s_cls": 27.772530597845286,
+          "windows_3s_cls": 27.772530597845293,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -2078,7 +2013,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -2133,7 +2068,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "jerk": 2.613829881296374,
         "cmin": 0.03840719797622594,
         "ttc": 0.0717797250970589,
-        "speed": 4.6434035141378125,
+        "speed": 4.643403514137813,
         "stop": 1.6294117647058826,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.5294117647058824,
@@ -2388,11 +2323,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -2409,7 +2344,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 77.71428571428571,
           "no": 1.7142857142857142,
           "ds": 58.57346718370208,
-          "jerk": 2.807154639106574,
+          "jerk": 2.8071546391065736,
           "cmin": 0.18385205277535407,
           "ttc": 0.19023858150160722,
           "speed": 2.9394490918119973,
@@ -2430,11 +2365,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -2485,11 +2420,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "nc": 56.588235294117645,
         "no": 4.411764705882353,
         "ds": 83.16651760768309,
-        "jerk": 2.5460380867247703,
+        "jerk": 2.54603808672477,
         "cmin": 0.0757037864369105,
         "ttc": 0.07833353355948533,
-        "speed": 4.171558165042824,
-        "stop": 0.13529411764705881,
+        "speed": 4.171558165042822,
+        "stop": 0.13529411764705884,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.29411764705882354,
         "collision_free_rate": 0.11764705882352944,
@@ -2726,10 +2661,10 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 15.647058823529411,
           "no": 16.823529411764707,
           "ds": 144.2582976921505,
-          "jerk": 51.29246584130233,
+          "jerk": 51.292465841302324,
           "cmin": 0.34240734156474806,
           "ttc": 0.10089620814868869,
-          "speed": 7.255247261371738,
+          "speed": 7.255247261371737,
           "stop": 0.0,
           "collision_rate": 0.5882352941176471,
           "off_corridor_rate": 0.47058823529411764,
@@ -2738,7 +2673,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 1.0,
           "clean_completed_rate": 0.17647058823529413,
           "n": 17,
-          "windows_3s_cls": 50.60012413760237,
+          "windows_3s_cls": 50.600124137602364,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -2747,10 +2682,10 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "nc": 1.2857142857142858,
           "no": 6.285714285714286,
           "ds": 129.70043331877497,
-          "jerk": 41.485789888972526,
-          "cmin": 0.4219363005536571,
+          "jerk": 41.48578988897253,
+          "cmin": 0.42193630055365705,
           "ttc": 0.21145814502635532,
-          "speed": 6.4545201313058715,
+          "speed": 6.454520131305871,
           "stop": 0.0,
           "collision_rate": 0.14285714285714285,
           "off_corridor_rate": 0.42857142857142855,
@@ -2767,8 +2702,8 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -2788,8 +2723,8 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -2826,10 +2761,10 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "nc": 15.647058823529411,
         "no": 16.823529411764707,
         "ds": 144.2582976921505,
-        "jerk": 51.29246584130233,
+        "jerk": 51.292465841302324,
         "cmin": 0.34240734156474806,
         "ttc": 0.10089620814868869,
-        "speed": 7.255247261371738,
+        "speed": 7.255247261371737,
         "stop": 0.0,
         "collision_rate": 0.5882352941176471,
         "off_corridor_rate": 0.47058823529411764,
@@ -2838,7 +2773,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "completed_rate": 1.0,
         "clean_completed_rate": 0.17647058823529413,
         "n": 17,
-        "windows_3s_cls": 50.60012413760237,
+        "windows_3s_cls": 50.600124137602364,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -3085,7 +3020,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 0.0,
           "nc": 38.411764705882355,
           "no": 123.29411764705883,
-          "ds": 88.40185168468541,
+          "ds": 88.40185168468543,
           "jerk": 0.19227712786372037,
           "cmin": 2.110099216309989,
           "ttc": 0.49537371000300245,
@@ -3127,11 +3062,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -3148,11 +3083,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -3184,7 +3119,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "cls": 0.0,
         "nc": 38.411764705882355,
         "no": 123.29411764705883,
-        "ds": 88.40185168468541,
+        "ds": 88.40185168468543,
         "jerk": 0.19227712786372037,
         "cmin": 2.110099216309989,
         "ttc": 0.49537371000300245,
@@ -3445,11 +3380,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 18.985694465632484,
           "nc": 34.588235294117645,
           "no": 18.0,
-          "ds": 89.73405591689172,
-          "jerk": 0.9504207824335099,
+          "ds": 89.7340559168917,
+          "jerk": 0.9504207824335101,
           "cmin": 0.2968891095577789,
           "ttc": 0.09553611612401829,
-          "speed": 4.481734486332584,
+          "speed": 4.481734486332585,
           "stop": 1.5176470588235293,
           "collision_rate": 0.7058823529411765,
           "off_corridor_rate": 0.47058823529411764,
@@ -3458,12 +3393,12 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 0.35294117647058826,
           "clean_completed_rate": 0.11764705882352941,
           "n": 17,
-          "windows_3s_cls": 43.9356139106232,
+          "windows_3s_cls": 43.93561391062322,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
         "core": {
-          "cls": 27.2265930182508,
+          "cls": 27.226593018250803,
           "nc": 54.285714285714285,
           "no": 7.0,
           "ds": 61.73401286311624,
@@ -3479,7 +3414,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.14285714285714285,
           "n": 7,
-          "windows_3s_cls": 38.73943200823336,
+          "windows_3s_cls": 38.73943200823337,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3487,11 +3422,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -3500,7 +3435,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3508,11 +3443,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -3521,7 +3456,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         }
@@ -3545,11 +3480,11 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "cls": 18.985694465632484,
         "nc": 34.588235294117645,
         "no": 18.0,
-        "ds": 89.73405591689172,
-        "jerk": 0.9504207824335099,
+        "ds": 89.7340559168917,
+        "jerk": 0.9504207824335101,
         "cmin": 0.2968891095577789,
         "ttc": 0.09553611612401829,
-        "speed": 4.481734486332584,
+        "speed": 4.481734486332585,
         "stop": 1.5176470588235293,
         "collision_rate": 0.7058823529411765,
         "off_corridor_rate": 0.47058823529411764,
@@ -3558,7 +3493,7 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
         "completed_rate": 0.35294117647058826,
         "clean_completed_rate": 0.11764705882352941,
         "n": 17,
-        "windows_3s_cls": 43.9356139106232,
+        "windows_3s_cls": 43.93561391062322,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -3915,10 +3850,8 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
 
   /* -------------------- HERO KPIs -------------------- */
   function updateKPIs(front) {
-    const isCore = state.cohort === "core";
-    $("cohortHint").textContent = isCore ? "core" : "permitted";
-    $("lbCohortBadge").textContent = isCore ? "7 景" : "17 景";
-    $("matrixCountBadge").textContent = state.showAllScenes ? "19 景" : (isCore ? "7 景" : "17 景");
+    $("lbCohortBadge").textContent = "17 景";
+    $("matrixCountBadge").textContent = "17 景";
 
     const comp = allEntries().filter((e) => !e.local && e.model.kind !== "human_log" && e.verification && e.verification.leaderboard_eligible);
     const cloud = comp.filter((e) => e.model.kind === "llm_api");
@@ -4364,54 +4297,36 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
     </div>`;
 
     const adm = state.data.admission || {};
-    const eps = [...(e.episodes_compact || [])].sort((a, b) => {
-      const ga = adm[a.scene] && adm[a.scene].eligibility === "paired" ? 0 : (adm[a.scene] && adm[a.scene].permitted ? 1 : 2);
-      const gb = adm[b.scene] && adm[b.scene].eligibility === "paired" ? 0 : (adm[b.scene] && adm[b.scene].permitted ? 1 : 2);
-      return ga - gb || a.scene.localeCompare(b.scene);
-    });
+    const eps = (e.episodes_compact || []).filter((ep) => adm[ep.scene] && adm[ep.scene].permitted)
+      .sort((a, b) => a.scene.localeCompare(b.scene));
     const repo = "https://github.com/xiaoan17/Tactics-Drive-Bench/tree/main";
     const links = e.local ? "" : `<span class="drawer-links"><a href="${repo}/results/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">results/</a>${e.model.kind === "llm_api" ? `<a href="${repo}/outputs/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">outputs/</a>` : ""}</span>`;
     const tiles = eps.map((ep) => {
-      const a = adm[ep.scene] || {};
-      const inC = state.cohort === "core" ? a.eligibility === "paired" : a.permitted;
       const st = ep.col && ep.off ? "st-both" : (ep.col ? "st-col" : (ep.off ? "st-off" : "st-pass"));
       const tag = [ep.col ? "碰" : "", ep.off ? "越廊" : "", ep.completed ? "✓完成" : ""].filter(Boolean).join("·") || "无事件";
-      return `<div class="scene-tile ${st}${inC ? "" : " is-out"}"><div class="st-id"><span>${esc(ep.scene)}</span><span>${a.eligibility === "paired" ? "★" : ""}</span></div><div class="st-score">${num(ep.cls, 1)}</div><div class="st-tag">${tag}</div></div>`;
+      return `<div class="scene-tile ${st}"><div class="st-id"><span>${esc(ep.scene)}</span></div><div class="st-score">${num(ep.cls, 1)}</div><div class="st-tag">${tag}</div></div>`;
     }).join("");
-    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景（★ core）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
+    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景结果（17 景）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
   }
 
   /* -------------------- SCENARIO MATRIX -------------------- */
   function renderMatrix() {
     const adm = state.data.admission || {};
-    const keys = Object.keys(adm);
-    const core = keys.filter((s) => adm[s].eligibility === "paired").sort();
-    const other = keys.filter((s) => adm[s].permitted && adm[s].eligibility !== "paired").sort();
-    const blk = keys.filter((s) => !adm[s].permitted).sort();
-
-    const groups = state.showAllScenes
-      ? [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }, { label: `其余 permitted (${other.length})`, cls: "", s: other }, { label: `剔除 (${blk.length})`, cls: "mx-group-blk", s: blk }]
-      : (state.cohort === "core"
-          ? [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }]
-          : [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }, { label: `其余 permitted (${other.length})`, cls: "", s: other }]);
-
-    const flat = [];
-    groups.forEach((g, gi) => g.s.forEach((sc, si) => flat.push({ sc, sep: gi > 0 && si === 0 })));
+    const scenes = Object.keys(adm).filter((s) => adm[s].permitted).sort();
     const entries = allEntries().filter((e) => state.showRef || e.model.kind !== "human_log")
       .sort((a, b) => (a.model.kind === "human_log") - (b.model.kind === "human_log") || (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0));
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    let html = `<table class="mx-table"><thead><tr><th class="mx-row-label" rowspan="2">模型</th>` +
-      groups.map((g, gi) => `<th colspan="${g.s.length}" class="mx-group-head ${g.cls}${gi > 0 ? " mx-sep" : ""}">${g.label}</th>`).join("") +
-      `</tr><tr>` + flat.map((x) => `<th class="mx-scene-col${x.sep ? " mx-sep" : ""}">${esc(x.sc)}</th>`).join("") + `</tr></thead><tbody>`;
+    let html = `<table class="mx-table"><thead><tr><th class="mx-row-label">模型</th>` +
+      scenes.map((sc) => `<th class="mx-scene-col">${esc(sc)}</th>`).join("") + `</tr></thead><tbody>`;
 
     for (const e of entries) {
       const em = new Map((e.episodes_compact || []).map((x) => [x.scene, x]));
       const isRef = e.model.kind === "human_log", col = colorFor(e);
       html += `<tr><th class="mx-row-label"><span class="mx-row-wrap${isRef ? " mx-row-ref" : ""}"><span class="mx-row-dot" style="background:${isRef ? "#94a3b8" : col}"></span>${esc(displayShort(e))}</span></th>`;
-      for (const x of flat) {
-        const ep = em.get(x.sc), sp = x.sep ? ` class="mx-sep"` : "";
-        if (!ep) { html += `<td${sp}><div class="mx-cell is-empty">${!adm[x.sc].permitted ? "×" : "—"}</div></td>`; continue; }
+      for (const sc of scenes) {
+        const ep = em.get(sc);
+        if (!ep) { html += `<td><div class="mx-cell is-empty">—</div></td>`; continue; }
         let cls = "is-pass", st = "", txt = num(ep.cls, 0);
         if (ep.col && ep.off) { cls = "is-both"; txt = "C+O"; }
         else if (ep.col) { cls = "is-col"; txt = "碰"; }
@@ -4422,8 +4337,8 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
           st = `style="background:${bg};color:${t > 0.48 || isDark ? "#fff" : "#042f2e"};border-color:rgba(13,148,136,.55)"`;
         }
         const dot = ep.completed ? `<span class="mx-comp-dot"></span>` : "";
-        const payload = esc(JSON.stringify({ s: displayShort(e), sc: x.sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
-        html += `<td${sp}><div class="mx-cell ${cls}" ${st} data-ep="${payload}">${txt}${dot}</div></td>`;
+        const payload = esc(JSON.stringify({ s: displayShort(e), sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
+        html += `<td><div class="mx-cell ${cls}" ${st} data-ep="${payload}">${txt}${dot}</div></td>`;
       }
       html += `</tr>`;
     }
@@ -4566,12 +4481,10 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
       try { localStorage.setItem("tdb-theme", next); } catch (_) {}
       refreshAll();
     });
-    document.querySelectorAll("#cohortSeg .cs-btn").forEach((b) => b.addEventListener("click", () => setCohort(b.getAttribute("data-cohort"))));
     document.querySelectorAll("#chartViewTabs .sl-btn").forEach((b) => b.addEventListener("click", () => setTab(b.getAttribute("data-view"))));
     document.querySelectorAll("#yMetricPills .mpill").forEach((b) => b.addEventListener("click", () => setY(b.getAttribute("data-val"))));
     document.querySelectorAll("#kindSeg .sl-btn").forEach((b) => b.addEventListener("click", () => setKind(b.getAttribute("data-kind"))));
 
-    $("cohortSel").addEventListener("change", (e) => setCohort(e.target.value));
     $("yMetricSel").addEventListener("change", (e) => setY(e.target.value));
     $("kindFilter").addEventListener("change", (e) => setKind(e.target.value));
     $("scopeSel").addEventListener("change", (e) => { state.scope = e.target.value; refreshAll(); });
@@ -4581,7 +4494,6 @@ body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
     $("dimDominatedChk").addEventListener("change", (e) => { state.dimDominated = e.target.checked; renderPareto(); });
     $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderTable(); });
     $("showRefChk").addEventListener("change", (e) => { state.showRef = e.target.checked; renderTable(); renderMatrix(); if (state.viewTab === "profile") renderProfile(); });
-    $("showAllScenesChk").addEventListener("change", (e) => { state.showAllScenes = e.target.checked; renderMatrix(); updateKPIs([]); });
 
     $("exportSvgBtn").addEventListener("click", () => dlBlob(new Blob([buildSvgStr()], { type: "image/svg+xml;charset=utf-8" }), `pareto-${state.cohort}-${state.yMetric}.svg`));
     $("exportPngBtn").addEventListener("click", () => {

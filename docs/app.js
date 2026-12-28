@@ -155,10 +155,8 @@
 
   /* -------------------- HERO KPIs -------------------- */
   function updateKPIs(front) {
-    const isCore = state.cohort === "core";
-    $("cohortHint").textContent = isCore ? "core" : "permitted";
-    $("lbCohortBadge").textContent = isCore ? "7 景" : "17 景";
-    $("matrixCountBadge").textContent = state.showAllScenes ? "19 景" : (isCore ? "7 景" : "17 景");
+    $("lbCohortBadge").textContent = "17 景";
+    $("matrixCountBadge").textContent = "17 景";
 
     const comp = allEntries().filter((e) => !e.local && e.model.kind !== "human_log" && e.verification && e.verification.leaderboard_eligible);
     const cloud = comp.filter((e) => e.model.kind === "llm_api");
@@ -604,54 +602,36 @@
     </div>`;
 
     const adm = state.data.admission || {};
-    const eps = [...(e.episodes_compact || [])].sort((a, b) => {
-      const ga = adm[a.scene] && adm[a.scene].eligibility === "paired" ? 0 : (adm[a.scene] && adm[a.scene].permitted ? 1 : 2);
-      const gb = adm[b.scene] && adm[b.scene].eligibility === "paired" ? 0 : (adm[b.scene] && adm[b.scene].permitted ? 1 : 2);
-      return ga - gb || a.scene.localeCompare(b.scene);
-    });
+    const eps = (e.episodes_compact || []).filter((ep) => adm[ep.scene] && adm[ep.scene].permitted)
+      .sort((a, b) => a.scene.localeCompare(b.scene));
     const repo = "https://github.com/xiaoan17/Tactics-Drive-Bench/tree/main";
     const links = e.local ? "" : `<span class="drawer-links"><a href="${repo}/results/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">results/</a>${e.model.kind === "llm_api" ? `<a href="${repo}/outputs/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">outputs/</a>` : ""}</span>`;
     const tiles = eps.map((ep) => {
-      const a = adm[ep.scene] || {};
-      const inC = state.cohort === "core" ? a.eligibility === "paired" : a.permitted;
       const st = ep.col && ep.off ? "st-both" : (ep.col ? "st-col" : (ep.off ? "st-off" : "st-pass"));
       const tag = [ep.col ? "碰" : "", ep.off ? "越廊" : "", ep.completed ? "✓完成" : ""].filter(Boolean).join("·") || "无事件";
-      return `<div class="scene-tile ${st}${inC ? "" : " is-out"}"><div class="st-id"><span>${esc(ep.scene)}</span><span>${a.eligibility === "paired" ? "★" : ""}</span></div><div class="st-score">${num(ep.cls, 1)}</div><div class="st-tag">${tag}</div></div>`;
+      return `<div class="scene-tile ${st}"><div class="st-id"><span>${esc(ep.scene)}</span></div><div class="st-score">${num(ep.cls, 1)}</div><div class="st-tag">${tag}</div></div>`;
     }).join("");
-    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景（★ core）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
+    return `<div class="drawer-grid">${costCard}${tkCard}${latCard}${safCard}</div><div class="scene-strip-head"><span>逐场景结果（17 景）</span>${links}</div><div class="scene-tiles">${tiles}</div>`;
   }
 
   /* -------------------- SCENARIO MATRIX -------------------- */
   function renderMatrix() {
     const adm = state.data.admission || {};
-    const keys = Object.keys(adm);
-    const core = keys.filter((s) => adm[s].eligibility === "paired").sort();
-    const other = keys.filter((s) => adm[s].permitted && adm[s].eligibility !== "paired").sort();
-    const blk = keys.filter((s) => !adm[s].permitted).sort();
-
-    const groups = state.showAllScenes
-      ? [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }, { label: `其余 permitted (${other.length})`, cls: "", s: other }, { label: `剔除 (${blk.length})`, cls: "mx-group-blk", s: blk }]
-      : (state.cohort === "core"
-          ? [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }]
-          : [{ label: `core (${core.length})`, cls: "mx-group-core", s: core }, { label: `其余 permitted (${other.length})`, cls: "", s: other }]);
-
-    const flat = [];
-    groups.forEach((g, gi) => g.s.forEach((sc, si) => flat.push({ sc, sep: gi > 0 && si === 0 })));
+    const scenes = Object.keys(adm).filter((s) => adm[s].permitted).sort();
     const entries = allEntries().filter((e) => state.showRef || e.model.kind !== "human_log")
       .sort((a, b) => (a.model.kind === "human_log") - (b.model.kind === "human_log") || (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0));
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    let html = `<table class="mx-table"><thead><tr><th class="mx-row-label" rowspan="2">模型</th>` +
-      groups.map((g, gi) => `<th colspan="${g.s.length}" class="mx-group-head ${g.cls}${gi > 0 ? " mx-sep" : ""}">${g.label}</th>`).join("") +
-      `</tr><tr>` + flat.map((x) => `<th class="mx-scene-col${x.sep ? " mx-sep" : ""}">${esc(x.sc)}</th>`).join("") + `</tr></thead><tbody>`;
+    let html = `<table class="mx-table"><thead><tr><th class="mx-row-label">模型</th>` +
+      scenes.map((sc) => `<th class="mx-scene-col">${esc(sc)}</th>`).join("") + `</tr></thead><tbody>`;
 
     for (const e of entries) {
       const em = new Map((e.episodes_compact || []).map((x) => [x.scene, x]));
       const isRef = e.model.kind === "human_log", col = colorFor(e);
       html += `<tr><th class="mx-row-label"><span class="mx-row-wrap${isRef ? " mx-row-ref" : ""}"><span class="mx-row-dot" style="background:${isRef ? "#94a3b8" : col}"></span>${esc(displayShort(e))}</span></th>`;
-      for (const x of flat) {
-        const ep = em.get(x.sc), sp = x.sep ? ` class="mx-sep"` : "";
-        if (!ep) { html += `<td${sp}><div class="mx-cell is-empty">${!adm[x.sc].permitted ? "×" : "—"}</div></td>`; continue; }
+      for (const sc of scenes) {
+        const ep = em.get(sc);
+        if (!ep) { html += `<td><div class="mx-cell is-empty">—</div></td>`; continue; }
         let cls = "is-pass", st = "", txt = num(ep.cls, 0);
         if (ep.col && ep.off) { cls = "is-both"; txt = "C+O"; }
         else if (ep.col) { cls = "is-col"; txt = "碰"; }
@@ -662,8 +642,8 @@
           st = `style="background:${bg};color:${t > 0.48 || isDark ? "#fff" : "#042f2e"};border-color:rgba(13,148,136,.55)"`;
         }
         const dot = ep.completed ? `<span class="mx-comp-dot"></span>` : "";
-        const payload = esc(JSON.stringify({ s: displayShort(e), sc: x.sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
-        html += `<td${sp}><div class="mx-cell ${cls}" ${st} data-ep="${payload}">${txt}${dot}</div></td>`;
+        const payload = esc(JSON.stringify({ s: displayShort(e), sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
+        html += `<td><div class="mx-cell ${cls}" ${st} data-ep="${payload}">${txt}${dot}</div></td>`;
       }
       html += `</tr>`;
     }
@@ -806,12 +786,10 @@
       try { localStorage.setItem("tdb-theme", next); } catch (_) {}
       refreshAll();
     });
-    document.querySelectorAll("#cohortSeg .cs-btn").forEach((b) => b.addEventListener("click", () => setCohort(b.getAttribute("data-cohort"))));
     document.querySelectorAll("#chartViewTabs .sl-btn").forEach((b) => b.addEventListener("click", () => setTab(b.getAttribute("data-view"))));
     document.querySelectorAll("#yMetricPills .mpill").forEach((b) => b.addEventListener("click", () => setY(b.getAttribute("data-val"))));
     document.querySelectorAll("#kindSeg .sl-btn").forEach((b) => b.addEventListener("click", () => setKind(b.getAttribute("data-kind"))));
 
-    $("cohortSel").addEventListener("change", (e) => setCohort(e.target.value));
     $("yMetricSel").addEventListener("change", (e) => setY(e.target.value));
     $("kindFilter").addEventListener("change", (e) => setKind(e.target.value));
     $("scopeSel").addEventListener("change", (e) => { state.scope = e.target.value; refreshAll(); });
@@ -821,7 +799,6 @@
     $("dimDominatedChk").addEventListener("change", (e) => { state.dimDominated = e.target.checked; renderPareto(); });
     $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderTable(); });
     $("showRefChk").addEventListener("change", (e) => { state.showRef = e.target.checked; renderTable(); renderMatrix(); if (state.viewTab === "profile") renderProfile(); });
-    $("showAllScenesChk").addEventListener("change", (e) => { state.showAllScenes = e.target.checked; renderMatrix(); updateKPIs([]); });
 
     $("exportSvgBtn").addEventListener("click", () => dlBlob(new Blob([buildSvgStr()], { type: "image/svg+xml;charset=utf-8" }), `pareto-${state.cohort}-${state.yMetric}.svg`));
     $("exportPngBtn").addEventListener("click", () => {

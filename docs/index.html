@@ -59,18 +59,7 @@
   <div class="wrap hero-inner">
     <div class="hero-main">
       <h1>连续交叉口驾驶基准</h1>
-      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · Hurong-19</p>
-      <div class="hero-controls">
-        <div class="cohort-switch" id="cohortSeg" role="tablist" aria-label="赛道样本组">
-          <button type="button" class="cs-btn active" data-cohort="permitted" role="tab" aria-selected="true">主榜 · 17 景</button>
-          <button type="button" class="cs-btn" data-cohort="core" role="tab" aria-selected="false">核心 · 7 景</button>
-        </div>
-        <select id="cohortSel" class="sr-select" aria-hidden="true" tabindex="-1">
-          <option value="permitted">permitted</option>
-          <option value="core">core</option>
-        </select>
-        <span class="hero-tag" id="cohortHint">permitted</span>
-      </div>
+      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · 17 景评测集</p>
     </div>
 
     <div class="hero-stats" id="kpis">
@@ -222,7 +211,6 @@
           <span class="mk"><i class="mk-both"></i>碰+越</span>
           <span class="mk"><b class="mk-dot"></b>完成</span>
         </div>
-        <label class="mini-switch"><input type="checkbox" id="showAllScenesChk"><span>含剔除 19</span></label>
       </div>
     </div>
     <div class="matrix-scroll">
@@ -233,7 +221,7 @@
   <!-- 4. COLLAPSIBLE SECONDARY PANELS -->
   <div class="drawer-stack">
     <details class="fold" id="methodology">
-      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 19 → 17 → 7</span></summary>
+      <summary><span>评测协议与 CLS* 公式</span><span class="fold-meta">C2 跟踪 · 45 / 35 / 20 · 17 景</span></summary>
       <div class="fold-body method-grid">
         <div>
           <div class="eq-box">
@@ -251,16 +239,9 @@
           </div>
         </div>
         <div>
-          <div class="funnel">
-            <div class="fn-step"><strong>19</strong><span>全集</span></div>
-            <span class="fn-arr">→</span>
-            <div class="fn-step fn-on"><strong>17</strong><span>permitted</span></div>
-            <span class="fn-arr">→</span>
-            <div class="fn-step fn-core"><strong>7</strong><span>core</span></div>
-          </div>
           <div class="method-facts">
-            <span>跟踪器：<code>C2KinematicSmoothTracker</code>（10 Hz, 前 5 步）</span>
-            <span>准入剔除：起点重叠 <code>D1_L</code> / <code>E1_S</code></span>
+            <span>评测场景：17 个有效交叉口任务（固定剔除起点重叠的 <code>D1_L</code>、<code>E1_S</code>）</span>
+            <span>跟踪器：<code>C2KinematicSmoothTracker</code>（10 Hz，前 5 步）</span>
             <span>走廊代理：参考线 ±3.5 m · 非反应式交通回放</span>
             <span>成本双口径：Formula（主）与网关实计（<code>cost_receipt.json</code>）</span>
           </div>
