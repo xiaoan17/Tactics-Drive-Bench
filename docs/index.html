@@ -23,11 +23,11 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" width="18" height="18" fill="none">
-          <path d="M18 3v30M3 18h30" stroke="currentColor" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2.5 3"/>
-          <path d="M18 31V22c0-5.5 3.6-9.5 11.5-10.5" stroke="#60a5fa" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M25.5 7.6 30.5 11.3 26.8 15.8" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="18" cy="28" r="3" fill="currentColor"/>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="2 2.5"/>
+          <path d="M12 20v-5.5c0-3.8 2.4-6.2 7.2-6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M16.5 5.2 19.8 7.6 17.4 10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="18.2" r="2.2" fill="var(--signal)"/>
         </svg>
       </span>
       <span class="brand-title">Tactics-Drive-Bench</span>
@@ -42,10 +42,10 @@
 
     <div class="top-actions">
       <button class="icon-btn" id="themeToggleBtn" type="button" title="切换主题" aria-label="切换主题">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <a class="nav-btn nav-btn-gh" href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">
+      <a class="nav-btn" href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.4-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
         GitHub
       </a>
@@ -53,29 +53,66 @@
   </div>
 </header>
 
-<!-- CLEAN UNIFIED HERO -->
+<!-- CLEAN EDITORIAL HERO + NESTED KPI TRAY -->
 <section class="hero" id="top">
   <div class="wrap hero-inner">
     <div class="hero-main">
+      <div class="breadcrumb">
+        <span class="bc-item">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 5.5 8 2.5l5.5 3-5.5 3-5.5-3Z"/><path d="M2.5 10.5 8 13.5l5.5-3"/></svg>
+          <code>hurong-20s-v2026.1228</code>
+        </span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item bc-current">30 景洁净集 · 10左 / 10直 / 10右</span>
+      </div>
       <h1>连续交叉口驾驶基准</h1>
-      <p class="hero-sub">20s 闭环轨迹规划 · 0.5s 重规划 · 30 景洁净集 (v2026.1228 · 10左/10直/10右)</p>
+      <p class="hero-sub">纯轨迹 20s 闭环规划与 0.5s 重规划 · 原始四角多边形判碰 · 缝隙闭合道路边界</p>
     </div>
 
-    <div class="hero-stats" id="kpis">
-      <div class="hstat hstat-accent">
-        <div class="hstat-label">总榜第一 · CLS*</div>
-        <div class="hstat-val" id="kpi-best-cls">—</div>
-        <div class="hstat-sub" id="kpi-best-cls-sub">—</div>
+    <div class="kpi-tray" id="kpis">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">
+            <span class="kpi-ico kpi-ico-signal" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 13.2 12.8H2.8L8 2.2Z"/><path d="M8 6.4v2.6"/></svg>
+            </span>
+            总榜第一 · CLS*
+          </span>
+          <span class="kpi-badge kpi-badge-pass" id="kpi-best-cls-badge">—</span>
+        </div>
+        <div class="kpi-val" id="kpi-best-cls">—</div>
+        <div class="kpi-sub" id="kpi-best-cls-sub">—</div>
+        <div class="kpi-dots" id="kpi-dots-best" aria-hidden="true"></div>
       </div>
-      <div class="hstat">
-        <div class="hstat-label">云端第一 · CLS*</div>
-        <div class="hstat-val" id="kpi-best-cloud">—</div>
-        <div class="hstat-sub" id="kpi-best-cloud-sub">—</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">
+            <span class="kpi-ico" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.2" r="2.4"/><path d="M3.2 13.2c0-2.4 2.2-4 4.8-4s4.8 1.6 4.8 4"/></svg>
+            </span>
+            <span id="kpi-ref-title">人类参考 · CLS*</span>
+          </span>
+          <span class="kpi-badge kpi-badge-pass" id="kpi-best-cloud-badge">—</span>
+        </div>
+        <div class="kpi-val" id="kpi-best-cloud">—</div>
+        <div class="kpi-sub" id="kpi-best-cloud-sub">—</div>
+        <div class="kpi-dots" id="kpi-dots-ref" aria-hidden="true"></div>
       </div>
-      <div class="hstat">
-        <div class="hstat-label">云端前沿</div>
-        <div class="hstat-val" id="kpi-pareto">—</div>
-        <div class="hstat-sub" id="kpi-pareto-sub">—</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">
+            <span class="kpi-ico" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5V3.5M2.5 12.5h11"/><path d="M4.5 10.5c2-.5 3.2-2.5 4.8-4.5s2.8-2.2 4.2-2.2"/></svg>
+            </span>
+            云端前沿
+          </span>
+          <span class="kpi-badge" id="kpi-pareto-badge">—</span>
+        </div>
+        <div class="kpi-val" id="kpi-pareto">—</div>
+        <div class="kpi-sub" id="kpi-pareto-sub">—</div>
+        <div class="kpi-dots" id="kpi-dots-pareto" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -83,7 +120,7 @@
 
 <main class="wrap main-stack">
 
-  <!-- 1. LEADERBOARD (PRIMARY FOCAL POINT) -->
+  <!-- 1. LEADERBOARD (NESTED CARD IN TRAY) -->
   <section class="panel" id="leaderboard-card">
     <div class="panel-head">
       <div class="head-title">
@@ -91,11 +128,11 @@
         <span class="count-pill" id="lbCohortBadge">30 景 · v2026.1228</span>
       </div>
       <div class="lb-tools">
-        <div class="seg-light" id="kindSeg">
-          <button type="button" class="sl-btn active" data-kind="all">全部</button>
-          <button type="button" class="sl-btn" data-kind="llm_api">云端</button>
-          <button type="button" class="sl-btn" data-kind="local_llm">本地</button>
-          <button type="button" class="sl-btn" data-kind="cv">CV</button>
+        <div class="seg-track" id="kindSeg">
+          <button type="button" class="seg-btn active" data-kind="all">全部</button>
+          <button type="button" class="seg-btn" data-kind="llm_api">云端</button>
+          <button type="button" class="seg-btn" data-kind="local_llm">本地</button>
+          <button type="button" class="seg-btn" data-kind="cv">CV</button>
         </div>
         <select id="kindFilter" class="sr-select" aria-hidden="true" tabindex="-1">
           <option value="all">all</option>
@@ -109,7 +146,7 @@
       </div>
     </div>
 
-    <div class="table-wrap">
+    <div class="panel-surface table-wrap">
       <table id="lbTable">
         <thead>
           <tr>
@@ -132,70 +169,72 @@
     </div>
   </section>
 
-  <!-- 2. PARETO FRONTIER (SECONDARY FOCAL POINT) -->
+  <!-- 2. PARETO FRONTIER (NESTED CARD IN TRAY) -->
   <section class="panel" id="pareto-card">
     <div class="panel-head">
       <div class="head-title">
         <h2>成本 — 性能帕累托</h2>
       </div>
-      <div class="seg-light" id="chartViewTabs" role="tablist">
-        <button type="button" class="sl-btn active" data-view="pareto" role="tab" aria-selected="true">Pareto 前沿</button>
-        <button type="button" class="sl-btn" data-view="profile" role="tab" aria-selected="false">指标对比</button>
+      <div class="seg-track" id="chartViewTabs" role="tablist">
+        <button type="button" class="seg-btn active" data-view="pareto" role="tab" aria-selected="true">Pareto 前沿</button>
+        <button type="button" class="seg-btn" data-view="profile" role="tab" aria-selected="false">指标对比</button>
       </div>
     </div>
 
-    <div id="paretoPane">
-      <div class="pareto-bar">
-        <div class="pill-group" id="yMetricPills">
-          <button type="button" class="mpill active" data-val="cls">CLS*</button>
-          <button type="button" class="mpill" data-val="windows_3s_cls">3s CLS*</button>
-          <button type="button" class="mpill" data-val="completed_rate">完成率</button>
-          <button type="button" class="mpill" data-val="collision_free_rate">无碰撞</button>
-          <button type="button" class="mpill" data-val="event_free_rate">零事件</button>
-          <button type="button" class="mpill" data-val="ds">推进 Δs</button>
-        </div>
-        <select id="yMetricSel" class="sr-select" aria-hidden="true" tabindex="-1">
-          <option value="cls">CLS*</option>
-          <option value="windows_3s_cls">3s CLS*</option>
-          <option value="completed_rate">完成率</option>
-          <option value="collision_free_rate">无碰撞</option>
-          <option value="event_free_rate">零事件</option>
-          <option value="ds">推进 Δs</option>
-        </select>
+    <div class="panel-surface panel-surface-pad">
+      <div id="paretoPane">
+        <div class="pareto-bar">
+          <div class="seg-track" id="yMetricPills">
+            <button type="button" class="seg-btn mpill active" data-val="cls">CLS*</button>
+            <button type="button" class="seg-btn mpill" data-val="windows_3s_cls">3s CLS*</button>
+            <button type="button" class="seg-btn mpill" data-val="completed_rate">完成率</button>
+            <button type="button" class="seg-btn mpill" data-val="collision_free_rate">无碰撞</button>
+            <button type="button" class="seg-btn mpill" data-val="event_free_rate">零事件</button>
+            <button type="button" class="seg-btn mpill" data-val="ds">推进 Δs</button>
+          </div>
+          <select id="yMetricSel" class="sr-select" aria-hidden="true" tabindex="-1">
+            <option value="cls">CLS*</option>
+            <option value="windows_3s_cls">3s CLS*</option>
+            <option value="completed_rate">完成率</option>
+            <option value="collision_free_rate">无碰撞</option>
+            <option value="event_free_rate">零事件</option>
+            <option value="ds">推进 Δs</option>
+          </select>
 
-        <div class="pareto-right">
-          <select id="scopeSel" class="slim-select" aria-label="方法范围">
-            <option value="llm_api">云端 LLM</option>
-            <option value="llm_all">全部 LLM</option>
-            <option value="with_cv">LLM + CV</option>
-            <option value="all">全部含 Log</option>
-          </select>
-          <select id="xCostSel" class="slim-select" aria-label="成本口径">
-            <option value="total">总花费</option>
-            <option value="per1k">每千景</option>
-          </select>
-          <label class="mini-switch"><input type="checkbox" id="logXChk"><span>对数轴</span></label>
-          <label class="mini-switch"><input type="checkbox" id="showFrontierChk" checked><span>前沿</span></label>
-          <label class="mini-switch"><input type="checkbox" id="dimDominatedChk"><span>淡化</span></label>
-          <button class="tool-btn" id="exportSvgBtn" type="button">SVG</button>
-          <button class="tool-btn" id="exportPngBtn" type="button">PNG</button>
+          <div class="pareto-right">
+            <select id="scopeSel" class="slim-select" aria-label="方法范围">
+              <option value="llm_api">云端 LLM</option>
+              <option value="llm_all">全部 LLM</option>
+              <option value="with_cv">LLM + CV</option>
+              <option value="all">全部含 Log</option>
+            </select>
+            <select id="xCostSel" class="slim-select" aria-label="成本口径">
+              <option value="total">总花费</option>
+              <option value="per1k">每千景</option>
+            </select>
+            <label class="mini-switch"><input type="checkbox" id="logXChk"><span>对数轴</span></label>
+            <label class="mini-switch"><input type="checkbox" id="showFrontierChk" checked><span>前沿</span></label>
+            <label class="mini-switch"><input type="checkbox" id="dimDominatedChk"><span>淡化</span></label>
+            <button class="tool-btn" id="exportSvgBtn" type="button">SVG</button>
+            <button class="tool-btn" id="exportPngBtn" type="button">PNG</button>
+          </div>
         </div>
+
+        <div class="chart-stage" id="chartWrap">
+          <svg id="paretoSvg" viewBox="0 0 1000 432" role="img" aria-label="Cost performance Pareto frontier"></svg>
+          <div id="tooltip" class="tooltip hidden" role="status"></div>
+        </div>
+
+        <div class="frontier-row" id="frontierStrip"></div>
       </div>
 
-      <div class="chart-stage" id="chartWrap">
-        <svg id="paretoSvg" viewBox="0 0 1000 440" role="img" aria-label="Cost performance Pareto frontier"></svg>
-        <div id="tooltip" class="tooltip hidden" role="status"></div>
+      <div id="profilePane" class="hidden">
+        <div class="profile-grid" id="profileGrid"></div>
       </div>
-
-      <div class="frontier-row" id="frontierStrip"></div>
-    </div>
-
-    <div id="profilePane" class="hidden">
-      <div class="profile-grid" id="profileGrid"></div>
     </div>
   </section>
 
-  <!-- 3. SCENARIO OUTCOME MATRIX -->
+  <!-- 3. SCENARIO OUTCOME MATRIX (NESTED CARD IN TRAY) -->
   <section class="panel" id="matrix-card">
     <div class="panel-head">
       <div class="head-title">
@@ -212,7 +251,7 @@
         </div>
       </div>
     </div>
-    <div class="matrix-scroll">
+    <div class="panel-surface panel-surface-matrix matrix-scroll">
       <div id="scenarioMatrix" class="scenario-matrix"></div>
     </div>
   </section>
@@ -226,9 +265,9 @@
           <div class="eq-box">
             <span class="eq-lhs">CLS* = 100 · (1 − Col)(1 − Off) · [</span>
             <span class="eq-rhs">
-              <span class="eq-term"><b class="ew ew-p">0.45</b>·clip(Δs/max(Δs<sub>log</sub>,2))</span>
-              + <span class="eq-term"><b class="ew ew-g">0.35</b>·clip(c<sub>min</sub>/1.5)</span>
-              + <span class="eq-term"><b class="ew ew-c">0.20</b>·clip(1−j̄/4.1)</span> ]
+              <span class="eq-term"><b class="ew">0.45</b>·clip(Δs/max(Δs<sub>log</sub>,2))</span>
+              + <span class="eq-term"><b class="ew">0.35</b>·clip(c<sub>min</sub>/1.5)</span>
+              + <span class="eq-term"><b class="ew">0.20</b>·clip(1−j̄/4.1)</span> ]
             </span>
           </div>
           <div class="weight-bar">

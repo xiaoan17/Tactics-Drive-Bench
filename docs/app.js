@@ -1,21 +1,25 @@
-/* Tactics-Drive-Bench v4 — Clean, Bold, Zero-CDN Interactive Logic */
+/* Tactics-Drive-Bench v6 — Neutral Zinc Nested-Card Interactive Logic */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const NS = "http://www.w3.org/2000/svg";
 
   const PALETTE = {
+    GPT: "#18181b",
+    GPTDark: "#e4e4e7",
     DeepSeek: "#2563eb",
     MiniMax: "#d97706",
-    Kimi: "#9333ea",
-    Step: "#059669",
-    TextDrive: "#ea580c",
-    RiskPlan: "#0284c7",
+    KimiPro: "#5b5bd6",
+    KimiFlash: "#0e7490",
+    Kimi: "#5b5bd6",
+    Step: "#15803d",
+    TextDrive: "#c2410c",
+    RiskPlan: "#0369a1",
     GameFormer: "#6d28d9",
-    RuleBaseline: "#6b7280",
-    Reference: "#9ca3af",
-    LocalPreview: "#4f46e5",
-    default: "#4f46e5",
+    RuleBaseline: "#71717a",
+    Reference: "#a1a1aa",
+    LocalPreview: "#ea580c",
+    default: "#52525b",
   };
 
   const METRICS_META = {
@@ -84,12 +88,19 @@
   function familyOf(e) {
     if (e.local) return "LocalPreview";
     const t = ((e.model.family || "") + " " + (e.model.name || "")).toLowerCase();
+    if (t.includes("gpt") || t.includes("astra")) return "GPT";
+    if (t.includes("kimi") && t.includes("flash")) return "KimiFlash";
+    if (t.includes("kimi") && t.includes("pro")) return "KimiPro";
     for (const k of ["DeepSeek", "MiniMax", "Kimi", "Step", "TextDrive", "RiskPlan", "GameFormer", "RuleBaseline"]) {
       if (t.includes(k.toLowerCase())) return k;
     }
     return e.model.kind === "human_log" ? "Reference" : (e.model.kind === "rule" ? "RuleBaseline" : (e.model.family || "default"));
   }
-  function colorFor(e) { return PALETTE[familyOf(e)] || PALETTE.default; }
+  function colorFor(e) {
+    const fam = familyOf(e);
+    if (fam === "GPT" && document.documentElement.getAttribute("data-theme") === "dark") return PALETTE.GPTDark;
+    return PALETTE[fam] || PALETTE.default;
+  }
   function displayShort(e) {
     if (e.config && e.config.short_label) return e.config.short_label;
     if (e.model.kind === "human_log") return "Human Log";
@@ -154,29 +165,116 @@
     return w;
   }
 
+  /* -------------------- DOT-MATRIX MICRO-CHARTS -------------------- */
+  function renderDotMatrix(container, cols, rows, heights, toneFn) {
+    if (!container) return;
+    container.innerHTML = "";
+    const w = Math.max(120, cols * 10);
+    const h = rows * 6 - 2;
+    const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: "none" }, container);
+    const offCol = cssVar("--dot-off", "#e4e4e7");
+    const stepX = w / cols;
+    const dotW = Math.min(5.2, stepX * 0.56);
+    const dotH = 3.8;
+    const gapY = (h - rows * dotH) / Math.max(1, rows - 1);
+    for (let c = 0; c < cols; c++) {
+      const lv = Math.max(0, Math.min(rows, heights[c] || 0));
+      const x = c * stepX + (stepX - dotW) / 2;
+      for (let r = 0; r < rows; r++) {
+        const fromBottom = rows - 1 - r;
+        const y = r * (dotH + gapY);
+        const active = fromBottom < lv;
+        const fill = active ? toneFn(c, fromBottom, lv) : offCol;
+        svgEl("rect", { x: x.toFixed(1), y: y.toFixed(1), width: dotW.toFixed(1), height: dotH.toFixed(1), rx: 1.4, fill }, svg);
+      }
+    }
+  }
+
+  function sceneDotHeights(entry, maxVal, rows) {
+    const adm = state.data.admission || {};
+    const scenes = Object.keys(adm).filter((s) => adm[s].permitted).sort();
+    const map = new Map((entry && entry.episodes_compact ? entry.episodes_compact : []).map((x) => [x.scene, x]));
+    return scenes.map((sc) => {
+      const ep = map.get(sc);
+      if (!ep || ep.col || ep.off) return 0;
+      const v = Number(ep.cls || 0);
+      if (v <= 0) return 0;
+      return Math.max(1, Math.min(rows, Math.round((v / Math.max(1, maxVal)) * rows)));
+    });
+  }
+
   /* -------------------- HERO KPIs -------------------- */
   function updateKPIs(front) {
     const nPermBadge = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
     $("lbCohortBadge").textContent = `${nPermBadge} 景 · v2026.1228`;
     $("matrixCountBadge").textContent = `${nPermBadge} 景`;
 
+    const sig = cssVar("--signal", "#ea580c");
+    const sigMid = cssVar("--signal-mid", "#f97316");
+    const sigLight = cssVar("--signal-light", "#fdba74");
+    const passDot = cssVar("--pass-dot", "#16a34a");
+    const passLight = cssVar("--pass-dot-light", "#86efac");
+    const mutedDot = cssVar("--muted-2", "#a1a1aa");
+    const inkDot = cssVar("--ink-2", "#3f3f46");
+
     const comp = allEntries().filter((e) => !e.local && e.model.kind !== "human_log" && e.verification && e.verification.leaderboard_eligible);
     const cloud = comp.filter((e) => e.model.kind === "llm_api");
+    const refEntry = allEntries().find((e) => e.model.kind === "human_log");
 
     const top = [...comp].sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0))[0];
     if (top) {
-      $("kpi-best-cls").textContent = num(cohortMetrics(top).cls, 2);
+      const tm = cohortMetrics(top);
+      $("kpi-best-cls").textContent = num(tm.cls, 2);
       $("kpi-best-cls-sub").textContent = displayShort(top);
+      const refCls = refEntry ? Number(cohortMetrics(refEntry).cls || 0) : 0;
+      $("kpi-best-cls-badge").textContent = refCls > 0 ? `达人类 ${((tm.cls / refCls) * 100).toFixed(1)}%` : `完成 ${num((tm.completed_rate || 0) * 100, 0)}%`;
+      const h1 = sceneDotHeights(top, 85, 5);
+      renderDotMatrix($("kpi-dots-best"), Math.max(1, h1.length), 5, h1, (_c, fb, lv) => (fb === lv - 1 && lv >= 4 ? sig : (lv >= 3 ? sigMid : sigLight)));
     }
-    const topCloud = [...cloud].sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0))[0];
-    if (topCloud) {
-      $("kpi-best-cloud").textContent = num(cohortMetrics(topCloud).cls, 2);
-      $("kpi-best-cloud-sub").textContent = displayShort(topCloud);
+
+    if (refEntry) {
+      const rm = cohortMetrics(refEntry);
+      $("kpi-ref-title").textContent = "人类参考 · CLS*";
+      $("kpi-best-cloud").textContent = num(rm.cls, 2);
+      $("kpi-best-cloud-sub").textContent = `Human Log · ${nPermBadge} 景基线`;
+      const b = $("kpi-best-cloud-badge");
+      b.className = "kpi-badge kpi-badge-pass";
+      b.textContent = `${Math.round((rm.collision_rate || 0) * 100)} 碰 · ${Math.round((rm.off_corridor_rate || 0) * 100)} 越`;
+      const h2 = sceneDotHeights(refEntry, 85, 5);
+      renderDotMatrix($("kpi-dots-ref"), Math.max(1, h2.length), 5, h2, (_c, fb, lv) => (fb === lv - 1 && lv >= 4 ? passDot : passLight));
+    } else {
+      const topCloud = [...cloud].sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0))[0];
+      if (topCloud) {
+        $("kpi-ref-title").textContent = "云端第一 · CLS*";
+        $("kpi-best-cloud").textContent = num(cohortMetrics(topCloud).cls, 2);
+        $("kpi-best-cloud-sub").textContent = displayShort(topCloud);
+        const b = $("kpi-best-cloud-badge");
+        b.className = "kpi-badge";
+        b.textContent = `${num((cohortMetrics(topCloud).completed_rate || 0) * 100, 0)}% 完成`;
+        const h2 = sceneDotHeights(topCloud, 85, 5);
+        renderDotMatrix($("kpi-dots-ref"), Math.max(1, h2.length), 5, h2, (_c, fb, lv) => (fb === lv - 1 ? sig : sigLight));
+      }
     }
+
     const cloudPts = cloud.map((e) => ({ entry: e, id: e.run_id, cost: pointCost(e), metric: cohortMetrics(e).cls || 0, shortLabel: displayShort(e) }));
-    const cloudFront = computePareto(cloudPts).front;
-    $("kpi-pareto").textContent = `${cloudFront.length} / ${cloud.length}`;
-    $("kpi-pareto-sub").textContent = cloudFront.map((p) => p.shortLabel.replace(/\s*\([^)]*\)$/, "")).join(" → ") || "—";
+    const cloudFront = computePareto(cloudPts);
+    $("kpi-pareto").textContent = `${cloudFront.front.length} / ${cloud.length}`;
+    const compactNames = cloudFront.front.map((p) => p.shortLabel.replace(/\s*\([^)]*\)$/, "").replace(/^(DeepSeek|Kimi|GPT-[0-9.]+)\s+.*$/, (m, g) => m.includes("Astra") ? "Astra" : (m.includes("K3.2") ? "K3.2" : (m.includes("K3.1") ? "K3.1" : g))));
+    $("kpi-pareto-sub").textContent = compactNames.join(" → ") || "—";
+    const costs = cloudFront.front.map((p) => p.cost).filter((c) => c > 0);
+    $("kpi-pareto-badge").textContent = costs.length ? `${fmtDollar(Math.min(...costs), 2)} 起` : "—";
+
+    const ranked = [...comp].sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0));
+    const maxC = Math.max(10, ...ranked.map((e) => cohortMetrics(e).cls || 0));
+    const pCols = [];
+    const pIsFront = [];
+    ranked.forEach((e, idx) => {
+      const lv = Math.max(1, Math.min(5, Math.round(((cohortMetrics(e).cls || 0) / maxC) * 5)));
+      const onF = cloudFront.frontIds.has(e.run_id);
+      for (let k = 0; k < 3; k++) { pCols.push(lv); pIsFront.push(onF); }
+      if (idx < ranked.length - 1) { pCols.push(0); pIsFront.push(false); }
+    });
+    renderDotMatrix($("kpi-dots-pareto"), Math.max(1, pCols.length), 5, pCols, (c, fb, lv) => (pIsFront[c] ? (fb === lv - 1 ? sig : sigMid) : (fb === lv - 1 ? inkDot : mutedDot)));
     void front;
   }
 
@@ -203,18 +301,18 @@
     const svg = $("paretoSvg");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const W = 1000, H = 440, ml = 68, mr = 34, mt = 28, mb = 56;
+    const W = 1000, H = 432, ml = 64, mr = 32, mt = 26, mb = 54;
     const pw = W - ml - mr, ph = H - mt - mb;
 
-    const gridCol = cssVar("--chart-grid", "#e3e9f1");
-    const axisCol = cssVar("--chart-axis", "#64748b");
-    const tickCol = cssVar("--chart-tick", "#475569");
-    const inkCol = cssVar("--ink", "#0a1020");
-    const accent = cssVar("--accent-bright", "#0d9488");
-    const accentText = cssVar("--accent", "#0f766e");
+    const gridCol = cssVar("--chart-grid", "#ececef");
+    const axisCol = cssVar("--chart-axis", "#a1a1aa");
+    const tickCol = cssVar("--chart-tick", "#71717a");
+    const inkCol = cssVar("--ink", "#18181b");
+    const signal = cssVar("--signal", "#ea580c");
     const pillBg = cssVar("--chart-pill-bg", "#ffffff");
-    const pillBorder = cssVar("--chart-pill-border", "#cbd5e1");
-    const haloCol = cssVar("--chart-halo", "#fafcfe");
+    const pillBorder = cssVar("--chart-pill-border", "#e4e4e7");
+    const borderStrong = cssVar("--border-strong", "#d4d4d8");
+    const haloCol = cssVar("--chart-halo", "#ffffff");
 
     const rawPts = filteredForPareto().map(entryPoint).filter(Boolean);
     const { front, frontIds } = computePareto(rawPts);
@@ -223,10 +321,10 @@
 
     const defs = svgEl("defs", {}, svg);
     const grad = svgEl("linearGradient", { id: "frGrad", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    svgEl("stop", { offset: "0%", "stop-color": accent, "stop-opacity": "0.18" }, grad);
-    svgEl("stop", { offset: "100%", "stop-color": accent, "stop-opacity": "0.02" }, grad);
-    const filt = svgEl("filter", { id: "pSh", x: "-10%", y: "-15%", width: "120%", height: "145%" }, defs);
-    svgEl("feDropShadow", { dx: 0, dy: 2, stdDeviation: 3, "flood-color": "#0a1020", "flood-opacity": "0.12" }, filt);
+    svgEl("stop", { offset: "0%", "stop-color": signal, "stop-opacity": "0.08" }, grad);
+    svgEl("stop", { offset: "100%", "stop-color": signal, "stop-opacity": "0.005" }, grad);
+    const filt = svgEl("filter", { id: "pSh", x: "-8%", y: "-12%", width: "116%", height: "136%" }, defs);
+    svgEl("feDropShadow", { dx: 0, dy: 1, stdDeviation: 2, "flood-color": "#18181b", "flood-opacity": "0.05" }, filt);
     const clip = svgEl("clipPath", { id: "pClip" }, defs);
     svgEl("rect", { x: ml, y: mt, width: pw, height: ph }, clip);
 
@@ -272,8 +370,8 @@
     for (const t of niceTicks(ymin, ymax, 5)) {
       if (t < ymin - 1e-9 || t > ymax + 1e-9) continue;
       const y = yPos(t), z = Math.abs(t) < 1e-9;
-      svgEl("line", { x1: ml, y1: y, x2: ml + pw, y2: y, stroke: z ? axisCol : gridCol, "stroke-width": z ? 1.2 : 1, "stroke-dasharray": z ? "none" : "3 3", opacity: z ? 0.55 : 1 }, svg);
-      svgEl("text", { x: ml - 11, y: y + 4, "text-anchor": "end", fill: tickCol, "font-size": 12, "font-weight": 600 }, svg).textContent = meta.pct ? `${Math.round(t * 100)}%` : String(t % 1 === 0 ? Math.round(t) : Number(t.toFixed(1)));
+      svgEl("line", { x1: ml, y1: y, x2: ml + pw, y2: y, stroke: z ? axisCol : gridCol, "stroke-width": z ? 1 : 1, "stroke-dasharray": z ? "none" : "2 3", opacity: z ? 0.55 : 1 }, svg);
+      svgEl("text", { x: ml - 10, y: y + 4, "text-anchor": "end", fill: tickCol, "font-size": 11.5, "font-weight": 500 }, svg).textContent = meta.pct ? `${Math.round(t * 100)}%` : String(t % 1 === 0 ? Math.round(t) : Number(t.toFixed(1)));
     }
 
     let xTicks = [];
@@ -292,14 +390,15 @@
     for (const t of xTicks) {
       const x = xPos(t);
       if (x < xStart - 2 || x > ml + pw + 2) continue;
-      svgEl("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: gridCol, "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
-      svgEl("text", { x, y: mt + ph + 22, "text-anchor": "middle", fill: tickCol, "font-size": 12, "font-weight": 600 }, svg).textContent = fmtAxisDollar(t);
+      svgEl("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: gridCol, "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+      svgEl("text", { x, y: mt + ph + 21, "text-anchor": "middle", fill: tickCol, "font-size": 11.5, "font-weight": 500 }, svg).textContent = fmtAxisDollar(t);
     }
 
-    // Sweet-spot badge
+    // Restrained directional hint
     const gx = (hasZeroLog ? xStart : ml) + 12;
-    svgEl("rect", { x: gx, y: mt + 10, width: 108, height: 22, rx: 11, fill: cssVar("--accent-soft", "#e4f5f3"), stroke: cssVar("--accent-border", "#86d3ca"), "stroke-width": 1.1 }, svg);
-    svgEl("text", { x: gx + 54, y: mt + 25, "text-anchor": "middle", fill: accentText, "font-size": 11, "font-weight": 800 }, svg).textContent = "↖ 更优前沿";
+    svgEl("rect", { x: gx, y: mt + 10, width: 96, height: 22, rx: 6, fill: cssVar("--tray", "#fafafa"), stroke: pillBorder, "stroke-width": 1 }, svg);
+    svgEl("circle", { cx: gx + 12, cy: mt + 21, r: 3, fill: signal }, svg);
+    svgEl("text", { x: gx + 21, y: mt + 24.5, "text-anchor": "start", fill: tickCol, "font-size": 11, "font-weight": 500 }, svg).textContent = "↖ 更优前沿";
 
     if (state.showFrontier && front.length) {
       const fg = svgEl("g", { "clip-path": "url(#pClip)" }, svg);
@@ -307,19 +406,19 @@
       for (let i = 1; i < front.length; i++) d += ` L ${xPos(front[i].cost)} ${yPos(front[i - 1].metric)} L ${xPos(front[i].cost)} ${yPos(front[i].metric)}`;
       const tail = `${d} L ${ml + pw} ${yPos(front[front.length - 1].metric)}`;
       svgEl("path", { d: `${tail} L ${ml + pw} ${mt + ph} L ${xPos(front[0].cost)} ${mt + ph} Z`, fill: "url(#frGrad)" }, fg);
-      svgEl("path", { d: tail, fill: "none", stroke: accent, "stroke-width": 2.8, "stroke-dasharray": "8 5", "stroke-linejoin": "round" }, fg);
+      svgEl("path", { d: tail, fill: "none", stroke: signal, "stroke-width": 1.8, "stroke-dasharray": "5 4", "stroke-linejoin": "round", opacity: 0.9 }, fg);
     }
 
-    svgEl("line", { x1: ml, y1: mt + ph, x2: ml + pw, y2: mt + ph, stroke: axisCol, "stroke-width": 1.6 }, svg);
-    svgEl("line", { x1: ml, y1: mt, x2: ml, y2: mt + ph, stroke: axisCol, "stroke-width": 1.6 }, svg);
+    svgEl("line", { x1: ml, y1: mt + ph, x2: ml + pw, y2: mt + ph, stroke: axisCol, "stroke-width": 1.2 }, svg);
+    svgEl("line", { x1: ml, y1: mt, x2: ml, y2: mt + ph, stroke: axisCol, "stroke-width": 1.2 }, svg);
     const nAxis = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
-    svgEl("text", { x: ml + pw / 2, y: H - 14, "text-anchor": "middle", fill: inkCol, "font-size": 12.5, "font-weight": 750 }, svg).textContent =
+    svgEl("text", { x: ml + pw / 2, y: H - 14, "text-anchor": "middle", fill: tickCol, "font-size": 11.5, "font-weight": 500 }, svg).textContent =
       (state.xCost === "per1k" ? "USD / 千景" : `API 花费 (USD · ${state.cohort === "core" ? "7景" : nAxis + "景"})`) + (state.logX ? " · 对数" : "") + " →";
-    svgEl("text", { x: 20, y: mt + ph / 2, "text-anchor": "middle", fill: inkCol, "font-size": 12.5, "font-weight": 750, transform: `rotate(-90 20 ${mt + ph / 2})` }, svg).textContent = meta.label + " ↑";
+    svgEl("text", { x: 18, y: mt + ph / 2, "text-anchor": "middle", fill: tickCol, "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 18 ${mt + ph / 2})` }, svg).textContent = meta.label + " ↑";
 
     const sorted = [...rawPts].sort((a, b) => (frontIds.has(a.id) ? 1 : 0) - (frontIds.has(b.id) ? 1 : 0));
     const coords = sorted.map((p) => ({ id: p.id, x: xPos(p.cost), y: yPos(p.metric) }));
-    const placed = [{ x: gx - 4, y: mt + 6, x2: gx + 114, y2: mt + 36 }];
+    const placed = [{ x: gx - 4, y: mt + 6, x2: gx + 104, y2: mt + 36 }];
     const overlap = (a, b, pad) => !(a.x2 + pad < b.x || a.x - pad > b.x2 || a.y2 + pad < b.y || a.y - pad > b.y2);
 
     const leadLayer = svgEl("g", {}, svg), ptLayer = svgEl("g", {}, svg), lbLayer = svgEl("g", {}, svg);
@@ -328,17 +427,17 @@
     for (const p of sorted) {
       const e = p.entry, isF = frontIds.has(p.id), col = colorFor(e);
       const cx = xPos(p.cost), cy = yPos(p.metric), dim = state.dimDominated && !isF;
-      const r = isF ? 10 : 8;
+      const r = isF ? 7.5 : 6;
       const title = p.shortLabel;
       const sub = `${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}`;
-      const pwPill = Math.max(estW(title, 12.5) + 38, estW(sub, 10.8) + 38);
-      const phPill = 42;
+      const pwPill = Math.max(estW(title, 11.5) + 30, estW(sub, 10.2) + 30);
+      const phPill = 38;
       const cands = [
-        [20, -phPill - 8], [20, -phPill / 2], [-pwPill - 20, -phPill - 8], [20, 14],
-        [-pwPill - 20, -phPill / 2], [-pwPill - 20, 14], [-pwPill / 2, -phPill - 20], [-pwPill / 2, 20],
-        [20, -phPill - 58], [20, -phPill - 108], [pwPill * 0.65, -phPill - 8], [pwPill + 36, -phPill / 2],
-        [20, phPill + 26], [pwPill + 36, 14], [-pwPill - 20, -phPill - 58], [20, -phPill - 158],
-        [pwPill + 36, -phPill - 8], [pwPill + 36, -phPill - 58], [pwPill * 1.1, 14], [20, -phPill - 208],
+        [18, -phPill - 8], [18, -phPill / 2], [-pwPill - 18, -phPill - 8], [18, 12],
+        [-pwPill - 18, -phPill / 2], [-pwPill - 18, 12], [-pwPill / 2, -phPill - 18], [-pwPill / 2, 18],
+        [18, -phPill - 54], [18, -phPill - 102], [pwPill * 0.65, -phPill - 8], [pwPill + 32, -phPill / 2],
+        [18, phPill + 24], [pwPill + 32, 12], [-pwPill - 18, -phPill - 54], [18, -phPill - 150],
+        [pwPill + 32, -phPill - 8], [pwPill + 32, -phPill - 54], [pwPill * 1.1, 12], [18, -phPill - 198],
       ];
       let best = null, bestS = Infinity;
       for (let i = 0; i < cands.length; i++) {
@@ -347,7 +446,7 @@
         const box = { x: bx, y: by, w: pwPill, h: phPill, x2: bx + pwPill, y2: by + phPill };
         let s = i * 4;
         for (const o of placed) if (overlap(box, o, 4)) s += 10000;
-        for (const q of coords) { const pad = q.id === p.id ? r + 8 : 12; if (q.x > box.x - pad && q.x < box.x2 + pad && q.y > box.y - pad && q.y < box.y2 + pad) s += 6000; }
+        for (const q of coords) { const pad = q.id === p.id ? r + 8 : 11; if (q.x > box.x - pad && q.x < box.x2 + pad && q.y > box.y - pad && q.y < box.y2 + pad) s += 6000; }
         const nx = Math.max(box.x, Math.min(cx, box.x2)), ny = Math.max(box.y, Math.min(cy, box.y2));
         s += Math.hypot(nx - cx, ny - cy) * 0.4;
         if (s < bestS) { bestS = s; best = box; }
@@ -357,32 +456,32 @@
       const dist = Math.hypot(nx - cx, ny - cy);
       if (dist > r + 4) {
         const ux = (nx - cx) / dist, uy = (ny - cy) / dist;
-        svgEl("line", { x1: (cx + ux * (r + (isF && state.showFrontier ? 6 : 2))).toFixed(1), y1: (cy + uy * (r + (isF && state.showFrontier ? 6 : 2))).toFixed(1), x2: nx.toFixed(1), y2: ny.toFixed(1), stroke: isF ? accent : axisCol, "stroke-width": 1.3, opacity: dim ? 0.2 : 0.72 }, leadLayer);
+        svgEl("line", { x1: (cx + ux * (r + (isF && state.showFrontier ? 5 : 2))).toFixed(1), y1: (cy + uy * (r + (isF && state.showFrontier ? 5 : 2))).toFixed(1), x2: nx.toFixed(1), y2: ny.toFixed(1), stroke: isF ? borderStrong : gridCol, "stroke-width": 1.1, opacity: dim ? 0.25 : 0.9 }, leadLayer);
       }
 
       const pg = svgEl("g", { style: "cursor:pointer;", opacity: dim ? 0.25 : 1 }, ptLayer);
       if (isF && state.showFrontier) {
-        svgEl("circle", { cx, cy, r: r + 8, fill: accent, opacity: 0.16 }, pg);
-        svgEl("circle", { cx, cy, r: r + 4.5, fill: "none", stroke: accent, "stroke-width": 2, opacity: 0.8 }, pg);
+        svgEl("circle", { cx, cy, r: r + 5.5, fill: signal, opacity: 0.14 }, pg);
+        svgEl("circle", { cx, cy, r: r + 3.2, fill: "none", stroke: signal, "stroke-width": 1.4, opacity: 0.85 }, pg);
       }
-      drawMarker(pg, e.model.kind, cx, cy, r, e.local ? haloCol : col, e.local ? col : haloCol, 2.2);
+      drawMarker(pg, e.model.kind, cx, cy, r, e.local ? haloCol : col, e.local ? col : haloCol, 1.8);
 
-      const lg = svgEl("g", { style: "cursor:pointer;", opacity: dim ? 0.3 : 1 }, lbLayer);
-      const rect = svgEl("rect", { x: best.x.toFixed(1), y: best.y.toFixed(1), width: best.w.toFixed(1), height: best.h.toFixed(1), rx: 8, fill: pillBg, stroke: isF ? accent : pillBorder, "stroke-width": isF ? 1.8 : 1.2, filter: "url(#pSh)" }, lg);
-      const dot = svgEl("circle", { cx: (best.x + 12).toFixed(1), cy: (best.y + 14.5).toFixed(1), r: 4, fill: col }, lg);
-      const tt = svgEl("text", { x: (best.x + 22).toFixed(1), y: (best.y + 18.5).toFixed(1), fill: isF ? accentText : inkCol, "font-size": 12.2, "font-weight": 780 }, lg);
+      const lg = svgEl("g", { style: "cursor:pointer;", opacity: dim ? 0.32 : 1 }, lbLayer);
+      const rect = svgEl("rect", { x: best.x.toFixed(1), y: best.y.toFixed(1), width: best.w.toFixed(1), height: best.h.toFixed(1), rx: 7, fill: pillBg, stroke: isF ? borderStrong : pillBorder, "stroke-width": 1, filter: "url(#pSh)" }, lg);
+      const dot = svgEl("circle", { cx: (best.x + 11).toFixed(1), cy: (best.y + 13.5).toFixed(1), r: 3.3, fill: col }, lg);
+      const tt = svgEl("text", { x: (best.x + 20).toFixed(1), y: (best.y + 17).toFixed(1), fill: inkCol, "font-size": 11.5, "font-weight": 600 }, lg);
       tt.textContent = title;
-      const tv = svgEl("text", { x: (best.x + 22).toFixed(1), y: (best.y + 33.5).toFixed(1), fill: tickCol, "font-size": 10.6, "font-weight": 650, "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" }, lg);
+      const tv = svgEl("text", { x: (best.x + 20).toFixed(1), y: (best.y + 30.5).toFixed(1), fill: tickCol, "font-size": 10.2, "font-weight": 500, "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" }, lg);
       tv.textContent = sub;
       try {
-        const need = Math.max(best.w, Math.max(tt.getComputedTextLength(), tv.getComputedTextLength()) + 34);
-        if (need > best.w + 1) {
-          const cx0 = Math.max(ml + 6, Math.min(ml + pw - need - 6, best.x));
+        const tight = Math.max(tt.getComputedTextLength(), tv.getComputedTextLength()) + 30;
+        if (Math.abs(tight - best.w) > 1) {
+          const cx0 = Math.max(ml + 6, Math.min(ml + pw - tight - 6, best.x));
           rect.setAttribute("x", cx0.toFixed(1));
-          rect.setAttribute("width", need.toFixed(1));
-          dot.setAttribute("cx", (cx0 + 12).toFixed(1));
-          tt.setAttribute("x", (cx0 + 22).toFixed(1));
-          tv.setAttribute("x", (cx0 + 22).toFixed(1));
+          rect.setAttribute("width", tight.toFixed(1));
+          dot.setAttribute("cx", (cx0 + 11).toFixed(1));
+          tt.setAttribute("x", (cx0 + 20).toFixed(1));
+          tv.setAttribute("x", (cx0 + 20).toFixed(1));
         }
       } catch (_) {}
 
@@ -416,19 +515,23 @@
       bind(pg); bind(lg);
     }
 
-    // Compact 1-line frontier chain
+    // Compact frontier chain (no orphaned trailing arrow)
     const fr = $("frontierStrip");
     if (!front.length) { fr.innerHTML = `<span class="fr-label">前沿</span><span>当前无节点</span>`; return; }
-    const chain = front.map((p) => `<span class="fr-pill"><span class="fr-dot" style="background:${colorFor(p.entry)}"></span>${esc(p.shortLabel)} · ${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}</span>`).join(`<span class="fr-arr">→</span>`);
+    const chain = front.map((p, i) => {
+      const short = p.shortLabel.replace(/\s*\([^)]*\)$/, "");
+      const arr = i > 0 ? `<span class="fr-arr">→</span>` : "";
+      return `<span class="fr-step">${arr}<span class="fr-pill"><span class="fr-dot" style="background:${colorFor(p.entry)}"></span>${esc(short)} · ${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}</span></span>`;
+    }).join("");
     const doms = rawPts.filter((p) => !frontIds.has(p.id));
     let note = "";
     if (doms.length) {
       const d = doms[0];
       const b = front.filter((f) => f.cost <= d.cost + 1e-9 && f.metric >= d.metric - 1e-9).sort((a, z) => z.metric - a.metric)[0];
-      if (b && b.cost > 0) note = `${d.shortLabel} 成本 ${(d.cost / b.cost).toFixed(1)}× vs ${b.shortLabel}`;
-      else if (b) note = `其余 ${doms.length} 个被 ${b.shortLabel} 支配`;
+      if (b && b.cost > 0) note = `${d.shortLabel.replace(/\s*\([^)]*\)$/, "")} 成本 ${(d.cost / b.cost).toFixed(1)}× vs ${b.shortLabel.replace(/\s*\([^)]*\)$/, "")}`;
+      else if (b) note = `其余 ${doms.length} 个被 ${b.shortLabel.replace(/\s*\([^)]*\)$/, "")} 支配`;
     }
-    fr.innerHTML = `<span class="fr-label">★ 前沿</span>${chain}${note ? `<span class="fr-note">${esc(note)}</span>` : ""}`;
+    fr.innerHTML = `<span class="fr-label">前沿</span>${chain}${note ? `<span class="fr-note">${esc(note)}</span>` : ""}`;
   }
 
   function moveTip(ev, tip, wrap) {
@@ -557,8 +660,8 @@
       tr.setAttribute("data-run", e.run_id);
       tr.innerHTML =
         `<td class="td-rank">${rankHtml}</td>` +
-        `<td><div class="model-wrap"><span class="model-dot" style="background:${isRef ? "#9ca3af" : col}"></span><div class="model-line"><span class="model-name">${esc(e.model.name)}</span>${effort}${pChip}${lChip}</div></div></td>` +
-        `<td class="td-num"><span class="cls-cell"><span class="mv-hero">${num(m.cls, 2)}</span><span class="bar${isRef ? " bar-ref" : ""}"><i style="width:${Math.max(m.cls > 0 ? 6 : 0, Math.min(100, (m.cls || 0) / maxCls * 100)).toFixed(1)}%"></i></span></span></td>` +
+        `<td><div class="model-wrap"><span class="model-dot" style="background:${isRef ? "#a1a1aa" : col}"></span><div class="model-line"><span class="model-name">${esc(e.model.name)}</span>${effort}${pChip}${lChip}</div></div></td>` +
+        `<td class="td-num"><span class="cls-cell"><span class="mv-hero">${num(m.cls, 2)}</span><span class="bar${isRef ? " bar-ref" : (rank === 1 ? " bar-leader" : "")}"><i style="width:${Math.max(m.cls > 0 ? 6 : 0, Math.min(100, (m.cls || 0) / maxCls * 100)).toFixed(1)}%"></i></span></span></td>` +
         `<td class="td-num"><span class="mv${!isRef && rank === 1 ? " mv-strong" : ""}">${num(m.windows_3s_cls, 2)}</span></td>` +
         `<td class="td-num"><span class="${colCls}">${num(m.collision_rate * 100, 1)}%</span></td>` +
         `<td class="td-num"><span class="${offCls}">${num(m.off_corridor_rate * 100, 1)}%</span></td>` +
@@ -642,13 +745,19 @@
       .sort((a, b) => (a.model.kind === "human_log") - (b.model.kind === "human_log") || (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0));
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const scLabel = (sc) => {
+      const idx = sc.indexOf("_");
+      if (idx > 0) return `<span class="mx-sc-site">${esc(sc.slice(0, idx))}</span><span class="mx-sc-id">${esc(sc.slice(idx + 1))}</span>`;
+      return esc(sc);
+    };
     let html = `<table class="mx-table"><thead><tr><th class="mx-row-label">模型</th>` +
-      scenes.map((sc) => `<th class="mx-scene-col">${esc(sc)}</th>`).join("") + `</tr></thead><tbody>`;
+      scenes.map((sc) => `<th class="mx-scene-col" title="${esc(sc)}">${scLabel(sc)}</th>`).join("") + `</tr></thead><tbody>`;
 
     for (const e of entries) {
       const em = new Map((e.episodes_compact || []).map((x) => [x.scene, x]));
       const isRef = e.model.kind === "human_log", col = colorFor(e);
-      html += `<tr><th class="mx-row-label"><span class="mx-row-wrap${isRef ? " mx-row-ref" : ""}"><span class="mx-row-dot" style="background:${isRef ? "#94a3b8" : col}"></span>${esc(displayShort(e))}</span></th>`;
+      const mxLabel = displayShort(e).replace(/\s*\([^)]*\)$/, "");
+      html += `<tr><th class="mx-row-label" title="${esc(displayShort(e))}"><span class="mx-row-wrap${isRef ? " mx-row-ref" : ""}"><span class="mx-row-dot" style="background:${isRef ? "#a1a1aa" : col}"></span>${esc(mxLabel)}</span></th>`;
       for (const sc of scenes) {
         const ep = em.get(sc);
         if (!ep) { html += `<td><div class="mx-cell is-empty">—</div></td>`; continue; }
@@ -657,9 +766,9 @@
         else if (ep.col) { cls = "is-col"; txt = "碰"; }
         else if (ep.off) { cls = "is-off"; txt = "越"; }
         else {
-          const t = Math.max(0.28, Math.min(1, Number(ep.cls || 0) / 80));
-          const bg = isDark ? `rgba(16,185,129,${(0.3 + t * 0.56).toFixed(2)})` : `rgba(5,150,105,${(0.22 + t * 0.68).toFixed(2)})`;
-          st = `style="background:${bg};color:${t > 0.45 || isDark ? "#fff" : "#064e3b"};border-color:rgba(5,150,105,.45)"`;
+          const t = Math.max(0.24, Math.min(1, Number(ep.cls || 0) / 80));
+          const bg = isDark ? `rgba(34,197,94,${(0.22 + t * 0.56).toFixed(2)})` : `rgba(21,128,61,${(0.14 + t * 0.68).toFixed(2)})`;
+          st = `style="background:${bg};color:${t > 0.52 || isDark ? "#fff" : "#14532d"};border-color:rgba(21,128,61,${isDark ? "0.35" : "0.28"})"`;
         }
         const dot = ep.completed ? `<span class="mx-comp-dot"></span>` : "";
         const payload = esc(JSON.stringify({ s: displayShort(e), sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
@@ -754,10 +863,10 @@
   /* -------------------- EXPORTS -------------------- */
   function buildSvgStr() {
     const s = $("paretoSvg").cloneNode(true);
-    s.setAttribute("xmlns", NS); s.setAttribute("width", "1000"); s.setAttribute("height", "440");
+    s.setAttribute("xmlns", NS); s.setAttribute("width", "1000"); s.setAttribute("height", "432");
     const bg = document.createElementNS(NS, "rect");
-    bg.setAttribute("x", 0); bg.setAttribute("y", 0); bg.setAttribute("width", 1000); bg.setAttribute("height", 440);
-    bg.setAttribute("fill", cssVar("--chart-bg", "#fafcfe"));
+    bg.setAttribute("x", 0); bg.setAttribute("y", 0); bg.setAttribute("width", 1000); bg.setAttribute("height", 432);
+    bg.setAttribute("fill", cssVar("--chart-bg", "#ffffff"));
     s.insertBefore(bg, s.firstChild);
     const st = document.createElementNS(NS, "style");
     st.textContent = `text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;}`;
@@ -788,14 +897,14 @@
   }
   function setTab(v) {
     state.viewTab = v;
-    document.querySelectorAll("#chartViewTabs .sl-btn").forEach((b) => { const a = b.getAttribute("data-view") === v; b.classList.toggle("active", a); b.setAttribute("aria-selected", String(a)); });
+    document.querySelectorAll("#chartViewTabs .seg-btn").forEach((b) => { const a = b.getAttribute("data-view") === v; b.classList.toggle("active", a); b.setAttribute("aria-selected", String(a)); });
     $("paretoPane").classList.toggle("hidden", v !== "pareto");
     $("profilePane").classList.toggle("hidden", v !== "profile");
     if (v === "profile") renderProfile();
   }
   function setKind(v) {
     state.kindFilter = v; $("kindFilter").value = v;
-    document.querySelectorAll("#kindSeg .sl-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-kind") === v));
+    document.querySelectorAll("#kindSeg .seg-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-kind") === v));
     renderTable();
   }
 
@@ -806,9 +915,9 @@
       try { localStorage.setItem("tdb-theme", next); } catch (_) {}
       refreshAll();
     });
-    document.querySelectorAll("#chartViewTabs .sl-btn").forEach((b) => b.addEventListener("click", () => setTab(b.getAttribute("data-view"))));
+    document.querySelectorAll("#chartViewTabs .seg-btn").forEach((b) => b.addEventListener("click", () => setTab(b.getAttribute("data-view"))));
     document.querySelectorAll("#yMetricPills .mpill").forEach((b) => b.addEventListener("click", () => setY(b.getAttribute("data-val"))));
-    document.querySelectorAll("#kindSeg .sl-btn").forEach((b) => b.addEventListener("click", () => setKind(b.getAttribute("data-kind"))));
+    document.querySelectorAll("#kindSeg .seg-btn").forEach((b) => b.addEventListener("click", () => setKind(b.getAttribute("data-kind"))));
 
     $("yMetricSel").addEventListener("change", (e) => setY(e.target.value));
     $("kindFilter").addEventListener("change", (e) => setKind(e.target.value));
@@ -824,7 +933,7 @@
     $("exportPngBtn").addEventListener("click", () => {
       const img = new Image(), url = URL.createObjectURL(new Blob([buildSvgStr()], { type: "image/svg+xml;charset=utf-8" }));
       img.onload = () => {
-        const cv = document.createElement("canvas"); cv.width = 2000; cv.height = 880;
+        const cv = document.createElement("canvas"); cv.width = 2000; cv.height = 864;
         const ctx = cv.getContext("2d"); ctx.scale(2, 2); ctx.drawImage(img, 0, 0); URL.revokeObjectURL(url);
         cv.toBlob((b) => b && dlBlob(b, `pareto-${state.cohort}-${state.yMetric}.png`), "image/png");
       };
