@@ -6,6 +6,7 @@
 [![License: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](DATA_LICENSE.md)
 
+- **维护与交接指南（给作者与后续 Agent）**：[`MAINTAINING.md`](MAINTAINING.md)
 - **在线榜单与帕累托交互页（GitHub Pages）**：<https://xiaoan17.github.io/Tactics-Drive-Bench/>
 - **原始榜单 JSON**：<https://github.com/xiaoan17/Tactics-Drive-Bench/raw/main/docs/data/leaderboard.json>（网站亦可直接读取同目录 `data/leaderboard.json`）
 - **English overview**: Tactics-Drive-Bench evaluates pure-trajectory motion planners in continuous 20 s closed-loop intersection driving. Planners output 30 global `(x, y)` positions at 10 Hz and are executed by a shared C2-continuous kinematic smooth tracker (`0.5 s` replanning, `40` replans per mission). Background traffic replays non-reactively from SWIFTraj recordings. Every official leaderboard entry is re-verified in CI by replaying its planning `previews` through the public C2 executor and re-scoring executed poses against the public referee (`CLS*`, collision, corridor departure, progress, jerk, mission completion) and recomputing API cost from recorded token usage.

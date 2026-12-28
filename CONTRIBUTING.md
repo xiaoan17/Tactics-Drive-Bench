@@ -2,6 +2,8 @@
 
 Welcome to contribute new planners, LLM agents, baselines, and benchmark improvements!
 
+> Maintainers and AI agents taking over this project should also read **[MAINTAINING.md](MAINTAINING.md)** first.
+
 ## 1. Quick local run with your own policy
 
 Implement `plan(obs)` in a Python file (or `make_policy()` factory). It receives only causal observations and must return 30 global `[x, y]` positions at 10 Hz (next 3.0 s):
