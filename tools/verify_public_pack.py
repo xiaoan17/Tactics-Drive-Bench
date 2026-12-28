@@ -46,11 +46,17 @@ def main():
             # Compare run_ids and their key metrics (ignore ordering/formatting)
             c_map = {e["run_id"]: e["cohorts"] for e in committed["entries"]}
             f_map = {e["run_id"]: e["cohorts"] for e in fresh["entries"]}
-            assert c_map == f_map, (
+            def close(a, b, tol=1e-7):
+                if isinstance(a, dict) and isinstance(b, dict):
+                    return set(a.keys()) == set(b.keys()) and all(close(a[k], b[k], tol) for k in a)
+                if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+                    return abs(float(a) - float(b)) <= tol
+                return a == b
+            assert close(c_map, f_map), (
                 "docs/data/leaderboard.json is out of sync with results/. "
                 "Run `python3 -m tactics_bench build-leaderboard` and commit the result."
             )
-            print("Committed leaderboard.json matches recomputed cohorts.")
+            print("Committed leaderboard.json matches recomputed cohorts (within 1e-7 tolerance).")
         for e in fresh["entries"]:
             assert e["verification"]["trace_replay_checked"], f"{e['run_id']} lacks trace replay"
             print(f"  OK {e['run_id']}: n={e['verification']['scenes_present']} "

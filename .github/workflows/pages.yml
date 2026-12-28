@@ -31,9 +31,10 @@ jobs:
         run: |
           python tools/verify_public_pack.py
           python -m tactics_bench build-leaderboard
+          python tools/make_standalone.py
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data
+          git add docs/data docs/TacticsDriveBench-Standalone.html
           git commit -m "chore(leaderboard): rebuild leaderboard JSON from verified results [skip ci]" || true
           git push
 
