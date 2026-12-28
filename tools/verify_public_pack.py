@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Full public repository verification: pack hashes, trace replay, and leaderboard consistency."""
+import hashlib
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tactics_bench.pack import BenchPack
+from tactics_bench.scoring import build_leaderboard
+
+
+def main():
+    pack = BenchPack()
+    m = pack.manifest
+    assert len(m["scenes"]) == 19
+    assert len(pack.eligible_scenes("permitted")) == 17
+    assert len(pack.eligible_scenes("core")) == 7
+
+    # 1. File SHA-256 integrity
+    for rel, digest in m["files_sha256"].items():
+        got = hashlib.sha256((pack.root / rel).read_bytes()).hexdigest()
+        assert got == digest, f"SHA-256 mismatch for {rel}"
+
+    # 2. Input / referee isolation: public input files must not leak future ego or future background
+    for k in m["scenes"]:
+        inp = pack.scene_input(k)
+        for forbidden in ("logged", "truth", "background", "referee", "future_ego"):
+            assert forbidden not in inp, f"Forbidden future field {forbidden} in public input {k}"
+        assert len(inp["history"]) == 10
+        assert len(inp["guide"]) >= 2
+
+    # 3. Verify every submission from previews -> C2 executor -> referee CLS*
+    results_dir = ROOT / "results"
+    dirs = sorted(d for d in results_dir.iterdir() if d.is_dir() and (d / "submission.json").exists())
+    assert dirs, "No submissions found"
+    print(f"Verifying {len(dirs)} submissions (full trace replay + referee scoring)...")
+    with tempfile.TemporaryDirectory() as td:
+        fresh = build_leaderboard(results_dir, Path(td) / "leaderboard.json", pack=pack)
+        committed_path = ROOT / "docs" / "data" / "leaderboard.json"
+        if committed_path.exists():
+            committed = json.loads(committed_path.read_text(encoding="utf-8"))
+            # Compare run_ids and their key metrics (ignore ordering/formatting)
+            c_map = {e["run_id"]: e["cohorts"] for e in committed["entries"]}
+            f_map = {e["run_id"]: e["cohorts"] for e in fresh["entries"]}
+            assert c_map == f_map, (
+                "docs/data/leaderboard.json is out of sync with results/. "
+                "Run `python3 -m tactics_bench build-leaderboard` and commit the result."
+            )
+            print("Committed leaderboard.json matches recomputed cohorts.")
+        for e in fresh["entries"]:
+            assert e["verification"]["trace_replay_checked"], f"{e['run_id']} lacks trace replay"
+            print(f"  OK {e['run_id']}: n={e['verification']['scenes_present']} "
+                  f"CLS*(permitted)={e['cohorts']['permitted']['cls']:.4f} cost=${e['cost']['total_usd']:.4f}")
+
+    print("ALL PUBLIC PACK VERIFICATION PASSED.")
+
+
+if __name__ == "__main__":
+    main()

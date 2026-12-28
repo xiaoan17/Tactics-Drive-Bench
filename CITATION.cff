@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Tactics-Drive-Bench: Pure-Trajectory Continuous Closed-Loop Driving Benchmark"
+message: "If you use this benchmark or leaderboard, please cite it and the upstream SWIFTraj dataset."
+type: software
+authors:
+  - alias: xiaoan17
+repository-code: "https://github.com/xiaoan17/Tactics-Drive-Bench"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-28"
+keywords:
+  - autonomous driving
+  - closed-loop benchmark
+  - motion planning
+  - large language models

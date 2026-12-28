@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactics-Drive-Bench · Leaderboard & Cost–CLS* Pareto</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">T</span>
+      <div>
+        <div class="brand-title">Tactics-Drive-Bench</div>
+        <div class="brand-sub">Pure-trajectory closed-loop driving benchmark · Hurong-19</div>
+      </div>
+    </div>
+    <nav class="toplinks">
+      <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="data/leaderboard.json" download>下载榜单 JSON</a>
+      <a href="#methodology">指标与协议</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badges">
+        <span class="badge badge-accent">公开可复现</span>
+        <span class="badge">20 s 连续闭环</span>
+        <span class="badge">0.5 s 重规划</span>
+        <span class="badge">C2 平滑跟踪</span>
+        <span class="badge">纯 Python 评分器</span>
+      </div>
+      <h1>连续交叉口驾驶竞技场 · Leaderboard 与成本—性能帕累托</h1>
+      <p>所有模型从相同起点与导航任务接管车辆，在 20 秒实测交通回放中闭环行驶。网络输出仅接收当前及历史观测，评分由公开裁判基于执行轨迹统一重算。主榜默认采用 <strong>17 个通过起点重叠准入的场景（permitted）</strong>。</p>
+    </div>
+    <div class="kpi-grid" id="kpis">
+      <div class="kpi"><div class="kpi-val" id="kpi-models">—</div><div class="kpi-label">上榜方法</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-best-cls">—</div><div class="kpi-label">最高 CLS*（主榜）</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-pareto">—</div><div class="kpi-label">当前帕累托前沿点</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-llms">—</div><div class="kpi-label">云端 LLM 实测配置</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="pareto-card">
+    <div class="card-head">
+      <div>
+        <h2>性能—成本帕累托前沿 <span class="muted-inline">Cost vs. Performance Frontier</span></h2>
+        <p class="card-desc">纵轴为所选性能指标（越高越好），横轴为 API 调用花费（越低越好，美元）。落在虚线阶梯上的点构成非支配前沿：不存在花费更低且性能更高的另一个方法。</p>
+      </div>
+    </div>
+    <div class="controls-grid">
+      <label>赛道样本组（Cohort）
+        <select id="cohortSel">
+          <option value="permitted">主榜 · 17 个准入场景 (permitted)</option>
+          <option value="core">核心子集 · 7 个 paired 场景 (core)</option>
+        </select>
+      </label>
+      <label>纵轴指标（性能 ↑）
+        <select id="yMetricSel">
+          <option value="cls">CLS*（20 秒全程综合分）↑</option>
+          <option value="windows_3s_cls">3 秒滑窗 CLS* 均值 ↑</option>
+          <option value="completed_rate">任务完成率 (%) ↑</option>
+          <option value="collision_free_rate">无碰撞场景比例 (%) ↑</option>
+          <option value="event_free_rate">全程无碰撞且无越廊比例 (%) ↑</option>
+          <option value="ds">平均沿线推进距离 Δs (m) ↑</option>
+        </select>
+      </label>
+      <label>横轴成本口径
+        <select id="xCostSel">
+          <option value="total">该样本组 API 总花费 (USD)</option>
+          <option value="per1k">每千场景标准 API 花费 (USD / 1k)</option>
+        </select>
+      </label>
+      <label>参与绘图的方法范围
+        <select id="scopeSel">
+          <option value="llm_api">仅云端 LLM API 模型（默认，同口径价格对比）</option>
+          <option value="llm_all">全部 LLM（含本地 LLM，本地 API 费用为 $0）</option>
+          <option value="all">全部非参考方法（含本地规划器与规则基线）</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls-row">
+      <label class="chk"><input type="checkbox" id="showFrontierChk" checked> 绘制帕累托前沿线</label>
+      <label class="chk"><input type="checkbox" id="dimDominatedChk"> 淡化非前沿点</label>
+      <label class="chk"><input type="checkbox" id="logXChk"> 横轴使用对数刻度</label>
+      <button class="btn btn-small" id="exportPngBtn" type="button">导出 SVG 图</button>
+      <span class="muted-small" id="paretoSummary"></span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <svg id="paretoSvg" viewBox="0 0 1000 560" role="img" aria-label="Cost performance Pareto frontier"></svg>
+      <div id="tooltip" class="tooltip hidden"></div>
+    </div>
+    <div class="legend" id="familyLegend"></div>
+  </section>
+
+  <section class="card" id="leaderboard-card">
+    <div class="card-head">
+      <div>
+        <h2>模型排行榜 <span class="muted-inline">Leaderboard</span></h2>
+        <p class="card-desc">点击任意行可展开逐场景得分、Token 用量与协议详情。所有正式条目均已通过公开评分器从轨迹重算验证；本地导入预览的条目会单独标记。</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="搜索模型名称、配置或 family…" class="search">
+      <select id="kindFilter">
+        <option value="all">全部类别</option>
+        <option value="llm_api">仅云端 LLM API</option>
+        <option value="local">本地模型（非规则）</option>
+        <option value="rule">规则基线</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="showRefChk"> 显示实测参考轨迹 (Human Log)</label>
+      <button class="btn btn-small" id="downloadJsonBtn" type="button">下载当前榜单 JSON</button>
+    </div>
+    <div class="table-wrap">
+      <table id="lbTable">
+        <thead>
+          <tr>
+            <th data-key="rank">#</th>
+            <th data-key="name">模型</th>
+            <th data-key="cls">CLS* ↑</th>
+            <th data-key="windows_3s_cls">3s CLS* ↑</th>
+            <th data-key="collision_rate">碰撞率 ↓</th>
+            <th data-key="off_corridor_rate">越廊率 ↓</th>
+            <th data-key="completed_rate">完成率 ↑</th>
+            <th data-key="ds">推进 m</th>
+            <th data-key="jerk">Jerk ↓</th>
+            <th data-key="cost">API 花费 $</th>
+            <th data-key="latency">延迟中位 s</th>
+            <th data-key="verify">核验</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot muted-small">注：碰撞与越廊按“任一步发生即清零 CLS*”统计；碰撞率、越廊率为发生至少一次事件的场景比例。越廊为 3.5 m 参考线走廊代理几何，不等同于法定车道压线或信号灯违规。</div>
+  </section>
+
+  <section class="card import-card" id="import-card">
+    <div class="card-head">
+      <div>
+        <h2>导入 JSON 预览打榜 <span class="muted-inline">Local JSON Preview</span></h2>
+        <p class="card-desc">将评测脚本生成的 <code>submission.json</code>（或含多行 episode 记录的 <code>episodes.jsonl</code>）拖入下方区域，无需修改仓库即可实时查看该模型在榜单和帕累托图中的位置。</p>
+      </div>
+    </div>
+    <div class="dropzone" id="dropzone">
+      <p><strong>点击选择 JSON 文件</strong> 或将文件拖拽至此（支持多选）</p>
+      <p class="muted-small">本地预览仅在当前浏览器生效，不写入服务器。若需正式上榜，请通过 Pull Request 提交 <code>results/&lt;run_id&gt;/</code> 目录。</p>
+      <input type="file" id="fileInput" accept=".json,.jsonl,application/json" multiple hidden>
+    </div>
+    <div id="importMsg" class="import-msg"></div>
+  </section>
+
+  <section id="methodology" class="grid-2">
+    <div class="card">
+      <h3>CLS* 综合得分定义</h3>
+      <p>每个场景独立清零后再求平均（非零样本加权）。任一步发生车身矩形接触（<code>col</code>）或越出 3.5 m 参考走廊（<code>off</code>），该场景 CLS* 直接记为 0：</p>
+      <div class="formula">CLS* = 100 · (1 − Col)(1 − Off) · [0.45 · clip(Δs / max(Δs<sub>log</sub>, 2m), 0, 1) + 0.35 · clip(c<sub>min</sub> / 1.5m, 0, 1) + 0.20 · clip(1 − j̄ / 4.1, 0, 1)]</div>
+      <ul class="clean-list">
+        <li>跟踪器：C2KinematicSmoothTracker（纵向加/减速上限 3 m/s²，横向 4.5 m/s²，曲率上限 0.23 m⁻¹），执行每次规划前 5 个 10 Hz 点。</li>
+        <li>任务完成：按顺序正向穿过进口与目标出口断面，出口航向误差 ≤ 45° 并继续向前 ≥ 1 m；完成率单列，不直接并入 CLS*。</li>
+        <li>环境交通：实测非反应式回放（背景车不响应自车动作），邻车观测采用与主会话 v0.2.1 一致的因果滤波。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>准入分层、成本与数据来源</h3>
+      <ul class="clean-list">
+        <li><strong>样本准入（不看模型成绩筛选）</strong>：19 个开发任务中，D1_L 与 E1_S 在接管起点即存在原始车框重叠，按统一质量门禁禁止启动；其余 17 景构成主榜 <code>permitted</code>。其中 7 个 paired 场景构成 <code>core</code> 子榜。</li>
+        <li><strong>成本口径</strong>：云端 LLM 按 <code>cost = (prompt − cached) × 输入单价 + cached × 缓存单价 + completion × 输出单价</code> 从实际 token 用量精确复算（USD）。本地模型与规则基线 API 费用记为 $0，其算力/电费不含在 API 横轴内。</li>
+        <li><strong>可追溯性</strong>：每个 LLM 条目在仓库 <code>outputs/</code> 中公开全部原始提示文本、模型原始响应、Token usage、延迟与响应 SHA-256。</li>
+        <li><strong>数据来源与许可</strong>：场景源自 SWIFTraj 沪蓉交叉口（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a>，上游代码 <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>）。衍生局部矢量化任务切片按 CC BY 4.0 署名共享，未包含航拍影像。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Tactics-Drive-Bench · 代码 MIT License · 衍生场景数据 CC BY 4.0 · 本榜单为公开开发基准，论文正式测试结果以学位论文正文为准。
+  </footer>
+</main>
+
+<script src="data/leaderboard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

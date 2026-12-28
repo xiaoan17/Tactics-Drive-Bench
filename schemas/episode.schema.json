@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaoan17/Tactics-Drive-Bench/schemas/episode.schema.json",
+  "title": "Per-scene scored episode record",
+  "type": "object",
+  "required": ["scene", "cls", "col", "off", "ds", "logged", "jerk", "cmin", "ttc"],
+  "properties": {
+    "scene": {"type": "string"},
+    "cls": {"type": "number", "minimum": 0, "maximum": 100},
+    "col": {"type": "integer", "enum": [0, 1]},
+    "off": {"type": "integer", "enum": [0, 1]},
+    "nc": {"type": "integer"},
+    "no": {"type": "integer"},
+    "ds": {"type": "number"},
+    "logged": {"type": "number"},
+    "jerk": {"type": "number", "minimum": 0},
+    "cmin": {"type": "number", "minimum": 0},
+    "ttc": {"type": "number", "minimum": 0, "maximum": 10},
+    "completed": {"type": "integer", "enum": [0, 1]},
+    "completed_s": {"type": ["number", "null"]},
+    "cv_fallbacks": {"type": "integer", "minimum": 0}
+  }
+}

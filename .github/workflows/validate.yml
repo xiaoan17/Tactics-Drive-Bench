@@ -1,0 +1,31 @@
+name: Validate Benchmark & Submissions
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify pack hashes, replay traces, recompute CLS* and costs
+        run: python tools/verify_public_pack.py
+
+      - name: Guard against committed API keys
+        run: |
+          ! grep -rInE 'sk-[A-Za-z0-9]{24,}|ghp_[A-Za-z0-9]{24,}|gho_[A-Za-z0-9]{24,}' \
+            --exclude-dir=.git .

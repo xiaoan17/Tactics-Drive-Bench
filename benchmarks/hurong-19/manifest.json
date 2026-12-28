@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "track": "hurong-20s-v0.2.1",
+  "title": "Tactics-Drive-Bench · Hurong-19 (20 s continuous intersection arena)",
+  "scenes": [
+    "C3_L",
+    "C3_R",
+    "C4_R",
+    "C4_S",
+    "C4_L",
+    "D1_S",
+    "D1_L",
+    "D1_R",
+    "D2_L",
+    "D2_S",
+    "D2_R",
+    "E1_R",
+    "E1_L",
+    "E1_S",
+    "E2_S",
+    "E2_L",
+    "E2_R",
+    "E3_S",
+    "E3_R"
+  ],
+  "admission": {
+    "C3_L": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "no_photo",
+      "checks": [
+        "no_photo",
+        "source_overlap",
+        "sparse_guide"
+      ]
+    },
+    "C3_R": {
+      "eligibility": "unmapped",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "no_photo",
+      "checks": [
+        "no_photo",
+        "sparse_guide",
+        "beyond_exit"
+      ]
+    },
+    "C4_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "C4_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "C4_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": []
+    },
+    "D1_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary",
+        "beyond_exit"
+      ]
+    },
+    "D1_L": {
+      "eligibility": "blocked",
+      "permitted": false,
+      "initial_overlap": "120 667",
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "initial_overlap",
+        "check_boundary"
+      ]
+    },
+    "D1_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "D2_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "sparse_guide"
+      ]
+    },
+    "D2_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "D2_R": {
+      "eligibility": "geometry",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "proxy_only",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    },
+    "E1_R": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "center_disagrees",
+        "sparse_guide"
+      ]
+    },
+    "E1_L": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "center_disagrees",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    },
+    "E1_S": {
+      "eligibility": "blocked",
+      "permitted": false,
+      "initial_overlap": "57",
+      "original_group": "blocked",
+      "checks": [
+        "source_overlap",
+        "initial_overlap"
+      ]
+    },
+    "E2_S": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "E2_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "center_disagrees",
+        "check_boundary"
+      ]
+    },
+    "E2_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "E3_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "E3_R": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    }
+  },
+  "cohorts": {
+    "all": "All 19 development missions (includes 2 missions with initial footprint overlap).",
+    "permitted": "17 missions passing the start-overlap admission check (permitted == true). Primary leaderboard cohort.",
+    "core": "7 paired missions (eligibility == paired) whose logged ego trajectory completes 20 s contact-free under both geometry checks."
+  },
+  "corridor_half_width_m": 3.5,
+  "dt_s": 0.1,
+  "horizon_s": 20.0,
+  "replan_period_s": 0.5,
+  "execution_steps": 200,
+  "executor": "C2KinematicSmoothTracker(jerk_max=None, longitudinal_max=3.0, lateral_max=4.5, curvature_max=0.23)",
+  "provenance": {
+    "upstream_dataset": "SWIFTraj Hurong Intersections",
+    "zenodo_doi": "10.5281/zenodo.18616239",
+    "zenodo_record": "https://zenodo.org/records/18616239",
+    "code_repository": "https://github.com/XinkaiJi/SWIFTraj-Digital-Twin",
+    "dataset_license": "CC BY 4.0",
+    "note": "Derived local 20 s task slices in local metric coordinates. No aerial raster imagery or video redistributed."
+  },
+  "files_sha256": {
+    "inputs/C3_L.json": "9f1cb44592eff905c0de99d3bdece620573abb7ad3bfa79b612da4ba74c66d41",
+    "referee/C3_L.json.gz": "bf18a59334d60b25a7433dce39192028c20b60c1097487e6281738e41c0de56f",
+    "inputs/C3_R.json": "9380e575d2470933a9a5f0a4d72d2e3bb1ef6c7fe4b844389fd329ab9ee794a2",
+    "referee/C3_R.json.gz": "22c23f398d57b9484baba18760939850ca04db6df546bb2c3b6b991015638314",
+    "inputs/C4_R.json": "e849bd907ef82a4bbecc9228507976bb8027a3ef737117b72f225c10c84aa0ec",
+    "referee/C4_R.json.gz": "b7f7faf5caaa6c5810a25ed9c68b1f0032d1db5a16aab5d8cbc5e15cbc269d39",
+    "inputs/C4_S.json": "7bd831dc1b070331aa0d789661cefc89599e60e85ff22f4becf6b65c22b2c0b8",
+    "referee/C4_S.json.gz": "c66f624c7ca7f1e3cc3f8a30f43144615ba6ea6ddc189d79b35d437456781632",
+    "inputs/C4_L.json": "ddbfe103611ee8a5477c6ff319e93202b1047da82e146d81b2213bacae6c82d0",
+    "referee/C4_L.json.gz": "62137bf61164ff34df5924d008037e94d55897689fc39ec0568053e7773ac449",
+    "inputs/D1_S.json": "f9674e17e449988800e8c884254ac555213c9370e7787df0e45f393623c583a8",
+    "referee/D1_S.json.gz": "a18c8b15977ec3b802890435ca65a78f915d64eb7373b7310cb153f7dcf8c601",
+    "inputs/D1_L.json": "ad248abc3d6d908325d634ce075877a77eccc26b1bd32b269d9bbab5bff2f6a1",
+    "referee/D1_L.json.gz": "e54c86f6faf11be1fc8a582c7cba9788bc4c7eb4e532df607afa81e562bdf7eb",
+    "inputs/D1_R.json": "7b4f8b36bf4adebb10ad6ede45bc7224eb73b5722d256a2a9e794d7c1c8e48f3",
+    "referee/D1_R.json.gz": "2c69b545554f591628bc5abf01ac01d27819ef206a7082c7ef2a0d77a05dfdda",
+    "inputs/D2_L.json": "b4d2f55a528d36d94890974689ab2bdb9a95525c940e08d8fe29951ae4af22c1",
+    "referee/D2_L.json.gz": "73137c5b59ab35f5165a1df74f0e46cea087d5481fe35d900b17ba08fb88ea95",
+    "inputs/D2_S.json": "5a8f2e405658191be1e922fedb29adbe97bd87aed6afda95b8e08b68e0370e4b",
+    "referee/D2_S.json.gz": "6dbca1ada62f2ab9fd7c14f2c565bac1d6c7af61cd64131030fce47af91ff6a4",
+    "inputs/D2_R.json": "20aadd2a6d96b34f4ed7f97708052a7ece81c66faced10bdc319c98d1def70a9",
+    "referee/D2_R.json.gz": "d933b9de0a3cc3d5b072dbce50f0e284cbaf729b665bf8e055acc02894a75c08",
+    "inputs/E1_R.json": "ec3d18b73e2f2c0fadd898b6baed7bfe4f6d10d63c2357034fe8cccfe2928a0b",
+    "referee/E1_R.json.gz": "845c85d759bee8d2dbadee69a70b9eea6ecf37223a59b7803001db0a3882fca1",
+    "inputs/E1_L.json": "cef0f99031ef0bbb317591da5f57e2a0058b5310e17e54f06cff1273eb0bdd29",
+    "referee/E1_L.json.gz": "e613470daf6dba1c2ce9db04ee9391894ad23696d79d80964722896262ba0845",
+    "inputs/E1_S.json": "1f5b392ea79985e3291f900cb81bd5d795276a5291777a93afb2758230add9aa",
+    "referee/E1_S.json.gz": "b45cf36d7b26088e3f0deddb291db13637f874568e3ca1e07534dd41b41bd7d5",
+    "inputs/E2_S.json": "7614f8d5c2c6c70aac95da8bce37f71472561d701123ea3a14f88b730f164c3b",
+    "referee/E2_S.json.gz": "f362ecc202758f73ae06e859445ed7a3c40d9ed7f934a1c8c08ae78dc85a917e",
+    "inputs/E2_L.json": "df09237434a51e862d081ff3bb4b8ea69fcc0bba638fa829c974df5e7e6f0083",
+    "referee/E2_L.json.gz": "c15486550b585fef454614e3c777141c73d9e103a2ee0a097cdf478c893e2122",
+    "inputs/E2_R.json": "1dda700c3bd45c1cfbe9ec375841df67af43375163baeadbbf78dc7790b48ed7",
+    "referee/E2_R.json.gz": "1f8f28890ce5642888ab16717affd50052bce8e34afccc9c2ba705e8d194d254",
+    "inputs/E3_S.json": "cbdebc13da82a291f1564bd29011d93043654819fc4977911202f06977d83735",
+    "referee/E3_S.json.gz": "b73d55789e01cd80e94557e35db1ac58eaf789ebfe2c7bd76af6e0c87c4e2145",
+    "inputs/E3_R.json": "44ce867305c216ae9f79c0cd41d7a4e1d18ab434a70f5e6e9fd9419b03fef7cc",
+    "referee/E3_R.json.gz": "c4e1b4571f9b852447202b37ce3ac9315fd73e557d19e08f653f4cadb3c4d152"
+  }
+}

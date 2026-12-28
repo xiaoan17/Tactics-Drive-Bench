@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaoan17/Tactics-Drive-Bench/schemas/scenario_input.schema.json",
+  "title": "Tactics-Drive-Bench Public Scene Input",
+  "type": "object",
+  "required": ["schema_version", "track", "id", "ego_id", "mission", "map", "guide", "history"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "track": {"type": "string"},
+    "id": {"type": "string"},
+    "ego_id": {"type": "string"},
+    "mission": {
+      "type": "object",
+      "required": ["maneuver", "entry", "goal", "goal_road_id"],
+      "properties": {
+        "maneuver": {"type": "string", "enum": ["Left Turn", "Right Turn", "Straight Ahead"]},
+        "goal_road_id": {"type": "string"}
+      }
+    },
+    "map": {"type": "object"},
+    "continuations": {"type": "object"},
+    "guide": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {"type": "number"}
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "10 ego states at t=-0.9..0.0 s as [x, y, heading, vx, vy, length, width]",
+      "items": {
+        "type": "array",
+        "minItems": 7,
+        "items": {"type": "number"}
+      }
+    }
+  }
+}

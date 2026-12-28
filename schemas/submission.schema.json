@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xiaoan17/Tactics-Drive-Bench/schemas/submission.schema.json",
+  "title": "Tactics-Drive-Bench Run Submission",
+  "type": "object",
+  "required": ["schema_version", "track", "run_id", "model", "config", "cost", "episodes_file", "source"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "track": {"type": "string", "const": "hurong-20s-v0.2.1"},
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "model": {
+      "type": "object",
+      "required": ["name", "family", "kind"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "family": {"type": "string"},
+        "kind": {"type": "string", "enum": ["llm_api", "local_llm", "local_nn", "classical", "rule", "human_log"]},
+        "api_model_id": {"type": "string"}
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": ["label", "protocol_group", "tracker", "replan_period_s", "horizon_s"],
+      "properties": {
+        "label": {"type": "string"},
+        "short_label": {"type": "string"},
+        "protocol_group": {"type": "string"},
+        "tracker": {"type": "string"},
+        "replan_period_s": {"type": "number"},
+        "horizon_s": {"type": "number"},
+        "reasoning_effort": {"type": ["string", "null"]}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": ["basis", "currency", "total_usd"],
+      "properties": {
+        "basis": {"type": "string", "enum": ["token_usage_at_pricing", "zero_api_local", "rule_based", "not_applicable"]},
+        "currency": {"type": "string", "const": "USD"},
+        "total_usd": {"type": "number", "minimum": 0},
+        "cost_per_1000_episodes_usd": {"type": "number", "minimum": 0},
+        "requests": {"type": "integer", "minimum": 0},
+        "usage": {
+          "type": ["object", "null"],
+          "properties": {
+            "prompt_tokens": {"type": "integer", "minimum": 0},
+            "cached_tokens": {"type": "integer", "minimum": 0},
+            "completion_tokens": {"type": "integer", "minimum": 0}
+          }
+        },
+        "pricing": {
+          "type": ["object", "null"],
+          "properties": {
+            "input_per_million": {"type": "number", "minimum": 0},
+            "cached_input_per_million": {"type": "number", "minimum": 0},
+            "output_per_million": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "episodes_file": {"type": "string"},
+    "traces_file": {"type": "string"},
+    "cohorts": {"type": "object"},
+    "metrics": {"type": "object"},
+    "source": {"type": "object"}
+  }
+}
