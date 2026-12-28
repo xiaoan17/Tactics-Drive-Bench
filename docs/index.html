@@ -7,9 +7,11 @@
 <meta name="description" content="Pure-trajectory 20-second continuous closed-loop intersection benchmark — public inputs, outputs, zero-dep scorer, leaderboard, and cost–CLS* Pareto frontier.">
 <script>
   try {
+    var qTheme = new URLSearchParams(location.search).get("theme");
     var savedTheme = localStorage.getItem("tdb-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      document.documentElement.setAttribute("data-theme", savedTheme);
+    var t = (qTheme === "dark" || qTheme === "light") ? qTheme : savedTheme;
+    if (t === "dark" || t === "light") {
+      document.documentElement.setAttribute("data-theme", t);
     }
   } catch (e) {}
 </script>
@@ -39,6 +41,7 @@
       <a href="#leaderboard-card">排行榜</a>
       <a href="#matrix-card">场景矩阵</a>
       <a href="#methodology">协议与公式</a>
+      <a href="#references">数据源引用</a>
     </nav>
 
     <div class="top-actions">
@@ -412,6 +415,79 @@
     </article>
   </section>
 
+  <!-- SECTION 6: DATA SOURCE REFERENCES & BIBTEX -->
+  <section class="panel" id="references">
+    <div class="panel-head">
+      <div class="panel-title-group">
+        <div class="panel-eyebrow">DATA SOURCE &amp; REFERENCES</div>
+        <h2>数据源引用与 BibTeX <span class="head-badge">CC BY 4.0</span></h2>
+        <p class="panel-desc">本基准 Hurong-19 场景切片衍生自 <strong>SWIFTraj</strong> 沪蓉交叉口数据集（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a> · <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>），仅共享局部米制坐标 20 s 矢量化任务切片（不含航拍原图或视频）。使用本基准或衍生数据时，请遵守上游署名规则并一并引用下列 SWIFTraj 论文。</p>
+      </div>
+      <div class="panel-head-actions">
+        <button class="ghost-btn" id="copyAllBibBtn" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制全部 BibTeX
+        </button>
+      </div>
+    </div>
+
+    <div class="ref-grid">
+      <article class="ref-card">
+        <div class="ref-title">The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part I: Dataset Description and Applications</div>
+        <div class="ref-authors">Yu Han, Xinkai Ji, Chen Qian, Le Zhang, Ying Yang, Pan Liu</div>
+        <div class="ref-meta">
+          <span class="ref-badge ref-badge-venue">Communications in Transportation Research</span>
+          <span class="ref-badge">2026</span>
+          <span class="ref-badge">Vol. 6, No. 3</span>
+          <span class="ref-badge ref-badge-mono">9640035</span>
+        </div>
+        <div class="ref-actions">
+          <a class="ref-btn ref-btn-primary" href="https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035" target="_blank" rel="noopener">Paper</a>
+          <a class="ref-btn" href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">Code</a>
+          <a class="ref-btn" href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">Dataset (DOI)</a>
+          <button class="ref-btn ref-btn-copy" type="button" data-copy-target="bib-han2026">复制 BibTeX</button>
+        </div>
+        <pre class="bib-box" id="bib-han2026">@article{Han2026,
+  author  = {Yu Han and Xinkai Ji and Chen Qian and Le Zhang and Ying Yang and Pan Liu},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part I: Dataset Description and Applications},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640035},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035},
+  doi     = {10.26599/COMMTR.2026.9640035}
+}</pre>
+      </article>
+
+      <article class="ref-card">
+        <div class="ref-title">The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part II: A Graph-Based Approach for Trajectory Connection</div>
+        <div class="ref-authors">Xinkai Ji, Pan Liu, Ying Yang, Yu Han</div>
+        <div class="ref-meta">
+          <span class="ref-badge ref-badge-venue">Communications in Transportation Research</span>
+          <span class="ref-badge">2026</span>
+          <span class="ref-badge">Vol. 6, No. 3</span>
+          <span class="ref-badge ref-badge-mono">9640036</span>
+        </div>
+        <div class="ref-actions">
+          <a class="ref-btn ref-btn-primary" href="https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036" target="_blank" rel="noopener">Paper</a>
+          <button class="ref-btn ref-btn-copy" type="button" data-copy-target="bib-ji2026">复制 BibTeX</button>
+        </div>
+        <pre class="bib-box" id="bib-ji2026">@article{Ji2026,
+  author  = {Xinkai Ji and Pan Liu and Ying Yang and Yu Han},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part II: A Graph-Based Approach for Trajectory Connection},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640036},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036},
+  doi     = {10.26599/COMMTR.2026.9640036}
+}</pre>
+      </article>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -425,6 +501,7 @@
       <span class="foot-badge">Data: CC BY 4.0</span>
       <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub</a>
       <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">SWIFTraj DOI</a>
+      <a href="#references">BibTeX</a>
     </div>
   </div>
 </footer>

@@ -7,9 +7,11 @@
 <meta name="description" content="Pure-trajectory 20-second continuous closed-loop intersection benchmark — public inputs, outputs, zero-dep scorer, leaderboard, and cost–CLS* Pareto frontier.">
 <script>
   try {
+    var qTheme = new URLSearchParams(location.search).get("theme");
     var savedTheme = localStorage.getItem("tdb-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      document.documentElement.setAttribute("data-theme", savedTheme);
+    var t = (qTheme === "dark" || qTheme === "light") ? qTheme : savedTheme;
+    if (t === "dark" || t === "light") {
+      document.documentElement.setAttribute("data-theme", t);
     }
   } catch (e) {}
 </script>
@@ -1367,6 +1369,114 @@ tr.detail-row td {
 .method-list li { margin-bottom: 8px; line-height: 1.55; }
 .method-list li:last-child { margin-bottom: 0; }
 
+/* ================= REFERENCES & BIBTEX ================= */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--chart-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.ref-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 720;
+  line-height: 1.38;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+}
+.ref-authors {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.ref-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+.ref-badge-venue {
+  background: var(--blue-soft);
+  border-color: rgba(29, 111, 184, 0.22);
+  color: var(--blue);
+}
+.ref-badge-mono { font-family: var(--font-mono); }
+.ref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.ref-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .14s;
+}
+.ref-btn:hover { background: var(--bg-subtle); color: var(--ink); text-decoration: none; }
+.ref-btn-primary {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #f8fafc;
+}
+.ref-btn-primary:hover { background: #1e293b; border-color: #1e293b; color: #fff; }
+html[data-theme="dark"] .ref-btn-primary {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: #0b1120;
+}
+html[data-theme="dark"] .ref-btn-primary:hover { background: #fff; color: #0b1120; }
+.ref-btn-copy.is-copied {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+  color: var(--good);
+}
+.bib-box {
+  margin: 0;
+  margin-top: auto;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  tab-size: 2;
+}
+
 /* ================= FOOTER ================= */
 .footer {
   border-top: 1px solid var(--border);
@@ -1399,7 +1509,7 @@ tr.detail-row td {
 @media (max-width: 1080px) {
   .hero-inner { grid-template-columns: 1fr; gap: 22px; }
   .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .method-grid, .profile-grid { grid-template-columns: 1fr; }
+  .method-grid, .profile-grid, .ref-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 780px) {
   .topnav { display: none; }
@@ -1447,6 +1557,7 @@ body.embed-pareto #leaderboard-card,
 body.embed-pareto #matrix-card,
 body.embed-pareto #import-card,
 body.embed-pareto #methodology,
+body.embed-pareto #references,
 body.embed-pareto .footer { display: none !important; }
 body.embed-pareto .main-stack { padding: 14px; max-width: 1120px; }
 body.embed-pareto #pareto-card { margin: 0; padding: 20px 22px 18px; }
@@ -1459,6 +1570,7 @@ body.embed-table #pareto-card,
 body.embed-table #matrix-card,
 body.embed-table #import-card,
 body.embed-table #methodology,
+body.embed-table #references,
 body.embed-table .footer { display: none !important; }
 body.embed-table .main-stack { padding: 14px; max-width: 1380px; }
 body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
@@ -1489,6 +1601,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
       <a href="#leaderboard-card">排行榜</a>
       <a href="#matrix-card">场景矩阵</a>
       <a href="#methodology">协议与公式</a>
+      <a href="#references">数据源引用</a>
     </nav>
 
     <div class="top-actions">
@@ -1862,6 +1975,79 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
     </article>
   </section>
 
+  <!-- SECTION 6: DATA SOURCE REFERENCES & BIBTEX -->
+  <section class="panel" id="references">
+    <div class="panel-head">
+      <div class="panel-title-group">
+        <div class="panel-eyebrow">DATA SOURCE &amp; REFERENCES</div>
+        <h2>数据源引用与 BibTeX <span class="head-badge">CC BY 4.0</span></h2>
+        <p class="panel-desc">本基准 Hurong-19 场景切片衍生自 <strong>SWIFTraj</strong> 沪蓉交叉口数据集（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a> · <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>），仅共享局部米制坐标 20 s 矢量化任务切片（不含航拍原图或视频）。使用本基准或衍生数据时，请遵守上游署名规则并一并引用下列 SWIFTraj 论文。</p>
+      </div>
+      <div class="panel-head-actions">
+        <button class="ghost-btn" id="copyAllBibBtn" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制全部 BibTeX
+        </button>
+      </div>
+    </div>
+
+    <div class="ref-grid">
+      <article class="ref-card">
+        <div class="ref-title">The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part I: Dataset Description and Applications</div>
+        <div class="ref-authors">Yu Han, Xinkai Ji, Chen Qian, Le Zhang, Ying Yang, Pan Liu</div>
+        <div class="ref-meta">
+          <span class="ref-badge ref-badge-venue">Communications in Transportation Research</span>
+          <span class="ref-badge">2026</span>
+          <span class="ref-badge">Vol. 6, No. 3</span>
+          <span class="ref-badge ref-badge-mono">9640035</span>
+        </div>
+        <div class="ref-actions">
+          <a class="ref-btn ref-btn-primary" href="https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035" target="_blank" rel="noopener">Paper</a>
+          <a class="ref-btn" href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">Code</a>
+          <a class="ref-btn" href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">Dataset (DOI)</a>
+          <button class="ref-btn ref-btn-copy" type="button" data-copy-target="bib-han2026">复制 BibTeX</button>
+        </div>
+        <pre class="bib-box" id="bib-han2026">@article{Han2026,
+  author  = {Yu Han and Xinkai Ji and Chen Qian and Le Zhang and Ying Yang and Pan Liu},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part I: Dataset Description and Applications},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640035},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035},
+  doi     = {10.26599/COMMTR.2026.9640035}
+}</pre>
+      </article>
+
+      <article class="ref-card">
+        <div class="ref-title">The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part II: A Graph-Based Approach for Trajectory Connection</div>
+        <div class="ref-authors">Xinkai Ji, Pan Liu, Ying Yang, Yu Han</div>
+        <div class="ref-meta">
+          <span class="ref-badge ref-badge-venue">Communications in Transportation Research</span>
+          <span class="ref-badge">2026</span>
+          <span class="ref-badge">Vol. 6, No. 3</span>
+          <span class="ref-badge ref-badge-mono">9640036</span>
+        </div>
+        <div class="ref-actions">
+          <a class="ref-btn ref-btn-primary" href="https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036" target="_blank" rel="noopener">Paper</a>
+          <button class="ref-btn ref-btn-copy" type="button" data-copy-target="bib-ji2026">复制 BibTeX</button>
+        </div>
+        <pre class="bib-box" id="bib-ji2026">@article{Ji2026,
+  author  = {Xinkai Ji and Pan Liu and Ying Yang and Yu Han},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part II: A Graph-Based Approach for Trajectory Connection},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640036},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036},
+  doi     = {10.26599/COMMTR.2026.9640036}
+}</pre>
+      </article>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1875,6 +2061,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
       <span class="foot-badge">Data: CC BY 4.0</span>
       <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub</a>
       <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">SWIFTraj DOI</a>
+      <a href="#references">BibTeX</a>
     </div>
   </div>
 </footer>
@@ -2163,9 +2350,9 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -2184,7 +2371,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 44.857142857142854,
           "no": 100.42857142857143,
           "ds": 57.053357842123695,
-          "jerk": 6.7703720013421655,
+          "jerk": 6.770372001342166,
           "cmin": 3.6522587873009265,
           "ttc": 0.988940135097671,
           "speed": 3.235229913086948,
@@ -2205,9 +2392,9 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 47.294117647058826,
           "no": 68.3529411764706,
           "ds": 84.96460679923678,
-          "jerk": 5.484628923512919,
+          "jerk": 5.48462892351292,
           "cmin": 1.878004023854118,
-          "ttc": 0.4450293796073846,
+          "ttc": 0.44502937960738465,
           "speed": 4.492896554518643,
           "stop": 0.4176470588235294,
           "collision_rate": 0.7647058823529411,
@@ -2260,9 +2447,9 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "nc": 47.294117647058826,
         "no": 68.3529411764706,
         "ds": 84.96460679923678,
-        "jerk": 5.484628923512919,
+        "jerk": 5.48462892351292,
         "cmin": 1.878004023854118,
-        "ttc": 0.4450293796073846,
+        "ttc": 0.44502937960738465,
         "speed": 4.492896554518643,
         "stop": 0.4176470588235294,
         "collision_rate": 0.7647058823529411,
@@ -2521,7 +2708,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -2539,11 +2726,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 68.0,
           "no": 48.0,
           "ds": 63.92668540867929,
-          "jerk": 2.863141954185576,
+          "jerk": 2.8631419541855765,
           "cmin": 0.08472570116336091,
           "ttc": 0.17234004759906457,
           "speed": 3.182295528279883,
-          "stop": 2.6000000000000005,
+          "stop": 2.6,
           "collision_rate": 0.8571428571428571,
           "off_corridor_rate": 0.5714285714285714,
           "collision_free_rate": 0.1428571428571429,
@@ -2551,7 +2738,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.0,
           "n": 7,
-          "windows_3s_cls": 27.772530597845286,
+          "windows_3s_cls": 27.772530597845293,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -2563,7 +2750,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "jerk": 2.613829881296374,
           "cmin": 0.03840719797622594,
           "ttc": 0.0717797250970589,
-          "speed": 4.6434035141378125,
+          "speed": 4.643403514137813,
           "stop": 1.6294117647058826,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.5294117647058824,
@@ -2618,7 +2805,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "jerk": 2.613829881296374,
         "cmin": 0.03840719797622594,
         "ttc": 0.0717797250970589,
-        "speed": 4.6434035141378125,
+        "speed": 4.643403514137813,
         "stop": 1.6294117647058826,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.5294117647058824,
@@ -2873,11 +3060,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -2894,7 +3081,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 77.71428571428571,
           "no": 1.7142857142857142,
           "ds": 58.57346718370208,
-          "jerk": 2.807154639106574,
+          "jerk": 2.8071546391065736,
           "cmin": 0.18385205277535407,
           "ttc": 0.19023858150160722,
           "speed": 2.9394490918119973,
@@ -2915,11 +3102,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 56.588235294117645,
           "no": 4.411764705882353,
           "ds": 83.16651760768309,
-          "jerk": 2.5460380867247703,
+          "jerk": 2.54603808672477,
           "cmin": 0.0757037864369105,
           "ttc": 0.07833353355948533,
-          "speed": 4.171558165042824,
-          "stop": 0.13529411764705881,
+          "speed": 4.171558165042822,
+          "stop": 0.13529411764705884,
           "collision_rate": 0.8823529411764706,
           "off_corridor_rate": 0.29411764705882354,
           "collision_free_rate": 0.11764705882352944,
@@ -2970,11 +3157,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "nc": 56.588235294117645,
         "no": 4.411764705882353,
         "ds": 83.16651760768309,
-        "jerk": 2.5460380867247703,
+        "jerk": 2.54603808672477,
         "cmin": 0.0757037864369105,
         "ttc": 0.07833353355948533,
-        "speed": 4.171558165042824,
-        "stop": 0.13529411764705881,
+        "speed": 4.171558165042822,
+        "stop": 0.13529411764705884,
         "collision_rate": 0.8823529411764706,
         "off_corridor_rate": 0.29411764705882354,
         "collision_free_rate": 0.11764705882352944,
@@ -3211,10 +3398,10 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 15.647058823529411,
           "no": 16.823529411764707,
           "ds": 144.2582976921505,
-          "jerk": 51.29246584130233,
+          "jerk": 51.292465841302324,
           "cmin": 0.34240734156474806,
           "ttc": 0.10089620814868869,
-          "speed": 7.255247261371738,
+          "speed": 7.255247261371737,
           "stop": 0.0,
           "collision_rate": 0.5882352941176471,
           "off_corridor_rate": 0.47058823529411764,
@@ -3223,7 +3410,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 1.0,
           "clean_completed_rate": 0.17647058823529413,
           "n": 17,
-          "windows_3s_cls": 50.60012413760237,
+          "windows_3s_cls": 50.600124137602364,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3232,10 +3419,10 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "nc": 1.2857142857142858,
           "no": 6.285714285714286,
           "ds": 129.70043331877497,
-          "jerk": 41.485789888972526,
-          "cmin": 0.4219363005536571,
+          "jerk": 41.48578988897253,
+          "cmin": 0.42193630055365705,
           "ttc": 0.21145814502635532,
-          "speed": 6.4545201313058715,
+          "speed": 6.454520131305871,
           "stop": 0.0,
           "collision_rate": 0.14285714285714285,
           "off_corridor_rate": 0.42857142857142855,
@@ -3252,8 +3439,8 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -3273,8 +3460,8 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 10.550745624429169,
           "nc": 18.94736842105263,
           "no": 16.842105263157894,
-          "ds": 142.63020985344733,
-          "jerk": 50.357690737471295,
+          "ds": 142.63020985344735,
+          "jerk": 50.3576907374713,
           "cmin": 0.3063644635053009,
           "ttc": 0.09027555465935304,
           "speed": 7.1693109492260785,
@@ -3311,10 +3498,10 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "nc": 15.647058823529411,
         "no": 16.823529411764707,
         "ds": 144.2582976921505,
-        "jerk": 51.29246584130233,
+        "jerk": 51.292465841302324,
         "cmin": 0.34240734156474806,
         "ttc": 0.10089620814868869,
-        "speed": 7.255247261371738,
+        "speed": 7.255247261371737,
         "stop": 0.0,
         "collision_rate": 0.5882352941176471,
         "off_corridor_rate": 0.47058823529411764,
@@ -3323,7 +3510,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "completed_rate": 1.0,
         "clean_completed_rate": 0.17647058823529413,
         "n": 17,
-        "windows_3s_cls": 50.60012413760237,
+        "windows_3s_cls": 50.600124137602364,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -3570,7 +3757,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 0.0,
           "nc": 38.411764705882355,
           "no": 123.29411764705883,
-          "ds": 88.40185168468541,
+          "ds": 88.40185168468543,
           "jerk": 0.19227712786372037,
           "cmin": 2.110099216309989,
           "ttc": 0.49537371000300245,
@@ -3612,11 +3799,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -3633,11 +3820,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 0.0,
           "nc": 40.26315789473684,
           "no": 126.15789473684211,
-          "ds": 85.57822851826774,
+          "ds": 85.57822851826778,
           "jerk": 0.19426833608158306,
           "cmin": 1.8879835093299902,
           "ttc": 0.44322910895005485,
-          "speed": 6.546113713926614,
+          "speed": 6.546113713926615,
           "stop": 0.0,
           "collision_rate": 0.6842105263157895,
           "off_corridor_rate": 1.0,
@@ -3669,7 +3856,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "cls": 0.0,
         "nc": 38.411764705882355,
         "no": 123.29411764705883,
-        "ds": 88.40185168468541,
+        "ds": 88.40185168468543,
         "jerk": 0.19227712786372037,
         "cmin": 2.110099216309989,
         "ttc": 0.49537371000300245,
@@ -3930,11 +4117,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 18.985694465632484,
           "nc": 34.588235294117645,
           "no": 18.0,
-          "ds": 89.73405591689172,
-          "jerk": 0.9504207824335099,
+          "ds": 89.7340559168917,
+          "jerk": 0.9504207824335101,
           "cmin": 0.2968891095577789,
           "ttc": 0.09553611612401829,
-          "speed": 4.481734486332584,
+          "speed": 4.481734486332585,
           "stop": 1.5176470588235293,
           "collision_rate": 0.7058823529411765,
           "off_corridor_rate": 0.47058823529411764,
@@ -3943,12 +4130,12 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 0.35294117647058826,
           "clean_completed_rate": 0.11764705882352941,
           "n": 17,
-          "windows_3s_cls": 43.9356139106232,
+          "windows_3s_cls": 43.93561391062322,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
         "core": {
-          "cls": 27.2265930182508,
+          "cls": 27.226593018250803,
           "nc": 54.285714285714285,
           "no": 7.0,
           "ds": 61.73401286311624,
@@ -3964,7 +4151,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 0.2857142857142857,
           "clean_completed_rate": 0.14285714285714285,
           "n": 7,
-          "windows_3s_cls": 38.73943200823336,
+          "windows_3s_cls": 38.73943200823337,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3972,11 +4159,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -3985,7 +4172,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         },
@@ -3993,11 +4180,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "cls": 16.98720031135538,
           "nc": 35.89473684210526,
           "no": 21.42105263157895,
-          "ds": 88.66952269066536,
+          "ds": 88.66952269066537,
           "jerk": 0.9854770253502537,
           "cmin": 0.2656376243411706,
           "ttc": 0.08547968284780583,
-          "speed": 4.431699880828357,
+          "speed": 4.431699880828356,
           "stop": 1.4315789473684213,
           "collision_rate": 0.7368421052631579,
           "off_corridor_rate": 0.47368421052631576,
@@ -4006,7 +4193,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
           "completed_rate": 0.3684210526315789,
           "clean_completed_rate": 0.10526315789473684,
           "n": 19,
-          "windows_3s_cls": 41.935850908652164,
+          "windows_3s_cls": 41.93585090865217,
           "cv_fallback_episodes": 0,
           "cv_fallbacks_total": 0
         }
@@ -4030,11 +4217,11 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "cls": 18.985694465632484,
         "nc": 34.588235294117645,
         "no": 18.0,
-        "ds": 89.73405591689172,
-        "jerk": 0.9504207824335099,
+        "ds": 89.7340559168917,
+        "jerk": 0.9504207824335101,
         "cmin": 0.2968891095577789,
         "ttc": 0.09553611612401829,
-        "speed": 4.481734486332584,
+        "speed": 4.481734486332585,
         "stop": 1.5176470588235293,
         "collision_rate": 0.7058823529411765,
         "off_corridor_rate": 0.47058823529411764,
@@ -4043,7 +4230,7 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
         "completed_rate": 0.35294117647058826,
         "clean_completed_rate": 0.11764705882352941,
         "n": 17,
-        "windows_3s_cls": 43.9356139106232,
+        "windows_3s_cls": 43.93561391062322,
         "cv_fallback_episodes": 0,
         "cv_fallbacks_total": 0
       },
@@ -5838,6 +6025,40 @@ body.embed-table #leaderboard-card { margin: 0; padding: 20px 22px 18px; }
       $("importStatus").classList.add("hidden");
       refreshAll();
     });
+
+    const copyText = async (text, btn, doneLabel) => {
+      const orig = btn.innerHTML;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.classList.add("is-copied");
+      btn.textContent = doneLabel;
+      setTimeout(() => { btn.classList.remove("is-copied"); btn.innerHTML = orig; }, 1600);
+    };
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pre = $(btn.getAttribute("data-copy-target"));
+        if (pre) copyText(pre.textContent.trim(), btn, "✓ 已复制");
+      });
+    });
+
+    const copyAllBtn = $("copyAllBibBtn");
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener("click", () => {
+        const b1 = $("bib-han2026"), b2 = $("bib-ji2026");
+        if (b1 && b2) copyText(b1.textContent.trim() + "\n\n" + b2.textContent.trim(), copyAllBtn, "✓ 已复制全部");
+      });
+    }
   }
 
   async function init() {

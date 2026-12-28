@@ -23,10 +23,37 @@ We do **not** redistribute UAV aerial photographs, video frames, raster basemap 
 
 ## 3. How to attribute
 
-When using the data or derived benchmark results, please cite both:
+When using the data or derived benchmark results, please cite:
 
-1. This benchmark repository (`Tactics-Drive-Bench`, see `CITATION.cff`); and
-2. The upstream SWIFTraj dataset (Zenodo DOI `10.5281/zenodo.18616239`) and SWIFTraj Digital Twin repository.
+1. This benchmark repository (`Tactics-Drive-Bench`, see `CITATION.cff`);
+2. The upstream SWIFTraj dataset (Zenodo DOI `10.5281/zenodo.18616239`) and SWIFTraj Digital Twin repository (`XinkaiJi/SWIFTraj-Digital-Twin`); and
+3. Both SWIFTraj companion papers below:
+
+```bibtex
+@article{Han2026,
+  author  = {Yu Han and Xinkai Ji and Chen Qian and Le Zhang and Ying Yang and Pan Liu},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part I: Dataset Description and Applications},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640035},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035},
+  doi     = {10.26599/COMMTR.2026.9640035}
+}
+
+@article{Ji2026,
+  author  = {Xinkai Ji and Pan Liu and Ying Yang and Yu Han},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part II: A Graph-Based Approach for Trajectory Connection},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640036},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036},
+  doi     = {10.26599/COMMTR.2026.9640036}
+}
+```
 
 If you modify the scenarios or prompts, please indicate your modifications.
 

@@ -1593,6 +1593,40 @@
       $("importStatus").classList.add("hidden");
       refreshAll();
     });
+
+    const copyText = async (text, btn, doneLabel) => {
+      const orig = btn.innerHTML;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.classList.add("is-copied");
+      btn.textContent = doneLabel;
+      setTimeout(() => { btn.classList.remove("is-copied"); btn.innerHTML = orig; }, 1600);
+    };
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pre = $(btn.getAttribute("data-copy-target"));
+        if (pre) copyText(pre.textContent.trim(), btn, "✓ 已复制");
+      });
+    });
+
+    const copyAllBtn = $("copyAllBibBtn");
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener("click", () => {
+        const b1 = $("bib-han2026"), b2 = $("bib-ji2026");
+        if (b1 && b2) copyText(b1.textContent.trim() + "\n\n" + b2.textContent.trim(), copyAllBtn, "✓ 已复制全部");
+      });
+    }
   }
 
   async function init() {

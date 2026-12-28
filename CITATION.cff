@@ -13,3 +13,51 @@ keywords:
   - closed-loop benchmark
   - motion planning
   - large language models
+references:
+  - type: article
+    title: "The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part I: Dataset Description and Applications"
+    authors:
+      - given-names: Yu
+        family-names: Han
+      - given-names: Xinkai
+        family-names: Ji
+      - given-names: Chen
+        family-names: Qian
+      - given-names: Le
+        family-names: Zhang
+      - given-names: Ying
+        family-names: Yang
+      - given-names: Pan
+        family-names: Liu
+    journal: "Communications in Transportation Research"
+    volume: 6
+    issue: 3
+    start: "9640035"
+    year: 2026
+    doi: "10.26599/COMMTR.2026.9640035"
+    url: "https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035"
+  - type: article
+    title: "The Swarm Intelligence Freeway–Urban Trajectories (SWIFTraj) Dataset – Part II: A Graph-Based Approach for Trajectory Connection"
+    authors:
+      - given-names: Xinkai
+        family-names: Ji
+      - given-names: Pan
+        family-names: Liu
+      - given-names: Ying
+        family-names: Yang
+      - given-names: Yu
+        family-names: Han
+    journal: "Communications in Transportation Research"
+    volume: 6
+    issue: 3
+    start: "9640036"
+    year: 2026
+    doi: "10.26599/COMMTR.2026.9640036"
+    url: "https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036"
+  - type: dataset
+    title: "SWIFTraj-Hurong-Intersections"
+    authors:
+      - name: "SWIFTraj Authors"
+    doi: "10.5281/zenodo.18616239"
+    url: "https://zenodo.org/records/18616239"
+    license: "CC-BY-4.0"

@@ -153,4 +153,30 @@ tests/                 # 标准库 unittest 单元测试
 
 - **数据来源**：场景衍生自 **SWIFTraj Hurong Intersections**（Zenodo DOI [`10.5281/zenodo.18616239`](https://doi.org/10.5281/zenodo.18616239)，上游代码仓库 [`XinkaiJi/SWIFTraj-Digital-Twin`](https://github.com/XinkaiJi/SWIFTraj-Digital-Twin)）。Zenodo 元数据登记许可证为 **CC BY 4.0**；本仓库仅共享局部米制坐标下的 20 s 衍生矢量化任务切片与指标结果，**不包含航拍图片或视频**。原始完整数据的下载请尊重上游 Zenodo 的申请授权流程。详见 [DATA_LICENSE.md](DATA_LICENSE.md)。
 - **代码许可**：MIT License（[LICENSE](LICENSE)）。
-- **引用**：请使用 [`CITATION.cff`](CITATION.cff) 并同时引用上游 SWIFTraj 数据集。
+- **引用规则**：使用本基准或衍生场景数据时，请同时引用 [`CITATION.cff`](CITATION.cff) 与以下两篇 SWIFTraj 源论文：
+
+```bibtex
+@article{Han2026,
+  author  = {Yu Han and Xinkai Ji and Chen Qian and Le Zhang and Ying Yang and Pan Liu},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part I: Dataset Description and Applications},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640035},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640035},
+  doi     = {10.26599/COMMTR.2026.9640035}
+}
+
+@article{Ji2026,
+  author  = {Xinkai Ji and Pan Liu and Ying Yang and Yu Han},
+  title   = {The Swarm Intelligence Freeway--Urban Trajectories (SWIFTraj) Dataset -- Part II: A Graph-Based Approach for Trajectory Connection},
+  journal = {Communications in Transportation Research},
+  volume  = {6},
+  number  = {3},
+  pages   = {9640036},
+  year    = {2026},
+  url     = {https://www.sciopen.com/article/10.26599/COMMTR.2026.9640036},
+  doi     = {10.26599/COMMTR.2026.9640036}
+}
+```
