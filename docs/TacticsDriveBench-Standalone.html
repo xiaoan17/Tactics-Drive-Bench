@@ -1,0 +1,4107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactics-Drive-Bench · Leaderboard & Cost–CLS* Pareto</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --ink: #152238;
+  --muted: #5a6b82;
+  --border: #e2e8f2;
+  --accent: #0e6f78;
+  --accent-soft: #e6f4f5;
+  --blue: #1f5f99;
+  --good: #147a4c;
+  --good-bg: #e7f6ee;
+  --warn: #9a6200;
+  --warn-bg: #fff4dc;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.55; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.topbar { background: #0f2744; color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,39,68,.15); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg,#1ca7a0,#2f6bb0); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+.brand-title { font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+.brand-sub { font-size: 12px; color: #b8c8de; }
+.toplinks a { color: #dce8f7; margin-left: 18px; font-size: 14px; }
+.toplinks a:hover { color: #fff; }
+
+.hero { padding: 28px 0 18px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge { background: #eaf0f7; color: #334d6b; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600; }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.28; letter-spacing: -.3px; }
+.hero p { margin: 0; color: var(--muted); font-size: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(16,30,54,.03); }
+.kpi-val { font-size: 25px; font-weight: 750; color: #12315a; font-variant-numeric: tabular-nums; }
+.kpi-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 22px; box-shadow: 0 1px 3px rgba(16,30,54,.04); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+h2 { margin: 0 0 6px; font-size: 20px; }
+h3 { margin: 0 0 10px; font-size: 17px; }
+.muted-inline { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.card-desc { margin: 0; font-size: 13px; color: var(--muted); max-width: 980px; }
+
+.controls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: #3a4c63; }
+select, input[type="search"] { border: 1px solid #cfd9e6; border-radius: 8px; padding: 8px 10px; font-size: 13px; background: #fff; color: var(--ink); font-weight: 400; outline: none; }
+select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,111,120,.12); }
+.controls-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+label.chk { flex-direction: row; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; cursor: pointer; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-weight: 600; }
+.btn:hover { background: #0b5c64; }
+.btn-small { padding: 6px 12px; font-size: 12px; }
+.muted-small { font-size: 12px; color: var(--muted); }
+
+.chart-wrap { position: relative; width: 100%; background: #fcfdff; border: 1px solid #edf1f7; border-radius: 10px; overflow: hidden; }
+#paretoSvg { width: 100%; height: auto; display: block; }
+.tooltip { position: absolute; pointer-events: none; background: rgba(16,32,55,.95); color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; max-width: 300px; box-shadow: 0 6px 20px rgba(0,0,0,.2); z-index: 10; }
+.tooltip b { color: #7de3dc; }
+.hidden { display: none !important; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; color: #3a4c63; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.toolbar .search { width: 280px; }
+.toolbar select { width: auto; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { background: #f7f9fc; color: #41546e; font-weight: 700; font-size: 12px; text-align: right; padding: 10px 9px; border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; user-select: none; }
+th:nth-child(2), td:nth-child(2), th:nth-child(1), td:nth-child(1) { text-align: left; }
+td { padding: 10px 9px; border-bottom: 1px solid #eef2f7; text-align: right; white-space: nowrap; }
+tbody tr.data-row { cursor: pointer; transition: background .12s; }
+tbody tr.data-row:hover { background: #f5f9fc; }
+tbody tr.pareto-row { background: #f4fbf9; }
+tbody tr.pareto-row:hover { background: #eaf7f3; }
+.model-cell { font-weight: 600; color: #142b4d; }
+.sub-text { font-size: 11px; color: var(--muted); font-weight: 400; }
+.pill { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 5px; margin-left: 5px; vertical-align: middle; font-weight: 600; }
+.pill-pareto { background: #dff5ec; color: #126c43; border: 1px solid #b8e6cf; }
+.pill-kind { background: #edf2f8; color: #4b6078; }
+.pill-verify { background: var(--good-bg); color: var(--good); }
+.pill-local { background: var(--warn-bg); color: var(--warn); }
+.detail-row td { text-align: left; background: #fafcff; white-space: normal; padding: 16px 20px; }
+.scene-bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.scene-bar { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; }
+.scene-bar b { font-size: 13px; }
+.bar-track { height: 5px; background: #edf1f6; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); }
+.detail-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; font-size: 12px; }
+code, pre { font-family: var(--mono); }
+pre { background: #f3f6fa; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 11px; margin: 6px 0 0; }
+
+.import-card { border-style: dashed; border-color: #b9c9dd; }
+.dropzone { border: 2px dashed #cbd8e8; border-radius: 12px; padding: 24px; text-align: center; cursor: pointer; background: #fbfdff; transition: background .15s, border-color .15s; }
+.dropzone.dragover, .dropzone:hover { background: #eef8f8; border-color: var(--accent); }
+.dropzone p { margin: 4px 0; }
+.import-msg { margin-top: 10px; font-size: 13px; color: var(--accent); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.formula { background: #f3f8fa; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-family: var(--mono); font-size: 12px; margin: 12px 0; }
+.clean-list { margin: 0; padding-left: 18px; font-size: 13px; color: #34455c; }
+.clean-list li { margin-bottom: 8px; }
+.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 34px; }
+
+@media (max-width: 1000px) {
+  .hero, .grid-2 { grid-template-columns: 1fr; }
+  .controls-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .controls-grid { grid-template-columns: 1fr; }
+  .wrap { padding: 0 12px; }
+  .card { padding: 14px; }
+}
+body.embed-pareto .topbar, body.embed-pareto .hero, body.embed-pareto #leaderboard-card,
+body.embed-pareto #import-card, body.embed-pareto #methodology, body.embed-pareto .footer { display: none; }
+body.embed-pareto .wrap { max-width: 1080px; padding: 12px; }
+body.embed-pareto #pareto-card { margin-bottom: 0; }
+body.embed-table .topbar, body.embed-table .hero, body.embed-table #pareto-card,
+body.embed-table #import-card, body.embed-table #methodology, body.embed-table .footer { display: none; }
+body.embed-table .wrap { max-width: 1360px; padding: 12px; }
+body.embed-table #leaderboard-card { margin-bottom: 0; }
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">T</span>
+      <div>
+        <div class="brand-title">Tactics-Drive-Bench</div>
+        <div class="brand-sub">Pure-trajectory closed-loop driving benchmark · Hurong-19</div>
+      </div>
+    </div>
+    <nav class="toplinks">
+      <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="data/leaderboard.json" download>下载榜单 JSON</a>
+      <a href="#methodology">指标与协议</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badges">
+        <span class="badge badge-accent">公开可复现</span>
+        <span class="badge">20 s 连续闭环</span>
+        <span class="badge">0.5 s 重规划</span>
+        <span class="badge">C2 平滑跟踪</span>
+        <span class="badge">纯 Python 评分器</span>
+      </div>
+      <h1>连续交叉口驾驶竞技场 · Leaderboard 与成本—性能帕累托</h1>
+      <p>所有模型从相同起点与导航任务接管车辆，在 20 秒实测交通回放中闭环行驶。网络输出仅接收当前及历史观测，评分由公开裁判基于执行轨迹统一重算。主榜默认采用 <strong>17 个通过起点重叠准入的场景（permitted）</strong>。</p>
+    </div>
+    <div class="kpi-grid" id="kpis">
+      <div class="kpi"><div class="kpi-val" id="kpi-models">—</div><div class="kpi-label">上榜方法</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-best-cls">—</div><div class="kpi-label">最高 CLS*（主榜）</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-pareto">—</div><div class="kpi-label">当前帕累托前沿点</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpi-llms">—</div><div class="kpi-label">云端 LLM 实测配置</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="pareto-card">
+    <div class="card-head">
+      <div>
+        <h2>性能—成本帕累托前沿 <span class="muted-inline">Cost vs. Performance Frontier</span></h2>
+        <p class="card-desc">纵轴为所选性能指标（越高越好），横轴为 API 调用花费（越低越好，美元）。落在虚线阶梯上的点构成非支配前沿：不存在花费更低且性能更高的另一个方法。</p>
+      </div>
+    </div>
+    <div class="controls-grid">
+      <label>赛道样本组（Cohort）
+        <select id="cohortSel">
+          <option value="permitted">主榜 · 17 个准入场景 (permitted)</option>
+          <option value="core">核心子集 · 7 个 paired 场景 (core)</option>
+        </select>
+      </label>
+      <label>纵轴指标（性能 ↑）
+        <select id="yMetricSel">
+          <option value="cls">CLS*（20 秒全程综合分）↑</option>
+          <option value="windows_3s_cls">3 秒滑窗 CLS* 均值 ↑</option>
+          <option value="completed_rate">任务完成率 (%) ↑</option>
+          <option value="collision_free_rate">无碰撞场景比例 (%) ↑</option>
+          <option value="event_free_rate">全程无碰撞且无越廊比例 (%) ↑</option>
+          <option value="ds">平均沿线推进距离 Δs (m) ↑</option>
+        </select>
+      </label>
+      <label>横轴成本口径
+        <select id="xCostSel">
+          <option value="total">该样本组 API 总花费 (USD)</option>
+          <option value="per1k">每千场景标准 API 花费 (USD / 1k)</option>
+        </select>
+      </label>
+      <label>参与绘图的方法范围
+        <select id="scopeSel">
+          <option value="llm_api">仅云端 LLM API 模型（默认，同口径价格对比）</option>
+          <option value="llm_all">全部 LLM（含本地 LLM，本地 API 费用为 $0）</option>
+          <option value="all">全部非参考方法（含本地规划器与规则基线）</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls-row">
+      <label class="chk"><input type="checkbox" id="showFrontierChk" checked> 绘制帕累托前沿线</label>
+      <label class="chk"><input type="checkbox" id="dimDominatedChk"> 淡化非前沿点</label>
+      <label class="chk"><input type="checkbox" id="logXChk"> 横轴使用对数刻度</label>
+      <button class="btn btn-small" id="exportPngBtn" type="button">导出 SVG 图</button>
+      <span class="muted-small" id="paretoSummary"></span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <svg id="paretoSvg" viewBox="0 0 1000 560" role="img" aria-label="Cost performance Pareto frontier"></svg>
+      <div id="tooltip" class="tooltip hidden"></div>
+    </div>
+    <div class="legend" id="familyLegend"></div>
+  </section>
+
+  <section class="card" id="leaderboard-card">
+    <div class="card-head">
+      <div>
+        <h2>模型排行榜 <span class="muted-inline">Leaderboard</span></h2>
+        <p class="card-desc">点击任意行可展开逐场景得分、Token 用量与协议详情。所有正式条目均已通过公开评分器从轨迹重算验证；本地导入预览的条目会单独标记。</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="搜索模型名称、配置或 family…" class="search">
+      <select id="kindFilter">
+        <option value="all">全部类别</option>
+        <option value="llm_api">仅云端 LLM API</option>
+        <option value="local">本地模型（非规则）</option>
+        <option value="rule">规则基线</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="showRefChk"> 显示实测参考轨迹 (Human Log)</label>
+      <button class="btn btn-small" id="downloadJsonBtn" type="button">下载当前榜单 JSON</button>
+    </div>
+    <div class="table-wrap">
+      <table id="lbTable">
+        <thead>
+          <tr>
+            <th data-key="rank">#</th>
+            <th data-key="name">模型</th>
+            <th data-key="cls">CLS* ↑</th>
+            <th data-key="windows_3s_cls">3s CLS* ↑</th>
+            <th data-key="collision_rate">碰撞率 ↓</th>
+            <th data-key="off_corridor_rate">越廊率 ↓</th>
+            <th data-key="completed_rate">完成率 ↑</th>
+            <th data-key="ds">推进 m</th>
+            <th data-key="jerk">Jerk ↓</th>
+            <th data-key="cost">API 花费 $</th>
+            <th data-key="latency">延迟中位 s</th>
+            <th data-key="verify">核验</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <div class="table-foot muted-small">注：碰撞与越廊按“任一步发生即清零 CLS*”统计；碰撞率、越廊率为发生至少一次事件的场景比例。越廊为 3.5 m 参考线走廊代理几何，不等同于法定车道压线或信号灯违规。</div>
+  </section>
+
+  <section class="card import-card" id="import-card">
+    <div class="card-head">
+      <div>
+        <h2>导入 JSON 预览打榜 <span class="muted-inline">Local JSON Preview</span></h2>
+        <p class="card-desc">将评测脚本生成的 <code>submission.json</code>（或含多行 episode 记录的 <code>episodes.jsonl</code>）拖入下方区域，无需修改仓库即可实时查看该模型在榜单和帕累托图中的位置。</p>
+      </div>
+    </div>
+    <div class="dropzone" id="dropzone">
+      <p><strong>点击选择 JSON 文件</strong> 或将文件拖拽至此（支持多选）</p>
+      <p class="muted-small">本地预览仅在当前浏览器生效，不写入服务器。若需正式上榜，请通过 Pull Request 提交 <code>results/&lt;run_id&gt;/</code> 目录。</p>
+      <input type="file" id="fileInput" accept=".json,.jsonl,application/json" multiple hidden>
+    </div>
+    <div id="importMsg" class="import-msg"></div>
+  </section>
+
+  <section id="methodology" class="grid-2">
+    <div class="card">
+      <h3>CLS* 综合得分定义</h3>
+      <p>每个场景独立清零后再求平均（非零样本加权）。任一步发生车身矩形接触（<code>col</code>）或越出 3.5 m 参考走廊（<code>off</code>），该场景 CLS* 直接记为 0：</p>
+      <div class="formula">CLS* = 100 · (1 − Col)(1 − Off) · [0.45 · clip(Δs / max(Δs<sub>log</sub>, 2m), 0, 1) + 0.35 · clip(c<sub>min</sub> / 1.5m, 0, 1) + 0.20 · clip(1 − j̄ / 4.1, 0, 1)]</div>
+      <ul class="clean-list">
+        <li>跟踪器：C2KinematicSmoothTracker（纵向加/减速上限 3 m/s²，横向 4.5 m/s²，曲率上限 0.23 m⁻¹），执行每次规划前 5 个 10 Hz 点。</li>
+        <li>任务完成：按顺序正向穿过进口与目标出口断面，出口航向误差 ≤ 45° 并继续向前 ≥ 1 m；完成率单列，不直接并入 CLS*。</li>
+        <li>环境交通：实测非反应式回放（背景车不响应自车动作），邻车观测采用与主会话 v0.2.1 一致的因果滤波。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>准入分层、成本与数据来源</h3>
+      <ul class="clean-list">
+        <li><strong>样本准入（不看模型成绩筛选）</strong>：19 个开发任务中，D1_L 与 E1_S 在接管起点即存在原始车框重叠，按统一质量门禁禁止启动；其余 17 景构成主榜 <code>permitted</code>。其中 7 个 paired 场景构成 <code>core</code> 子榜。</li>
+        <li><strong>成本口径</strong>：云端 LLM 按 <code>cost = (prompt − cached) × 输入单价 + cached × 缓存单价 + completion × 输出单价</code> 从实际 token 用量精确复算（USD）。本地模型与规则基线 API 费用记为 $0，其算力/电费不含在 API 横轴内。</li>
+        <li><strong>可追溯性</strong>：每个 LLM 条目在仓库 <code>outputs/</code> 中公开全部原始提示文本、模型原始响应、Token usage、延迟与响应 SHA-256。</li>
+        <li><strong>数据来源与许可</strong>：场景源自 SWIFTraj 沪蓉交叉口（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a>，上游代码 <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>）。衍生局部矢量化任务切片按 CC BY 4.0 署名共享，未包含航拍影像。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Tactics-Drive-Bench · 代码 MIT License · 衍生场景数据 CC BY 4.0 · 本榜单为公开开发基准，论文正式测试结果以学位论文正文为准。
+  </footer>
+</main>
+
+<script>window.TDB_LEADERBOARD = {
+  "schema_version": "1.0",
+  "track": "hurong-20s-v0.2.1",
+  "title": "Tactics-Drive-Bench · Hurong-19 (20 s continuous intersection arena)",
+  "generated_by": "tactics_bench.scoring.build_leaderboard",
+  "default_cohort": "permitted",
+  "cohorts_meta": {
+    "all": "All 19 development missions (includes 2 missions with initial footprint overlap).",
+    "permitted": "17 missions passing the start-overlap admission check (permitted == true). Primary leaderboard cohort.",
+    "core": "7 paired missions (eligibility == paired) whose logged ego trajectory completes 20 s contact-free under both geometry checks."
+  },
+  "admission": {
+    "C3_L": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "no_photo",
+      "checks": [
+        "no_photo",
+        "source_overlap",
+        "sparse_guide"
+      ]
+    },
+    "C3_R": {
+      "eligibility": "unmapped",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "no_photo",
+      "checks": [
+        "no_photo",
+        "sparse_guide",
+        "beyond_exit"
+      ]
+    },
+    "C4_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "C4_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "C4_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": []
+    },
+    "D1_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary",
+        "beyond_exit"
+      ]
+    },
+    "D1_L": {
+      "eligibility": "blocked",
+      "permitted": false,
+      "initial_overlap": "120 667",
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "initial_overlap",
+        "check_boundary"
+      ]
+    },
+    "D1_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "D2_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "sparse_guide"
+      ]
+    },
+    "D2_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "D2_R": {
+      "eligibility": "geometry",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "proxy_only",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    },
+    "E1_R": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "center_disagrees",
+        "sparse_guide"
+      ]
+    },
+    "E1_L": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "center_disagrees",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    },
+    "E1_S": {
+      "eligibility": "blocked",
+      "permitted": false,
+      "initial_overlap": "57",
+      "original_group": "blocked",
+      "checks": [
+        "source_overlap",
+        "initial_overlap"
+      ]
+    },
+    "E2_S": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "E2_L": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "center_disagrees",
+        "check_boundary"
+      ]
+    },
+    "E2_R": {
+      "eligibility": "paired",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "core",
+      "checks": [
+        "check_boundary"
+      ]
+    },
+    "E3_S": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary"
+      ]
+    },
+    "E3_R": {
+      "eligibility": "source_overlap",
+      "permitted": true,
+      "initial_overlap": null,
+      "original_group": "source_contact",
+      "checks": [
+        "source_overlap",
+        "check_boundary",
+        "sparse_guide"
+      ]
+    }
+  },
+  "provenance": {
+    "upstream_dataset": "SWIFTraj Hurong Intersections",
+    "zenodo_doi": "10.5281/zenodo.18616239",
+    "zenodo_record": "https://zenodo.org/records/18616239",
+    "code_repository": "https://github.com/XinkaiJi/SWIFTraj-Digital-Twin",
+    "dataset_license": "CC BY 4.0",
+    "note": "Derived local 20 s task slices in local metric coordinates. No aerial raster imagery or video redistributed."
+  },
+  "entries": [
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "gameformer-v021",
+      "model": {
+        "name": "GameFormer (v0.2.1)",
+        "family": "GameFormer",
+        "kind": "local_nn"
+      },
+      "config": {
+        "label": "GameFormer (v0.2.1)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0,
+        "reanalyzed_from_main_session": true
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 0.0,
+        "nc": 52.529411764705884,
+        "no": 135.76470588235293,
+        "ds": 34.96053277371818,
+        "jerk": 2.708231587696444,
+        "cmin": 0.9595763256534788,
+        "ttc": 0.19206684976813923,
+        "speed": 1.957794594251106,
+        "stop": 6.858823529411765,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 1.0,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.0,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 6.492318323686821,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 0.0,
+          "nc": 52.529411764705884,
+          "no": 135.76470588235293,
+          "ds": 34.96053277371817,
+          "jerk": 2.7082315876964445,
+          "cmin": 0.9595763256534791,
+          "ttc": 0.1920668497681392,
+          "speed": 1.957794594251106,
+          "stop": 6.858823529411765,
+          "collision_rate": 0.7058823529411765,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.2941176470588235,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 17,
+          "windows_3s_cls": 6.492318323686821,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 0.0,
+          "nc": 61.0,
+          "no": 111.28571428571429,
+          "ds": 26.62673732396231,
+          "jerk": 3.26946543129799,
+          "cmin": 0.08608542723278989,
+          "ttc": 0.021894577101492035,
+          "speed": 1.3850415383985926,
+          "stop": 7.442857142857143,
+          "collision_rate": 0.8571428571428571,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.1428571428571429,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 7,
+          "windows_3s_cls": 7.861782302139462,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 0.0,
+          "nc": 55.0,
+          "no": 137.6315789473684,
+          "ds": 36.42820163805937,
+          "jerk": 2.752712889758642,
+          "cmin": 0.8585682913741655,
+          "ttc": 0.17184928663465085,
+          "speed": 1.9299025048363994,
+          "stop": 7.421052631578949,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 5.808916394877682,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 0.0,
+          "nc": 55.0,
+          "no": 137.6315789473684,
+          "ds": 36.42820163805937,
+          "jerk": 2.752712889758642,
+          "cmin": 0.8585682913741655,
+          "ttc": 0.17184928663465085,
+          "speed": 1.9299025048363994,
+          "stop": 7.421052631578949,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 5.808916394877682,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "imported_verified_run",
+        "reference_only": false,
+        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "6f94c35b51bfd87b9fd414cf97b5f6c975b71d4b40fa8b51a5cb1a0ec3db11ca"
+      },
+      "leaderboard_metrics": {
+        "cls": 0.0,
+        "nc": 52.529411764705884,
+        "no": 135.76470588235293,
+        "ds": 34.96053277371817,
+        "jerk": 2.7082315876964445,
+        "cmin": 0.9595763256534791,
+        "ttc": 0.1920668497681392,
+        "speed": 1.957794594251106,
+        "stop": 6.858823529411765,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 1.0,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.0,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 6.492318323686821,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 132.00913972991066,
+          "jerk": 2.421709181869641,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 24.54594555937804,
+          "jerk": 1.8025517093675796,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 48.571604403213485,
+          "jerk": 1.3400014959316793,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 46.1164635395013,
+          "jerk": 1.848377476045746,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 42.96905493769769,
+          "jerk": 2.281598508018389,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 36.81856954758946,
+          "jerk": 2.4661754175977735,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 87.5590171326213,
+          "jerk": 2.0967401729224435,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 17.686740497455986,
+          "jerk": 2.562499955558621,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 20.59916437170864,
+          "jerk": 2.8502246286525974,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 20.61523457043762,
+          "jerk": 1.686054948166159,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 69.43807892973165,
+          "jerk": 1.7296828829502338,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 25.326363371388794,
+          "jerk": 2.544057617189535,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 23.53613942159312,
+          "jerk": 2.4711822233487273,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 10.247756837297828,
+          "jerk": 4.1648677416522055,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 14.547840569933243,
+          "jerk": 5.194959222708183,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 28.894806712938717,
+          "jerk": 3.577506321700275,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 13.1179497747884,
+          "jerk": 5.079467886516183,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 12.238302312811044,
+          "jerk": 2.8581113289557054,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 17.297658903131193,
+          "jerk": 3.3257761862625226,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "llm-deepseek-flash-none",
+      "model": {
+        "name": "DeepSeek V4.1 Flash",
+        "family": "DeepSeek",
+        "kind": "llm_api",
+        "api_model_id": "deepseek/deepseek-flash"
+      },
+      "config": {
+        "label": "DeepSeek V4.1 Flash (none)",
+        "short_label": "DeepSeek (none)",
+        "reasoning_effort": "none",
+        "input_mode": "统一结构化文本 (ego + guide + neighbors)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0,
+        "cycles": 40,
+        "max_tokens": 2048,
+        "temperature": "server_default",
+        "cohort": "permitted"
+      },
+      "cost": {
+        "basis": "token_usage_at_pricing",
+        "currency": "USD",
+        "total_usd": 0.212889,
+        "cost_per_1000_episodes_usd": 12.5229,
+        "requests": 680,
+        "usage": {
+          "prompt_tokens": 1359180,
+          "cached_tokens": 87936,
+          "completion_tokens": 36564,
+          "reasoning_tokens": 0
+        },
+        "pricing": {
+          "input_per_million": 0.15,
+          "cached_input_per_million": 0.003,
+          "output_per_million": 0.6,
+          "source_note": "From http://127.0.0.1:3425/v1/models model pricing metadata at run time"
+        }
+      },
+      "latency": {
+        "mean_s": 0.672,
+        "median_s": 0.634,
+        "p95_s": 0.977
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "raw_calls_file": "../../outputs/llm-deepseek-flash-none/calls.jsonl.gz",
+      "source": {
+        "kind": "public_llm_run",
+        "completed_at": "2026-12-28T03:56:16.813414+00:00",
+        "parallel_wall_s": 108.1,
+        "client_concurrency": 5,
+        "api_errors": 0,
+        "raw_calls_sha256": "0ff9109ab5331fa1f0bca5be99ba4f7590bcd2d5d848f5d20c77d8add7f453e8",
+        "system_prompt": "You are the motion planner of an autonomous ego vehicle in a continuous closed-loop driving benchmark. At every 0.5 s replanning step you receive only past and current observations (no future ground truth). Plan a smooth, safe 3.0 s local trajectory that follows the specified navigation maneuver and reference route, keeps the entire rectangular ego vehicle footprint inside the drivable corridor (corridor half-widths left_w and right_w are given along route points), and avoids collisions with any surrounding vehicle from any direction. Balance forward progress, safety clearance, and ride comfort: avoid both hitting lead vehicles and unnecessary hard braking or prolonged standstill in flowing traffic that could cause a following vehicle to rear-end the ego vehicle.\n\nCoordinates and dimensions are in metres in the current ego frame: x forward, y left, positive heading indicates turning left. Return ONLY a valid JSON object with exactly one field named \"xy\". Its value must be an array of exactly six numeric [x, y] pairs for times 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 seconds from now, in that order. Do not include the origin at time 0. Do not include Markdown code fences, commentary, or explanations.",
+        "notes": "全部请求原始提示与响应保存在 outputs/<run_id>/calls.jsonl.gz。成本由总 token usage 乘以 pricing 字段计算；本地本地模型 API 费用为 $0 另列。"
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 0.0,
+          "nc": 47.294117647058826,
+          "no": 68.3529411764706,
+          "ds": 84.96460679923678,
+          "jerk": 5.484628923512919,
+          "cmin": 1.878004023854118,
+          "ttc": 0.4450293796073846,
+          "speed": 4.492896554518643,
+          "stop": 0.4176470588235294,
+          "collision_rate": 0.7647058823529411,
+          "off_corridor_rate": 0.8235294117647058,
+          "collision_free_rate": 0.23529411764705888,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.4117647058823529,
+          "clean_completed_rate": 0.0,
+          "n": 17,
+          "windows_3s_cls": 15.468128551035093,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 0.0,
+          "nc": 44.857142857142854,
+          "no": 100.42857142857143,
+          "ds": 57.053357842123695,
+          "jerk": 6.7703720013421655,
+          "cmin": 3.6522587873009265,
+          "ttc": 0.988940135097671,
+          "speed": 3.235229913086948,
+          "stop": 0.7428571428571429,
+          "collision_rate": 0.5714285714285714,
+          "off_corridor_rate": 0.8571428571428571,
+          "collision_free_rate": 0.4285714285714286,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.14285714285714285,
+          "clean_completed_rate": 0.0,
+          "n": 7,
+          "windows_3s_cls": 7.7730172748185336,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 0.0,
+          "nc": 47.294117647058826,
+          "no": 68.3529411764706,
+          "ds": 84.96460679923678,
+          "jerk": 5.484628923512919,
+          "cmin": 1.878004023854118,
+          "ttc": 0.4450293796073846,
+          "speed": 4.492896554518643,
+          "stop": 0.4176470588235294,
+          "collision_rate": 0.7647058823529411,
+          "off_corridor_rate": 0.8235294117647058,
+          "collision_free_rate": 0.23529411764705888,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.4117647058823529,
+          "clean_completed_rate": 0.0,
+          "n": 17,
+          "windows_3s_cls": 15.468128551035093,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "metrics": {
+        "cls": 0.0,
+        "nc": 47.294117647058826,
+        "no": 68.3529411764706,
+        "ds": 84.96460679923678,
+        "jerk": 5.48462892351292,
+        "cmin": 1.878004023854118,
+        "ttc": 0.44502937960738465,
+        "speed": 4.492896554518643,
+        "stop": 0.4176470588235294,
+        "collision_rate": 0.7647058823529411,
+        "off_corridor_rate": 0.8235294117647058,
+        "collision_free_rate": 0.23529411764705888,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.4117647058823529,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 15.468128551035093,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohort_cost_usd": {
+        "permitted": 0.212889,
+        "core": 0.092853
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 17,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "9cae70a83da229b9a0828355f3aefb08f821b6d8acf5096a5465ab60d457321a"
+      },
+      "leaderboard_metrics": {
+        "cls": 0.0,
+        "nc": 47.294117647058826,
+        "no": 68.3529411764706,
+        "ds": 84.96460679923678,
+        "jerk": 5.484628923512919,
+        "cmin": 1.878004023854118,
+        "ttc": 0.4450293796073846,
+        "speed": 4.492896554518643,
+        "stop": 0.4176470588235294,
+        "collision_rate": 0.7647058823529411,
+        "off_corridor_rate": 0.8235294117647058,
+        "collision_free_rate": 0.23529411764705888,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.4117647058823529,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 15.468128551035093,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 50.3724212503209,
+          "jerk": 7.645127748327552,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 93.00556553418089,
+          "jerk": 6.411550038508684,
+          "completed": 1,
+          "completed_s": 12.3
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 77.3936303194462,
+          "jerk": 7.445784545673647,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 130.52506717694757,
+          "jerk": 2.8034646209401397,
+          "completed": 1,
+          "completed_s": 10.3
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 65.68515709679598,
+          "jerk": 8.520804427287931,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 226.46169742487632,
+          "jerk": 0.9599294487831633,
+          "completed": 1,
+          "completed_s": 10.6
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 83.90933175479486,
+          "jerk": 5.222691849742729,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 61.66060490985191,
+          "jerk": 7.022482317134676,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 110.8652019067411,
+          "jerk": 1.9543545552853088,
+          "completed": 1,
+          "completed_s": 19.9
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 72.5994631534527,
+          "jerk": 5.884171557739375,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 89.38417793022498,
+          "jerk": 5.927717160870934,
+          "completed": 1,
+          "completed_s": 10.6
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 49.95271527811853,
+          "jerk": 4.9396084049186895,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 73.78669362056382,
+          "jerk": 1.0578234800862687,
+          "completed": 1,
+          "completed_s": 19.7
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 35.0137597148329,
+          "jerk": 8.018223057834112,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 1.9243274785801532,
+          "jerk": 10.104794331635798,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 137.72107477563884,
+          "jerk": 2.461502782511632,
+          "completed": 1,
+          "completed_s": 14.3
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 84.13742626165735,
+          "jerk": 6.858661372438993,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "log_reference",
+      "model": {
+        "name": "Human Log Reference",
+        "family": "Reference",
+        "kind": "human_log"
+      },
+      "config": {
+        "label": "参考轨迹（非参赛）",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0,
+        "reanalyzed_from_main_session": true
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 11.792009815538483,
+        "nc": 15.647058823529411,
+        "no": 16.823529411764707,
+        "ds": 144.2582976921505,
+        "jerk": 51.292465841302324,
+        "cmin": 0.34240734156474806,
+        "ttc": 0.10089620814868869,
+        "speed": 7.255247261371737,
+        "stop": 0.0,
+        "collision_rate": 0.5882352941176471,
+        "off_corridor_rate": 0.47058823529411764,
+        "collision_free_rate": 0.4117647058823529,
+        "event_free_rate": 0.17647058823529413,
+        "completed_rate": 1.0,
+        "clean_completed_rate": 0.17647058823529413,
+        "n": 17,
+        "windows_3s_cls": 50.600124137602364,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 11.792009815538483,
+          "nc": 15.647058823529411,
+          "no": 16.823529411764707,
+          "ds": 144.2582976921505,
+          "jerk": 51.29246584130233,
+          "cmin": 0.34240734156474806,
+          "ttc": 0.10089620814868869,
+          "speed": 7.255247261371738,
+          "stop": 0.0,
+          "collision_rate": 0.5882352941176471,
+          "off_corridor_rate": 0.47058823529411764,
+          "collision_free_rate": 0.4117647058823529,
+          "event_free_rate": 0.17647058823529413,
+          "completed_rate": 1.0,
+          "clean_completed_rate": 0.17647058823529413,
+          "n": 17,
+          "windows_3s_cls": 50.60012413760237,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 28.6377381234506,
+          "nc": 1.2857142857142858,
+          "no": 6.285714285714286,
+          "ds": 129.70043331877497,
+          "jerk": 41.485789888972526,
+          "cmin": 0.4219363005536571,
+          "ttc": 0.21145814502635532,
+          "speed": 6.4545201313058715,
+          "stop": 0.0,
+          "collision_rate": 0.14285714285714285,
+          "off_corridor_rate": 0.42857142857142855,
+          "collision_free_rate": 0.8571428571428572,
+          "event_free_rate": 0.42857142857142855,
+          "completed_rate": 1.0,
+          "clean_completed_rate": 0.42857142857142855,
+          "n": 7,
+          "windows_3s_cls": 67.52598919969806,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 10.550745624429169,
+          "nc": 18.94736842105263,
+          "no": 16.842105263157894,
+          "ds": 142.63020985344733,
+          "jerk": 50.357690737471295,
+          "cmin": 0.3063644635053009,
+          "ttc": 0.09027555465935304,
+          "speed": 7.1693109492260785,
+          "stop": 0.0,
+          "collision_rate": 0.631578947368421,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.368421052631579,
+          "event_free_rate": 0.15789473684210525,
+          "completed_rate": 1.0,
+          "clean_completed_rate": 0.15789473684210525,
+          "n": 19,
+          "windows_3s_cls": 49.165841464728274,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 10.550745624429169,
+          "nc": 18.94736842105263,
+          "no": 16.842105263157894,
+          "ds": 142.63020985344733,
+          "jerk": 50.357690737471295,
+          "cmin": 0.3063644635053009,
+          "ttc": 0.09027555465935304,
+          "speed": 7.1693109492260785,
+          "stop": 0.0,
+          "collision_rate": 0.631578947368421,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.368421052631579,
+          "event_free_rate": 0.15789473684210525,
+          "completed_rate": 1.0,
+          "clean_completed_rate": 0.15789473684210525,
+          "n": 19,
+          "windows_3s_cls": 49.165841464728274,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "reference_log",
+        "reference_only": true,
+        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "a6cd03d77e31f3d962fe84a5e8511a809951155e22eefd31f2a8eb64ef694980"
+      },
+      "leaderboard_metrics": {
+        "cls": 11.792009815538483,
+        "nc": 15.647058823529411,
+        "no": 16.823529411764707,
+        "ds": 144.2582976921505,
+        "jerk": 51.29246584130233,
+        "cmin": 0.34240734156474806,
+        "ttc": 0.10089620814868869,
+        "speed": 7.255247261371738,
+        "stop": 0.0,
+        "collision_rate": 0.5882352941176471,
+        "off_corridor_rate": 0.47058823529411764,
+        "collision_free_rate": 0.4117647058823529,
+        "event_free_rate": 0.17647058823529413,
+        "completed_rate": 1.0,
+        "clean_completed_rate": 0.17647058823529413,
+        "n": 17,
+        "windows_3s_cls": 50.60012413760237,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 129.9998497753071,
+          "jerk": 86.88891982673627,
+          "completed": 1,
+          "completed_s": 17.3
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 134.5764906103634,
+          "jerk": 93.56583697303064,
+          "completed": 1,
+          "completed_s": 12.4
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 173.70467688600687,
+          "jerk": 94.97797802223013,
+          "completed": 1,
+          "completed_s": 10.7
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 116.9843248756049,
+          "jerk": 35.244131319862,
+          "completed": 1,
+          "completed_s": 14.8
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 128.36350164797807,
+          "jerk": 47.278175220639675,
+          "completed": 1,
+          "completed_s": 13.5
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 226.46169742487632,
+          "jerk": 77.15163814146248,
+          "completed": 1,
+          "completed_s": 9.1
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 189.03306323688525,
+          "jerk": 82.44736595953682,
+          "completed": 1,
+          "completed_s": 10.9
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 154.02627850392182,
+          "jerk": 72.71060463944043,
+          "completed": 1,
+          "completed_s": 10.5
+        },
+        {
+          "scene": "D2_L",
+          "cls": 68.64431780472451,
+          "col": 0,
+          "off": 0,
+          "ds": 114.82567329638422,
+          "jerk": 69.51179062378179,
+          "completed": 1,
+          "completed_s": 13.8
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 144.2389469481969,
+          "jerk": 57.161305282323035,
+          "completed": 1,
+          "completed_s": 16.6
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 177.3868542660423,
+          "jerk": 76.8620478184136,
+          "completed": 1,
+          "completed_s": 12.0
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 150.39879154718867,
+          "jerk": 3.188007441124871,
+          "completed": 1,
+          "completed_s": 11.5
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 115.0041780244601,
+          "jerk": 3.5578577309666417,
+          "completed": 1,
+          "completed_s": 14.5
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 68.54986321205581,
+          "jerk": 2.3768387502782677,
+          "completed": 1,
+          "completed_s": 19.9
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 112.7878301712235,
+          "jerk": 1.7891342346636707,
+          "completed": 1,
+          "completed_s": 13.9
+        },
+        {
+          "scene": "E2_L",
+          "cls": 60.677373605211066,
+          "col": 0,
+          "off": 0,
+          "ds": 100.07548362906856,
+          "jerk": 2.681606294221122,
+          "completed": 1,
+          "completed_s": 17.4
+        },
+        {
+          "scene": "E2_R",
+          "cls": 71.14247545421864,
+          "col": 0,
+          "off": 0,
+          "ds": 124.11958909684168,
+          "jerk": 1.451240187830897,
+          "completed": 1,
+          "completed_s": 13.8
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 220.84196391468146,
+          "jerk": 59.71577208138248,
+          "completed": 1,
+          "completed_s": 9.1
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 128.5949301484128,
+          "jerk": 88.23587346402981,
+          "completed": 1,
+          "completed_s": 11.6
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "riskplan-v021",
+      "model": {
+        "name": "RiskPlan (v0.2.1)",
+        "family": "RiskPlan",
+        "kind": "local_nn"
+      },
+      "config": {
+        "label": "RiskPlan (v0.2.1)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0,
+        "reanalyzed_from_main_session": true
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 5.387844523657874,
+        "nc": 46.411764705882355,
+        "no": 61.588235294117645,
+        "ds": 50.74644485315357,
+        "jerk": 0.8991364376592265,
+        "cmin": 0.844892913775875,
+        "ttc": 0.17470936983069993,
+        "speed": 2.5830531152074165,
+        "stop": 11.0,
+        "collision_rate": 0.8235294117647058,
+        "off_corridor_rate": 0.4117647058823529,
+        "collision_free_rate": 0.17647058823529416,
+        "event_free_rate": 0.058823529411764705,
+        "completed_rate": 0.11764705882352941,
+        "clean_completed_rate": 0.058823529411764705,
+        "n": 17,
+        "windows_3s_cls": 30.82602317918685,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 5.387844523657874,
+          "nc": 46.411764705882355,
+          "no": 61.588235294117645,
+          "ds": 50.74644485315357,
+          "jerk": 0.8991364376592264,
+          "cmin": 0.8448929137758752,
+          "ttc": 0.17470936983069996,
+          "speed": 2.5830531152074165,
+          "stop": 11.000000000000002,
+          "collision_rate": 0.8235294117647058,
+          "off_corridor_rate": 0.4117647058823529,
+          "collision_free_rate": 0.17647058823529416,
+          "event_free_rate": 0.058823529411764705,
+          "completed_rate": 0.11764705882352941,
+          "clean_completed_rate": 0.058823529411764705,
+          "n": 17,
+          "windows_3s_cls": 30.82602317918685,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 13.084765271740551,
+          "nc": 54.42857142857143,
+          "no": 61.857142857142854,
+          "ds": 58.523057505396366,
+          "jerk": 0.8682449867774842,
+          "cmin": 1.8986900722681361,
+          "ttc": 0.4125312328689551,
+          "speed": 2.9782423750721763,
+          "stop": 9.442857142857145,
+          "collision_rate": 0.7142857142857143,
+          "off_corridor_rate": 0.42857142857142855,
+          "collision_free_rate": 0.2857142857142857,
+          "event_free_rate": 0.14285714285714285,
+          "completed_rate": 0.2857142857142857,
+          "clean_completed_rate": 0.14285714285714285,
+          "n": 7,
+          "windows_3s_cls": 38.341397308020866,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 4.820702994851782,
+          "nc": 47.473684210526315,
+          "no": 74.94736842105263,
+          "ds": 47.67067611711041,
+          "jerk": 0.8527200329374538,
+          "cmin": 0.7559568175889408,
+          "ttc": 0.156318909848521,
+          "speed": 2.4228904977565255,
+          "stop": 11.600000000000001,
+          "collision_rate": 0.8421052631578947,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.1578947368421053,
+          "event_free_rate": 0.05263157894736842,
+          "completed_rate": 0.10526315789473684,
+          "clean_completed_rate": 0.05263157894736842,
+          "n": 19,
+          "windows_3s_cls": 27.581178634009287,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 4.820702994851782,
+          "nc": 47.473684210526315,
+          "no": 74.94736842105263,
+          "ds": 47.67067611711041,
+          "jerk": 0.8527200329374538,
+          "cmin": 0.7559568175889408,
+          "ttc": 0.156318909848521,
+          "speed": 2.4228904977565255,
+          "stop": 11.600000000000001,
+          "collision_rate": 0.8421052631578947,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.1578947368421053,
+          "event_free_rate": 0.05263157894736842,
+          "completed_rate": 0.10526315789473684,
+          "clean_completed_rate": 0.05263157894736842,
+          "n": 19,
+          "windows_3s_cls": 27.581178634009287,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "imported_verified_run",
+        "reference_only": false,
+        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "62558e38b2f46a707fc9646d4dec973cc284dabbd585d2046449b7f373916125"
+      },
+      "leaderboard_metrics": {
+        "cls": 5.387844523657874,
+        "nc": 46.411764705882355,
+        "no": 61.588235294117645,
+        "ds": 50.74644485315357,
+        "jerk": 0.8991364376592264,
+        "cmin": 0.8448929137758752,
+        "ttc": 0.17470936983069996,
+        "speed": 2.5830531152074165,
+        "stop": 11.000000000000002,
+        "collision_rate": 0.8235294117647058,
+        "off_corridor_rate": 0.4117647058823529,
+        "collision_free_rate": 0.17647058823529416,
+        "event_free_rate": 0.058823529411764705,
+        "completed_rate": 0.11764705882352941,
+        "clean_completed_rate": 0.058823529411764705,
+        "n": 17,
+        "windows_3s_cls": 30.82602317918685,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 89.1899199592415,
+          "jerk": 1.1457983459308896,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 45.60293360921999,
+          "jerk": 0.45542761793561815,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 71.6267858329428,
+          "jerk": 0.6288779759850166,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 64.57437020873911,
+          "jerk": 1.4970113162061671,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 68.38151845512884,
+          "jerk": 1.1572652659913358,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 34.53862631321971,
+          "jerk": 0.7577111908762976,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 39.10257313560026,
+          "jerk": 0.6002928729744077,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 10.812371384835188,
+          "jerk": 0.40755594640831594,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_L",
+          "cls": 91.59335690218386,
+          "col": 0,
+          "off": 0,
+          "ds": 126.8915234258572,
+          "jerk": 1.7233618350523094,
+          "completed": 1,
+          "completed_s": 12.7
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 5.135320343628237,
+          "jerk": 0.32381785649987826,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 89.02538214069254,
+          "jerk": 1.4039107196908522,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 14.60627896880473,
+          "jerk": 0.36995265851628995,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 5.8415693811997755,
+          "jerk": 0.35586690450812236,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 3.9507105858868954,
+          "jerk": 0.316068312630366,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 76.6535033799631,
+          "jerk": 0.9522659657211321,
+          "completed": 1,
+          "completed_s": 14.0
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 3.957960287313881,
+          "jerk": 0.30970419179378555,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 51.33773977173354,
+          "jerk": 0.8986837264904934,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 47.114482998894786,
+          "jerk": 1.0254599340180262,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 57.399276042195694,
+          "jerk": 1.8726479885823195,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "rule-cv-c2",
+      "model": {
+        "name": "匀速外推 CV (C2 跟踪)",
+        "family": "RuleBaseline",
+        "kind": "rule"
+      },
+      "config": {
+        "label": "匀速外推 CV (C2 跟踪)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 0.0,
+        "nc": 38.411764705882355,
+        "no": 123.29411764705883,
+        "ds": 88.40185168468543,
+        "jerk": 0.19227712786372037,
+        "cmin": 2.110099216309989,
+        "ttc": 0.49537371000300245,
+        "speed": 6.501346346819677,
+        "stop": 0.0,
+        "collision_rate": 0.6470588235294118,
+        "off_corridor_rate": 1.0,
+        "collision_free_rate": 0.3529411764705882,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.17647058823529413,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 15.331954031114897,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 0.0,
+          "nc": 38.411764705882355,
+          "no": 123.29411764705883,
+          "ds": 88.40185168468541,
+          "jerk": 0.19227712786372037,
+          "cmin": 2.110099216309989,
+          "ttc": 0.49537371000300245,
+          "speed": 6.501346346819677,
+          "stop": 0.0,
+          "collision_rate": 0.6470588235294118,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.3529411764705882,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.17647058823529413,
+          "clean_completed_rate": 0.0,
+          "n": 17,
+          "windows_3s_cls": 15.331954031114897,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 0.0,
+          "nc": 55.0,
+          "no": 125.42857142857143,
+          "ds": 65.6052480684759,
+          "jerk": 0.14559279375811243,
+          "cmin": 1.8884908680311931,
+          "ttc": 0.552188546495099,
+          "speed": 4.741917856035021,
+          "stop": 0.0,
+          "collision_rate": 0.7142857142857143,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.2857142857142857,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 7,
+          "windows_3s_cls": 10.692906384803464,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 0.0,
+          "nc": 40.26315789473684,
+          "no": 126.15789473684211,
+          "ds": 85.57822851826774,
+          "jerk": 0.19426833608158306,
+          "cmin": 1.8879835093299902,
+          "ttc": 0.44322910895005485,
+          "speed": 6.546113713926614,
+          "stop": 0.0,
+          "collision_rate": 0.6842105263157895,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.3157894736842105,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.15789473684210525,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 13.718064133102802,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 0.0,
+          "nc": 40.26315789473684,
+          "no": 126.15789473684211,
+          "ds": 85.57822851826774,
+          "jerk": 0.19426833608158306,
+          "cmin": 1.8879835093299902,
+          "ttc": 0.44322910895005485,
+          "speed": 6.546113713926614,
+          "stop": 0.0,
+          "collision_rate": 0.6842105263157895,
+          "off_corridor_rate": 1.0,
+          "collision_free_rate": 0.3157894736842105,
+          "event_free_rate": 0.0,
+          "completed_rate": 0.15789473684210525,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 13.718064133102802,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "public_simulation",
+        "notes": "使用公开 arena.run_closed_loop 与 C2 跟踪器在公开输入包上直接运行。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "d3ee5498dfefd0aff226ffaa5fe7f0a6c2d136151d765b0799fab2f77954898d"
+      },
+      "leaderboard_metrics": {
+        "cls": 0.0,
+        "nc": 38.411764705882355,
+        "no": 123.29411764705883,
+        "ds": 88.40185168468541,
+        "jerk": 0.19227712786372037,
+        "cmin": 2.110099216309989,
+        "ttc": 0.49537371000300245,
+        "speed": 6.501346346819677,
+        "stop": 0.0,
+        "collision_rate": 0.6470588235294118,
+        "off_corridor_rate": 1.0,
+        "collision_free_rate": 0.3529411764705882,
+        "event_free_rate": 0.0,
+        "completed_rate": 0.17647058823529413,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 15.331954031114897,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 98.96940963758719,
+          "jerk": 0.5560338195826047,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 52.54075729093147,
+          "jerk": 0.015283355760532302,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 98.05355195665538,
+          "jerk": 0.1342063147550343,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 116.53061877351769,
+          "jerk": 0.0692804222076111,
+          "completed": 1,
+          "completed_s": 12.9
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 60.992693719958325,
+          "jerk": 0.04607753856001917,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 226.46169742487632,
+          "jerk": 0.018191883699395284,
+          "completed": 1,
+          "completed_s": 10.5
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 62.415527574398745,
+          "jerk": 0.3724266030196431,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 113.06858958250837,
+          "jerk": 0.10288893684245393,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 44.9293518758854,
+          "jerk": 0.5214874764648819,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 87.32067238806465,
+          "jerk": 0.02863803050902014,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 110.78130616013944,
+          "jerk": 0.08049982446995108,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 47.035071219306985,
+          "jerk": 0.05285018925317475,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 56.377290553024935,
+          "jerk": 0.03778115811169047,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 60.739335633036575,
+          "jerk": 0.049960608847189336,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 55.758585385718675,
+          "jerk": 0.08025854147141566,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 47.696687804522824,
+          "jerk": 0.11138832957801359,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 38.73727615408234,
+          "jerk": 0.022842418634968276,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 196.4576288341092,
+          "jerk": 0.05486251181217838,
+          "completed": 1,
+          "completed_s": 10.1
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 51.12028987876313,
+          "jerk": 1.336140421970301,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "rule-follow-c2",
+      "model": {
+        "name": "沿线跟随 Follow (C2 跟踪)",
+        "family": "RuleBaseline",
+        "kind": "rule"
+      },
+      "config": {
+        "label": "沿线跟随 Follow (C2 跟踪)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 11.189056760822192,
+        "nc": 56.294117647058826,
+        "no": 4.705882352941177,
+        "ds": 131.3401181566392,
+        "jerk": 0.3628896866513363,
+        "cmin": 0.05878496627197792,
+        "ttc": 0.027616257296331066,
+        "speed": 6.6164261941092315,
+        "stop": 0.0,
+        "collision_rate": 0.7647058823529411,
+        "off_corridor_rate": 0.17647058823529413,
+        "collision_free_rate": 0.23529411764705888,
+        "event_free_rate": 0.17647058823529413,
+        "completed_rate": 0.6470588235294118,
+        "clean_completed_rate": 0.11764705882352941,
+        "n": 17,
+        "windows_3s_cls": 42.13646357309422,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 11.189056760822192,
+          "nc": 56.294117647058826,
+          "no": 4.705882352941177,
+          "ds": 131.34011815663916,
+          "jerk": 0.3628896866513363,
+          "cmin": 0.05878496627197792,
+          "ttc": 0.027616257296331066,
+          "speed": 6.616426194109232,
+          "stop": 0.0,
+          "collision_rate": 0.7647058823529411,
+          "off_corridor_rate": 0.17647058823529413,
+          "collision_free_rate": 0.23529411764705888,
+          "event_free_rate": 0.17647058823529413,
+          "completed_rate": 0.6470588235294118,
+          "clean_completed_rate": 0.11764705882352941,
+          "n": 17,
+          "windows_3s_cls": 42.13646357309421,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 17.52841234703916,
+          "nc": 61.57142857142857,
+          "no": 0.0,
+          "ds": 95.92382698233291,
+          "jerk": 0.17761144133898385,
+          "cmin": 0.12245416555072516,
+          "ttc": 0.06452053149183794,
+          "speed": 4.8057446526234004,
+          "stop": 0.0,
+          "collision_rate": 0.7142857142857143,
+          "off_corridor_rate": 0.0,
+          "collision_free_rate": 0.2857142857142857,
+          "event_free_rate": 0.2857142857142857,
+          "completed_rate": 0.42857142857142855,
+          "clean_completed_rate": 0.14285714285714285,
+          "n": 7,
+          "windows_3s_cls": 39.59873869467863,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 10.011261312314593,
+          "nc": 59.68421052631579,
+          "no": 10.105263157894736,
+          "ds": 133.2407213625806,
+          "jerk": 0.5534987600985019,
+          "cmin": 0.05259707508545393,
+          "ttc": 0.02470928284408569,
+          "speed": 6.84804304783301,
+          "stop": 0.0,
+          "collision_rate": 0.7894736842105263,
+          "off_corridor_rate": 0.2631578947368421,
+          "collision_free_rate": 0.21052631578947367,
+          "event_free_rate": 0.15789473684210525,
+          "completed_rate": 0.5789473684210527,
+          "clean_completed_rate": 0.10526315789473684,
+          "n": 19,
+          "windows_3s_cls": 38.450154132566816,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 10.011261312314593,
+          "nc": 59.68421052631579,
+          "no": 10.105263157894736,
+          "ds": 133.2407213625806,
+          "jerk": 0.5534987600985019,
+          "cmin": 0.05259707508545393,
+          "ttc": 0.02470928284408569,
+          "speed": 6.84804304783301,
+          "stop": 0.0,
+          "collision_rate": 0.7894736842105263,
+          "off_corridor_rate": 0.2631578947368421,
+          "collision_free_rate": 0.21052631578947367,
+          "event_free_rate": 0.15789473684210525,
+          "completed_rate": 0.5789473684210527,
+          "clean_completed_rate": 0.10526315789473684,
+          "n": 19,
+          "windows_3s_cls": 38.450154132566816,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "public_simulation",
+        "notes": "使用公开 arena.run_closed_loop 与 C2 跟踪器在公开输入包上直接运行。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "19b9c5a34c14a91f770449912c54ccd6415f9e5ecf90b2c4295d7de316d2b255"
+      },
+      "leaderboard_metrics": {
+        "cls": 11.189056760822192,
+        "nc": 56.294117647058826,
+        "no": 4.705882352941177,
+        "ds": 131.34011815663916,
+        "jerk": 0.3628896866513363,
+        "cmin": 0.05878496627197792,
+        "ttc": 0.027616257296331066,
+        "speed": 6.616426194109232,
+        "stop": 0.0,
+        "collision_rate": 0.7647058823529411,
+        "off_corridor_rate": 0.17647058823529413,
+        "collision_free_rate": 0.23529411764705888,
+        "event_free_rate": 0.17647058823529413,
+        "completed_rate": 0.6470588235294118,
+        "clean_completed_rate": 0.11764705882352941,
+        "n": 17,
+        "windows_3s_cls": 42.13646357309421,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 268.0915261906102,
+          "jerk": 2.420458974342637,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 67.51507850470311,
+          "col": 0,
+          "off": 0,
+          "ds": 150.96986103589614,
+          "jerk": 0.08758645288093803,
+          "completed": 1,
+          "completed_s": 9.0
+        },
+        {
+          "scene": "C4_R",
+          "cls": 69.09044386698515,
+          "col": 0,
+          "off": 0,
+          "ds": 222.0136414219215,
+          "jerk": 0.33221492711617273,
+          "completed": 1,
+          "completed_s": 8.7
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 116.57671594516003,
+          "jerk": 0.07118011638898603,
+          "completed": 1,
+          "completed_s": 12.9
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 114.51754980560314,
+          "jerk": 0.05863170226847414,
+          "completed": 1,
+          "completed_s": 13.0
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 226.46169742487632,
+          "jerk": 0.40746850982107397,
+          "completed": 1,
+          "completed_s": 10.5
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 235.03972186180292,
+          "jerk": 4.301710346014431,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 117.66801178200538,
+          "jerk": 0.11116442845650365,
+          "completed": 1,
+          "completed_s": 10.2
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 56.729525546514736,
+          "jerk": 0.524845264290316,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 86.00201597341649,
+          "jerk": 0.03421190452713008,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 151.5768398542312,
+          "jerk": 0.09154541544201544,
+          "completed": 1,
+          "completed_s": 12.1
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 142.38052692462955,
+          "jerk": 0.2102550965265855,
+          "completed": 1,
+          "completed_s": 8.6
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 83.58977645336329,
+          "jerk": 0.033266058960597755,
+          "completed": 1,
+          "completed_s": 17.3
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 63.75197536436232,
+          "jerk": 0.0456414227843871,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 56.88530805989649,
+          "jerk": 0.07997616237520289,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 50.01067794185232,
+          "jerk": 0.10989488165473515,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 53.60844256228897,
+          "col": 0,
+          "off": 0,
+          "ds": 53.64207431853677,
+          "jerk": 0.02655272321148261,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 196.70313114923738,
+          "jerk": 0.057680731104723826,
+          "completed": 1,
+          "completed_s": 10.1
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 138.9631288351153,
+          "jerk": 1.5121913237051428,
+          "completed": 1,
+          "completed_s": 8.8
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "rule-stop-c2",
+      "model": {
+        "name": "静止停车 Stop (C2 跟踪)",
+        "family": "RuleBaseline",
+        "kind": "rule"
+      },
+      "config": {
+        "label": "静止停车 Stop (C2 跟踪)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 1.8795093112000012,
+        "nc": 63.11764705882353,
+        "no": 120.70588235294117,
+        "ds": 7.968530004228235,
+        "jerk": 0.5715545064258069,
+        "cmin": 0.6627563684640524,
+        "ttc": 0.12916180640628136,
+        "speed": 0.43180736597550995,
+        "stop": 18.0,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 0.6470588235294118,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.058823529411764705,
+        "completed_rate": 0.0,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 3.1660910903999375,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 1.8795093112000012,
+          "nc": 63.11764705882353,
+          "no": 120.70588235294117,
+          "ds": 7.968530004228235,
+          "jerk": 0.5715545064258067,
+          "cmin": 0.6627563684640524,
+          "ttc": 0.1291618064062814,
+          "speed": 0.43180736597550995,
+          "stop": 18.0,
+          "collision_rate": 0.7058823529411765,
+          "off_corridor_rate": 0.6470588235294118,
+          "collision_free_rate": 0.2941176470588235,
+          "event_free_rate": 0.058823529411764705,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 17,
+          "windows_3s_cls": 3.1660910903999375,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 4.564522612914288,
+          "nc": 75.14285714285714,
+          "no": 82.14285714285714,
+          "ds": 4.806599306999502,
+          "jerk": 0.5391769410405567,
+          "cmin": 0.57424264648106,
+          "ttc": 0.17027420788353217,
+          "speed": 0.264586261230675,
+          "stop": 18.571428571428573,
+          "collision_rate": 0.5714285714285714,
+          "off_corridor_rate": 0.42857142857142855,
+          "collision_free_rate": 0.4285714285714286,
+          "event_free_rate": 0.14285714285714285,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 7,
+          "windows_3s_cls": 4.8493688339659204,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 1.6816662258105273,
+          "nc": 63.578947368421055,
+          "no": 128.52631578947367,
+          "ds": 8.004154224326541,
+          "jerk": 0.5832080955099619,
+          "cmin": 0.5929925402046784,
+          "ttc": 0.11556582678456755,
+          "speed": 0.4399337271394465,
+          "stop": 17.989473684210527,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 0.6842105263157895,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.05263157894736842,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 2.8328183440420496,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 1.6816662258105273,
+          "nc": 63.578947368421055,
+          "no": 128.52631578947367,
+          "ds": 8.004154224326541,
+          "jerk": 0.5832080955099619,
+          "cmin": 0.5929925402046784,
+          "ttc": 0.11556582678456755,
+          "speed": 0.4399337271394465,
+          "stop": 17.989473684210527,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 0.6842105263157895,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.05263157894736842,
+          "completed_rate": 0.0,
+          "clean_completed_rate": 0.0,
+          "n": 19,
+          "windows_3s_cls": 2.8328183440420496,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "public_simulation",
+        "notes": "使用公开 arena.run_closed_loop 与 C2 跟踪器在公开输入包上直接运行。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "27594d15b8373ffbc8487249ac0b34b0073cb93d8f5bd8b7ab7dcfd28b077c19"
+      },
+      "leaderboard_metrics": {
+        "cls": 1.8795093112000012,
+        "nc": 63.11764705882353,
+        "no": 120.70588235294117,
+        "ds": 7.968530004228235,
+        "jerk": 0.5715545064258067,
+        "cmin": 0.6627563684640524,
+        "ttc": 0.1291618064062814,
+        "speed": 0.43180736597550995,
+        "stop": 18.0,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 0.6470588235294118,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.058823529411764705,
+        "completed_rate": 0.0,
+        "clean_completed_rate": 0.0,
+        "n": 17,
+        "windows_3s_cls": 3.1660910903999375,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 18.878304176058208,
+          "jerk": 0.9177813249832557,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 9.40166508275611,
+          "jerk": 0.4955631269703127,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 16.468887317097256,
+          "jerk": 0.36578918721417814,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 5.9412446704752995,
+          "jerk": 0.5039522619187099,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_L",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 5.294101491093997,
+          "jerk": 0.41604717286969617,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 20.775597475710995,
+          "jerk": 0.49922923158351096,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 14.709516243810292,
+          "jerk": 0.7998964247130648,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 5.469487609195966,
+          "jerk": 0.5200908672267469,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 1.7571110823395344,
+          "jerk": 0.9460617299489783,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 3.066397683885981,
+          "jerk": 0.446896852419381,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 0,
+          "off": 1,
+          "ds": 9.273505655759337,
+          "jerk": 0.5402740009359825,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 8.706585574501489,
+          "jerk": 0.4610782317427504,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 2.8520250222747876,
+          "jerk": 0.38797700299126636,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 1.9044039465140088,
+          "jerk": 0.5646307807374937,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 1.7090217120345415,
+          "jerk": 0.5415958063805107,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 1.4192187489145596,
+          "jerk": 0.5372505821815631,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 31.95165829040002,
+          "col": 0,
+          "off": 0,
+          "ds": 1.528367188320658,
+          "jerk": 0.4474032414622237,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 15.175020403784558,
+          "jerk": 0.31712201771445003,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 7.7484691776766965,
+          "jerk": 1.3723139706952003,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "track": "hurong-20s-v0.2.1",
+      "run_id": "textdrive-v021",
+      "model": {
+        "name": "TextDrive (v0.2.1)",
+        "family": "TextDrive",
+        "kind": "local_llm"
+      },
+      "config": {
+        "label": "TextDrive (v0.2.1)",
+        "protocol_group": "v0.2.1_C2_combined",
+        "tracker": "C2KinematicSmoothTracker",
+        "replan_period_s": 0.5,
+        "horizon_s": 20.0,
+        "reanalyzed_from_main_session": true
+      },
+      "cost": {
+        "basis": "zero_api_local",
+        "total_usd": 0.0,
+        "currency": "USD",
+        "requests": 0,
+        "usage": null,
+        "pricing": null
+      },
+      "metrics": {
+        "cls": 18.985694465632484,
+        "nc": 34.588235294117645,
+        "no": 18.0,
+        "ds": 89.7340559168917,
+        "jerk": 0.9504207824335101,
+        "cmin": 0.2968891095577789,
+        "ttc": 0.09553611612401829,
+        "speed": 4.481734486332585,
+        "stop": 1.5176470588235293,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 0.47058823529411764,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.29411764705882354,
+        "completed_rate": 0.35294117647058826,
+        "clean_completed_rate": 0.11764705882352941,
+        "n": 17,
+        "windows_3s_cls": 43.93561391062322,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "cohorts": {
+        "permitted": {
+          "cls": 18.985694465632484,
+          "nc": 34.588235294117645,
+          "no": 18.0,
+          "ds": 89.73405591689172,
+          "jerk": 0.9504207824335099,
+          "cmin": 0.2968891095577789,
+          "ttc": 0.09553611612401829,
+          "speed": 4.481734486332584,
+          "stop": 1.5176470588235293,
+          "collision_rate": 0.7058823529411765,
+          "off_corridor_rate": 0.47058823529411764,
+          "collision_free_rate": 0.2941176470588235,
+          "event_free_rate": 0.29411764705882354,
+          "completed_rate": 0.35294117647058826,
+          "clean_completed_rate": 0.11764705882352941,
+          "n": 17,
+          "windows_3s_cls": 43.9356139106232,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "core": {
+          "cls": 27.2265930182508,
+          "nc": 54.285714285714285,
+          "no": 7.0,
+          "ds": 61.73401286311624,
+          "jerk": 0.8864745933087894,
+          "cmin": 0.5157301218443514,
+          "ttc": 0.2026796000539741,
+          "speed": 3.0771042836690308,
+          "stop": 2.642857142857143,
+          "collision_rate": 0.5714285714285714,
+          "off_corridor_rate": 0.2857142857142857,
+          "collision_free_rate": 0.4285714285714286,
+          "event_free_rate": 0.42857142857142855,
+          "completed_rate": 0.2857142857142857,
+          "clean_completed_rate": 0.14285714285714285,
+          "n": 7,
+          "windows_3s_cls": 38.73943200823336,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_in_run": {
+          "cls": 16.98720031135538,
+          "nc": 35.89473684210526,
+          "no": 21.42105263157895,
+          "ds": 88.66952269066536,
+          "jerk": 0.9854770253502537,
+          "cmin": 0.2656376243411706,
+          "ttc": 0.08547968284780583,
+          "speed": 4.431699880828357,
+          "stop": 1.4315789473684213,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.2631578947368421,
+          "completed_rate": 0.3684210526315789,
+          "clean_completed_rate": 0.10526315789473684,
+          "n": 19,
+          "windows_3s_cls": 41.935850908652164,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        },
+        "all_19": {
+          "cls": 16.98720031135538,
+          "nc": 35.89473684210526,
+          "no": 21.42105263157895,
+          "ds": 88.66952269066536,
+          "jerk": 0.9854770253502537,
+          "cmin": 0.2656376243411706,
+          "ttc": 0.08547968284780583,
+          "speed": 4.431699880828357,
+          "stop": 1.4315789473684213,
+          "collision_rate": 0.7368421052631579,
+          "off_corridor_rate": 0.47368421052631576,
+          "collision_free_rate": 0.26315789473684215,
+          "event_free_rate": 0.2631578947368421,
+          "completed_rate": 0.3684210526315789,
+          "clean_completed_rate": 0.10526315789473684,
+          "n": 19,
+          "windows_3s_cls": 41.935850908652164,
+          "cv_fallback_episodes": 0,
+          "cv_fallbacks_total": 0
+        }
+      },
+      "episodes_file": "episodes.jsonl",
+      "traces_file": "traces.json.gz",
+      "source": {
+        "kind": "imported_verified_run",
+        "reference_only": false,
+        "notes": "由主会话 v0.2.1 已保存执行轨迹经公开评分器重算 CLS*。TextDrive 在 Apple M5 Pro MPS 推理，RiskPlan/GameFormer 在 RTX 3090 CPU 串行推理（各自报告，不作时延横比）。"
+      },
+      "verification": {
+        "status": "verified",
+        "trace_replay_checked": true,
+        "scenes_present": 19,
+        "leaderboard_eligible": true,
+        "missing_permitted_scenes": [],
+        "episodes_sha256": "f7ee1d10125da71c5d9e1271d010cfd27e0b4da5c952d020002b5b0b041e0bf7"
+      },
+      "leaderboard_metrics": {
+        "cls": 18.985694465632484,
+        "nc": 34.588235294117645,
+        "no": 18.0,
+        "ds": 89.73405591689172,
+        "jerk": 0.9504207824335099,
+        "cmin": 0.2968891095577789,
+        "ttc": 0.09553611612401829,
+        "speed": 4.481734486332584,
+        "stop": 1.5176470588235293,
+        "collision_rate": 0.7058823529411765,
+        "off_corridor_rate": 0.47058823529411764,
+        "collision_free_rate": 0.2941176470588235,
+        "event_free_rate": 0.29411764705882354,
+        "completed_rate": 0.35294117647058826,
+        "clean_completed_rate": 0.11764705882352941,
+        "n": 17,
+        "windows_3s_cls": 43.9356139106232,
+        "cv_fallback_episodes": 0,
+        "cv_fallbacks_total": 0
+      },
+      "episodes_compact": [
+        {
+          "scene": "C3_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 202.740387843932,
+          "jerk": 1.4095464100159942,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C3_R",
+          "cls": 89.99400946429567,
+          "col": 0,
+          "off": 0,
+          "ds": 175.03289117054578,
+          "jerk": 0.6025799147645547,
+          "completed": 1,
+          "completed_s": 8.0
+        },
+        {
+          "scene": "C4_R",
+          "cls": 78.820613509379,
+          "col": 0,
+          "off": 0,
+          "ds": 213.69244042868687,
+          "jerk": 1.0370546330540205,
+          "completed": 1,
+          "completed_s": 8.7
+        },
+        {
+          "scene": "C4_S",
+          "cls": 42.17664532370094,
+          "col": 0,
+          "off": 0,
+          "ds": 51.25872736475786,
+          "jerk": 0.6432000779644141,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "C4_L",
+          "cls": 63.488858475048616,
+          "col": 0,
+          "off": 0,
+          "ds": 30.30805811692194,
+          "jerk": 0.43790966779817775,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 226.46169742487632,
+          "jerk": 0.4299664145330434,
+          "completed": 1,
+          "completed_s": 9.9
+        },
+        {
+          "scene": "D1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 114.12873051809257,
+          "jerk": 1.7997162797384754,
+          "completed": 1,
+          "completed_s": 8.9
+        },
+        {
+          "scene": "D1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 61.17639766229158,
+          "jerk": 0.7166900711061084,
+          "completed": 1,
+          "completed_s": 19.7
+        },
+        {
+          "scene": "D2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 22.718065923961234,
+          "jerk": 1.4739488480824523,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 42.48918259941901,
+          "jerk": 1.3403926862106772,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "D2_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 177.58604615657492,
+          "jerk": 0.9351356397669015,
+          "completed": 1,
+          "completed_s": 10.3
+        },
+        {
+          "scene": "E1_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 50.9374645325272,
+          "jerk": 0.6970669026580427,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 29.410243761816318,
+          "jerk": 0.740905034419127,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E1_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 45.113250017390385,
+          "jerk": 0.7671939005466757,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 41.94183019018567,
+          "jerk": 1.0693047331381598,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_L",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 20.101465430462284,
+          "jerk": 1.1468923934283175,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E2_R",
+          "cls": 48.27667914332798,
+          "col": 0,
+          "off": 0,
+          "ds": 42.19983228930411,
+          "jerk": 0.32352180655428975,
+          "completed": 0,
+          "completed_s": null
+        },
+        {
+          "scene": "E3_S",
+          "cls": 0.0,
+          "col": 1,
+          "off": 1,
+          "ds": 102.48756169926871,
+          "jerk": 1.2854135858061424,
+          "completed": 1,
+          "completed_s": 18.6
+        },
+        {
+          "scene": "E3_R",
+          "cls": 0.0,
+          "col": 1,
+          "off": 0,
+          "ds": 34.936657991627314,
+          "jerk": 1.867624482069247,
+          "completed": 0,
+          "completed_s": null
+        }
+      ]
+    }
+  ]
+};</script>
+<script>
+/* Tactics-Drive-Bench Leaderboard & Pareto — dependency-free vanilla JS */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+
+  const PALETTE = {
+    "DeepSeek": "#0072B2",
+    "MiniMax": "#E69F00",
+    "Kimi": "#CC79A7",
+    "Step": "#009E73",
+    "TextDrive": "#D55E00",
+    "RiskPlan": "#56B4E9",
+    "GameFormer": "#7570b3",
+    "RuleBaseline": "#7f8c99",
+    "Reference": "#9aa5b1",
+    "default": "#5c6bc0",
+  };
+
+  const METRICS_META = {
+    cls: { label: "CLS* (20 s)", unit: "分", pct: false, digits: 2 },
+    windows_3s_cls: { label: "3 s 滑窗 CLS* 均值", unit: "分", pct: false, digits: 2 },
+    completed_rate: { label: "任务完成率", unit: "%", pct: true, digits: 1 },
+    collision_free_rate: { label: "无碰撞场景比例", unit: "%", pct: true, digits: 1 },
+    event_free_rate: { label: "无碰撞且无越廊比例", unit: "%", pct: true, digits: 1 },
+    ds: { label: "平均沿线推进距离 Δs", unit: "m", pct: false, digits: 2 },
+  };
+
+  const state = {
+    data: null,
+    localEntries: [],
+    cohort: "permitted",
+    yMetric: "cls",
+    xCost: "total",
+    scope: "llm_api",
+    showFrontier: true,
+    dimDominated: false,
+    logX: false,
+    sortKey: "cls",
+    sortDir: -1,
+    search: "",
+    kindFilter: "all",
+    showRef: false,
+    expanded: new Set(),
+    epCache: {},
+    lastFrontierIds: new Set(),
+  };
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(NS, tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function familyOf(entry) {
+    const fam = (entry.model && entry.model.family) || "";
+    const name = (entry.model && entry.model.name) || "";
+    const text = fam + " " + name;
+    for (const key of ["DeepSeek", "MiniMax", "Kimi", "Step", "TextDrive", "RiskPlan", "GameFormer", "RuleBaseline"]) {
+      if (text.toLowerCase().includes(key.toLowerCase())) return key === "RuleBaseline" ? "RuleBaseline" : (entry.model.family || key);
+    }
+    if (entry.model && entry.model.kind === "human_log") return "Reference";
+    if (entry.model && entry.model.kind === "rule") return "RuleBaseline";
+    return entry.model && entry.model.family ? entry.model.family : "default";
+  }
+  function colorFor(entry) {
+    const fam = familyOf(entry);
+    if (PALETTE[fam]) return PALETTE[fam];
+    if (fam.includes("DeepSeek")) return PALETTE.DeepSeek;
+    if (fam.includes("Step")) return PALETTE.Step;
+    return PALETTE.default;
+  }
+
+  function allEntries() {
+    return (state.data.entries || []).concat(state.localEntries);
+  }
+
+  function cohortMetrics(e) {
+    if (e.cohorts && e.cohorts[state.cohort]) return e.cohorts[state.cohort];
+    if (e.leaderboard_metrics) return e.leaderboard_metrics;
+    return e.metrics || {};
+  }
+
+  function pointCost(e) {
+    const m = cohortMetrics(e);
+    const nTotal = (e.verification && e.verification.scenes_present) || m.n || 17;
+    const totalCost = Number(e.cost && e.cost.total_usd || 0);
+    const nCohort = m.n || (state.cohort === "core" ? 7 : 17);
+    // Exact cohort cost when provided; otherwise proportional to scene count for non-API (zero) or scaled estimate.
+    let cTotal = totalCost;
+    if (e.cohort_cost_usd && e.cohort_cost_usd[state.cohort] != null) {
+      cTotal = Number(e.cohort_cost_usd[state.cohort]);
+    } else if (totalCost > 0 && nCohort !== nTotal) {
+      cTotal = totalCost * (nCohort / nTotal);
+    }
+    if (state.xCost === "per1k") return (cTotal / Math.max(1, nCohort)) * 1000;
+    return cTotal;
+  }
+
+  function entryPoint(e) {
+    const m = cohortMetrics(e);
+    const mv = state.yMetric === "ds" ? m.ds : m[state.yMetric];
+    if (mv == null || !isFinite(Number(mv))) return null;
+    return {
+      entry: e,
+      id: (e.local ? "local:" : "") + e.run_id,
+      label: (e.config && (e.config.short_label || e.config.label)) || e.model.name,
+      shortLabel: (e.config && e.config.short_label) || e.model.name,
+      cost: pointCost(e),
+      metric: Number(mv),
+    };
+  }
+
+  function filteredForPareto() {
+    return allEntries().filter((e) => {
+      if (e.model.kind === "human_log") return false;
+      if (!e.verification || !e.verification.leaderboard_eligible) {
+        if (!e.local) return false;
+      }
+      if (state.scope === "llm_api") return e.model.kind === "llm_api";
+      if (state.scope === "llm_all") return e.model.kind === "llm_api" || e.model.kind === "local_llm";
+      return true;
+    });
+  }
+
+  function computePareto(pts) {
+    // Non-dominated: minimize cost, maximize metric; at identical cost keep highest metric
+    const byCost = new Map();
+    for (const p of pts) {
+      const key = p.cost.toFixed(7);
+      if (!byCost.has(key) || p.metric > byCost.get(key).metric) byCost.set(key, p);
+    }
+    const unique = Array.from(byCost.values());
+    const front = [];
+    for (const p of unique) {
+      let dom = false;
+      for (const q of unique) {
+        if (p === q) continue;
+        if (q.cost <= p.cost + 1e-12 && q.metric >= p.metric - 1e-12 && (q.cost < p.cost - 1e-12 || q.metric > p.metric + 1e-12)) {
+          dom = true; break;
+        }
+      }
+      if (!dom) front.push(p);
+    }
+    front.sort((a, b) => a.cost - b.cost);
+    const frontIds = new Set();
+    // Include all points tied on frontier segment endpoints (same cost best metric)
+    for (const f of front) frontIds.add(f.id);
+    return { front, frontIds };
+  }
+
+  function niceTicks(min, max, count) {
+    if (min === max) { min -= 1; max += 1; }
+    const span = max - min;
+    const rawStep = span / Math.max(1, count);
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    let step = mag;
+    if (norm >= 5) step = 10 * mag; else if (norm >= 2) step = 5 * mag; else if (norm >= 1) step = 2 * mag;
+    const start = Math.floor(min / step) * step;
+    const ticks = [];
+    for (let v = start; v <= max + step * 0.001; v += step) {
+      if (v >= min - step * 0.001) ticks.push(Number(v.toFixed(8)));
+    }
+    return ticks;
+  }
+
+  function renderPareto() {
+    const svg = $("paretoSvg");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = 1000, H = 560, ml = 74, mr = 34, mt = 28, mb = 68;
+    const pw = W - ml - mr, ph = H - mt - mb;
+
+    const rawPts = [];
+    for (const e of filteredForPareto()) {
+      const p = entryPoint(e);
+      if (p) rawPts.push(p);
+    }
+    const { front, frontIds } = computePareto(rawPts);
+    state.lastFrontierIds = frontIds;
+
+    // KPIs
+    const allMain = allEntries().filter(e => e.verification && e.verification.leaderboard_eligible && !e.local);
+    $("kpi-models").textContent = String(allMain.length + state.localEntries.length);
+    const bestCls = Math.max(0, ...allMain.map(e => Number((cohortMetrics(e) || {}).cls || 0)));
+    $("kpi-best-cls").textContent = bestCls.toFixed(2);
+    $("kpi-pareto").textContent = String(front.length);
+    $("kpi-llms").textContent = String(allMain.filter(e => e.model.kind === "llm_api").length);
+    $("paretoSummary").textContent = front.length
+      ? "当前前沿（按成本升序）：" + front.map(p => `${p.shortLabel} ($${p.cost.toFixed(p.cost < 10 ? 2 : 1)})`).join(" → ")
+      : "当前筛选条件下暂无可绘制点（可切换上方方法范围）。";
+
+    const showFrontIds = new Set(front.map(p => p.id));
+    const displayPts = rawPts;
+    let xs = displayPts.map(p => p.cost);
+    let ys = displayPts.map(p => p.metric);
+    if (!xs.length) { xs = [0, 1]; ys = [0, 100]; }
+    let xmin = Math.min(...xs), xmax = Math.max(...xs);
+    let ymin = Math.min(...ys), ymax = Math.max(...ys);
+
+    if (state.logX) {
+      const pos = displayPts.map(p => Math.max(1e-3, p.cost));
+      xmin = Math.min(...pos) * 0.85;
+      xmax = Math.max(...pos) * 1.18;
+    } else {
+      const padX = (xmax - xmin) * 0.12 || 1;
+      if (xmin === 0) xmin = -padX * 0.5; else xmin = Math.max(0, xmin - padX);
+      xmax = xmax + padX * 1.25;
+    }
+    const padY = (ymax - ymin) * 0.18 || 2;
+    ymin = Math.max(state.yMetric.endsWith("_rate") ? -5 : 0, ymin - padY);
+    ymax = Math.min(state.yMetric.endsWith("_rate") ? 105 : 105, ymax + padY);
+
+    const xPos = (c) => {
+      const cc = state.logX ? Math.max(1e-3, c) : c;
+      const lo = state.logX ? Math.log10(xmin) : xmin;
+      const hi = state.logX ? Math.log10(xmax) : xmax;
+      return ml + ((Math.log10(Math.max(1e-3, cc)) * (state.logX ? 1 : 0) + (state.logX ? 0 : cc)) - lo) / (hi - lo) * pw;
+    };
+    const yPos = (m) => mt + (1 - (m - ymin) / (ymax - ymin)) * ph;
+
+    // Grid & axes
+    const xTicks = state.logX
+      ? (() => { const t = []; const a = Math.floor(Math.log10(xmin)), b = Math.ceil(Math.log10(xmax)); for (let k = a; k <= b; k++) t.push(Math.pow(10, k)); return t.filter(v => v >= xmin * 0.99 && v <= xmax * 1.01); })()
+      : niceTicks(xmin, xmax, 6);
+    for (const t of xTicks) {
+      const x = xPos(t);
+      el("line", { x1: x, y1: mt, x2: x, y2: mt + ph, stroke: "#e8eef6", "stroke-width": 1 }, svg);
+      const lbl = t >= 100 ? t.toFixed(0) : t >= 1 ? t.toFixed(t % 1 === 0 ? 0 : 1) : t.toFixed(2);
+      const tx = el("text", { x, y: mt + ph + 22, "text-anchor": "middle", fill: "#5a6b82", "font-size": 12 }, svg);
+      tx.textContent = lbl;
+    }
+    const yTicks = niceTicks(ymin, ymax, 6);
+    for (const t of yTicks) {
+      const y = yPos(t);
+      el("line", { x1: ml, y1: y, x2: ml + pw, y2: y, stroke: "#e8eef6", "stroke-width": 1 }, svg);
+      const tx = el("text", { x: ml - 10, y: y + 4, "text-anchor": "end", fill: "#5a6b82", "font-size": 12 }, svg);
+      tx.textContent = t.toFixed(state.yMetric.endsWith("_rate") || t >= 20 ? 0 : 1);
+    }
+    el("line", { x1: ml, y1: mt + ph, x2: ml + pw, y2: mt + ph, stroke: "#9fb0c7", "stroke-width": 1.2 }, svg);
+    el("line", { x1: ml, y1: mt, x2: ml, y2: mt + ph, stroke: "#9fb0c7", "stroke-width": 1.2 }, svg);
+
+    const meta = METRICS_META[state.yMetric];
+    const xTitle = state.xCost === "per1k" ? "API 花费（USD / 每千场景） →" : `API 花费（USD，当前样本组） →`;
+    const xTitleEl = el("text", { x: ml + pw / 2, y: H - 16, "text-anchor": "middle", fill: "#263b56", "font-size": 14, "font-weight": 600 }, svg);
+    xTitleEl.textContent = xTitle + (state.logX ? "（对数刻度）" : "");
+    const yTitleEl = el("text", { x: 20, y: mt + ph / 2, "text-anchor": "middle", fill: "#263b56", "font-size": 14, "font-weight": 600, transform: `rotate(-90 20 ${mt + ph / 2})` }, svg);
+    yTitleEl.textContent = meta.label + " ↑";
+
+    // Pareto step line (upper-left staircase: vertical then horizontal as cost increases)
+    if (state.showFrontier && front.length > 1) {
+      let d = "";
+      front.forEach((p, i) => {
+        const x = xPos(p.cost), y = yPos(p.metric);
+        if (i === 0) d += `M ${x} ${mt} L ${x} ${y}`;
+        else {
+          const px = xPos(front[i - 1].cost), py = yPos(front[i - 1].metric);
+          d += ` L ${x} ${py} L ${x} ${y}`;
+        }
+      });
+      el("path", { d, fill: "none", stroke: "#0e8a72", "stroke-width": 2.4, "stroke-dasharray": "7 5", "stroke-linejoin": "round" }, svg);
+    }
+
+    // Non-dominated points first (draw dominated first so frontier points sit on top)
+    const sortedDraw = [...displayPts].sort((a, b) => (showFrontIds.has(a.id) ? 1 : 0) - (showFrontIds.has(b.id) ? 1 : 0));
+    const labelBoxes = [];
+    const placedPointCoords = displayPts.map(p => ({ x: xPos(p.cost), y: yPos(p.metric) }));
+    const tooltip = $("tooltip");
+    const wrap = $("chartWrap");
+
+    function overlaps(b, others) {
+      return others.some(o => !(b.x2 < o.x || b.x < o.x2 || b.y2 < o.y || b.y < o.y2));
+    }
+
+    for (const p of sortedDraw) {
+      const isF = showFrontIds.has(p.id);
+      const e = p.entry;
+      const cx = xPos(p.cost), cy = yPos(p.metric);
+      const col = colorFor(e);
+      const dim = state.dimDominated && !isF;
+
+      // Labels (short label; add small tag if duplicate labels exist)
+      const textLabel = p.shortLabel || p.label;
+      const fs = 12;
+      const estW = Math.min(220, textLabel.length * 6.9 + 10);
+      const candOffsets = [
+        [12, -12], [12, 20], [-estW - 12, -12], [-estW - 12, 20],
+        [12, -30], [12, 38], [-estW - 12, -30], [-estW - 12, 38],
+        [0 - estW / 2, -26], [0 - estW / 2, 36], [16, -4], [-estW - 16, 4],
+      ];
+      let bestBox = null, bestScore = Infinity;
+      for (const [ox, oy] of candOffsets) {
+        const bx = Math.max(ml + 2, Math.min(ml + pw - estW - 2, cx + ox));
+        const by = Math.max(mt + 4, Math.min(mt + ph - 20, cy + oy));
+        const box = { x: bx, y: by, w: estW, h: 19, x2: bx + estW, y2: by + 19 };
+        let score = overlaps(box, labelBoxes) * 10000;
+        for (const q of placedPointCoords) {
+          if (q.x > box.x - 4 && q.x < box.x2 + 4 && q.y > box.y - 4 && q.y < box.y2 + 4) score += 2500;
+        }
+        score += Math.hypot(bx - cx, by - cy) * 0.2;
+        if (score < bestScore) { bestScore = score; bestBox = box; }
+      }
+      labelBoxes.push(bestBox);
+
+      if (bestScore > 1 || Math.hypot(bestBox.x - (cx + 12), bestBox.y - (cy - 12)) > 4) {
+        const lx = (bestBox.x > cx) ? bestBox.x - 3 : bestBox.x + bestBox.w + 3;
+        const ly = bestBox.y + 12;
+        el("line", { x1: cx, y1: cy, x2: lx, y2: ly, stroke: isF ? "#0e8a72" : "#c4cfdd", "stroke-width": 0.9, opacity: dim ? 0.25 : 0.85 }, svg);
+      }
+
+      const g = el("g", { style: "cursor: pointer;", opacity: dim ? 0.25 : 1 }, svg);
+      if (isF && state.showFrontier) {
+        el("circle", { cx, cy, r: 13, fill: "none", stroke: "#0e8a72", "stroke-width": 1.4, opacity: 0.55 }, g);
+      }
+      const c = el("circle", {
+        cx, cy, r: isF ? 8.5 : 6.5,
+        fill: e.local ? "#fff" : col,
+        stroke: e.local ? col : "#ffffff",
+        "stroke-width": e.local ? 2.5 : 1.6,
+      }, g);
+      const tx = el("text", {
+        x: bestBox.x, y: bestBox.y + 14, "font-size": fs,
+        fill: isF ? "#0b5f4e" : "#263b56", "font-weight": isF ? 700 : 500,
+      }, g);
+      tx.textContent = textLabel;
+
+      const showTip = (ev) => {
+        const m = cohortMetrics(e);
+        tooltip.innerHTML =
+          `<b>${escapeHtml(e.model.name)}</b> · ${escapeHtml(e.config.label || "")}<br>` +
+          `CLS* (20s): <b>${num(m.cls, 2)}</b> ｜ 3s CLS*: ${num(m.windows_3s_cls, 2)}<br>` +
+          `所选纵轴指标: <b>${meta.label}: ${fmtMetric(mvOf(m), meta)}</b><br>` +
+          `API 花费: <b>$${num(e.cost.total_usd, 3)}</b>（当前口径 $${num(pointCost(e), 3)}）<br>` +
+          `碰撞率 ${num(m.collision_rate * 100, 1)}% ｜ 越廊率 ${num(m.off_corridor_rate * 100, 1)}% ｜ 完成率 ${num(m.completed_rate * 100, 1)}%<br>` +
+          `平均推进 ${num(m.ds, 1)} m ｜ Jerk ${num(m.jerk, 2)} m/s³<br>` +
+          (e.latency && e.latency.median_s != null ? `单次调用延迟中位 ${num(e.latency.median_s, 2)} s ｜ CV 回退 ${m.cv_fallbacks_total || 0} 次<br>` : "") +
+          `<span style="color:#9fd8cf">${isF ? "★ 帕累托非支配点" : "点击在下方展开逐场景详情"}${e.local ? "（本地导入预览）" : ""}</span>`;
+        tooltip.classList.remove("hidden");
+        moveTip(ev);
+      };
+      const moveTip = (ev) => {
+        const r = wrap.getBoundingClientRect();
+        let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+        if (x + 310 > r.width) x = ev.clientX - r.left - 315;
+        if (y + 170 > r.height) y = Math.max(4, ev.clientY - r.top - 170);
+        tooltip.style.left = Math.max(4, x) + "px";
+        tooltip.style.top = Math.max(4, y) + "px";
+      };
+      g.addEventListener("mouseenter", showTip);
+      g.addEventListener("mousemove", moveTip);
+      g.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
+      g.addEventListener("click", () => {
+        if (!e.local) {
+          state.expanded.add(e.run_id);
+          renderTable();
+          loadEpisodeDetail(e.run_id);
+          const rowEl = document.querySelector(`tr[data-run="${e.run_id}"]`);
+          if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      function mvOf(m) { return state.yMetric === "ds" ? m.ds : m[state.yMetric]; }
+    }
+
+    // Legend of families present
+    const fams = new Map();
+    for (const p of displayPts) fams.set(colorFor(p.entry), p.entry.model.family || familyOf(p.entry));
+    const leg = $("familyLegend");
+    leg.innerHTML = "";
+    for (const [col, name] of fams) {
+      const s = document.createElement("span");
+      s.className = "legend-item";
+      s.innerHTML = `<span class="legend-dot" style="background:${col}"></span>${escapeHtml(name)}`;
+      leg.appendChild(s);
+    }
+    const fNote = document.createElement("span");
+    fNote.className = "muted-small";
+    fNote.textContent = "（外圈圆环与虚线：当前选择下的帕累托非支配前沿；本地导入为空心点）";
+    leg.appendChild(fNote);
+  }
+
+  function fmtMetric(v, meta) {
+    if (v == null || !isFinite(v)) return "—";
+    return (meta.pct ? (v * 100).toFixed(meta.digits) + "%" : Number(v).toFixed(meta.digits));
+  }
+  function num(v, d) { return v == null || !isFinite(Number(v)) ? "—" : Number(v).toFixed(d); }
+  function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function visibleTableEntries() {
+    return allEntries().filter((e) => {
+      if (!state.showRef && e.model.kind === "human_log") return false;
+      if (state.kindFilter === "llm_api") return e.model.kind === "llm_api";
+      if (state.kindFilter === "local") return ["local_llm", "local_nn", "classical"].includes(e.model.kind);
+      if (state.kindFilter === "rule") return e.model.kind === "rule";
+      return true;
+    }).filter((e) => {
+      if (!state.search) return true;
+      const hay = JSON.stringify([e.model.name, e.config.label, e.config.short_label, e.model.family]).toLowerCase();
+      return hay.includes(state.search.toLowerCase());
+    });
+  }
+
+  function sortVal(e) {
+    const m = cohortMetrics(e);
+    switch (state.sortKey) {
+      case "rank": return cohortMetrics(e).cls || 0;
+      case "name": return e.model.name;
+      case "cls": return m.cls ?? -1;
+      case "windows_3s_cls": return m.windows_3s_cls ?? -1;
+      case "collision_rate": return m.collision_rate ?? 99;
+      case "off_corridor_rate": return m.off_corridor_rate ?? 99;
+      case "completed_rate": return m.completed_rate ?? -1;
+      case "ds": return m.ds ?? -999;
+      case "jerk": return m.jerk ?? 999;
+      case "cost": return e.cost.total_usd ?? 0;
+      case "latency": return (e.latency && e.latency.median_s != null) ? e.latency.median_s : 1e9;
+      case "verify": return e.local ? 0 : 1;
+      default: return m.cls || 0;
+    }
+  }
+
+  function renderTable() {
+    const rows = visibleTableEntries();
+    rows.sort((a, b) => {
+      const va = sortVal(a), vb = sortVal(b);
+      if (typeof va === "string") return va.localeCompare(vb) * state.sortDir;
+      return (va - vb) * state.sortDir;
+    });
+    // Rank by CLS* desc within visible non-reference rows so ranks are contiguous
+    const rankedByCls = [...rows].filter(e => e.model.kind !== "human_log")
+      .sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0));
+    const rankMap = new Map(rankedByCls.map((e, i) => [e.run_id, i + 1]));
+
+    const body = $("lbBody");
+    body.innerHTML = "";
+    rows.forEach((e) => {
+      const m = cohortMetrics(e);
+      const tr = document.createElement("tr");
+      tr.className = "data-row" + (state.lastFrontierIds.has(e.run_id) ? " pareto-row" : "");
+      tr.setAttribute("data-run", e.run_id);
+      const badge = e.local ? `<span class="pill pill-local">本地预览</span>` :
+        (e.model.kind === "human_log" ? `<span class="pill pill-kind">参考</span>` : `<span class="pill pill-verify">✓ 复算</span>`);
+      const pBadge = state.lastFrontierIds.has(e.run_id) ? `<span class="pill pill-pareto">Pareto</span>` : "";
+      const costTxt = e.model.kind === "llm_api" ? `$${num(e.cost.total_usd, 3)}` : `$0 <span class="sub-text">(本地)</span>`;
+      const verifyTxt = e.local ? `<span class="pill pill-local">未核验</span>` : `<span class="pill pill-verify">✓ 轨迹重放</span>`;
+      tr.innerHTML =
+        `<td>${rankMap.get(e.run_id) || "—"}</td>` +
+        `<td><div class="model-cell">${escapeHtml(e.model.name)}${pBadge}${badge}</div><div class="sub-text">${escapeHtml(e.config.short_label || e.config.label || "")} · ${escapeHtml(e.model.family || "")}</div></td>` +
+        `<td><strong>${num(m.cls, 2)}</strong></td>` +
+        `<td>${num(m.windows_3s_cls, 2)}</td>` +
+        `<td>${num(m.collision_rate * 100, 1)}%</td>` +
+        `<td>${num(m.off_corridor_rate * 100, 1)}%</td>` +
+        `<td>${num(m.completed_rate * 100, 1)}%</td>` +
+        `<td>${num(m.ds, 1)}</td>` +
+        `<td>${num(m.jerk, 2)}</td>` +
+        `<td>${costTxt}</td>` +
+        `<td>${e.latency && e.latency.median_s != null ? num(e.latency.median_s, 2) : "—"}</td>` +
+        `<td>${verifyTxt}</td>`;
+      tr.addEventListener("click", () => {
+        const key = e.local ? "local:" + e.run_id : e.run_id;
+        if (state.expanded.has(key)) state.expanded.delete(key);
+        else { state.expanded.add(key); loadEpisodeDetail(e.run_id, key); }
+        renderTable();
+      });
+      body.appendChild(tr);
+
+      const expKey = e.local ? "local:" + e.run_id : e.run_id;
+      if (state.expanded.has(expKey)) {
+        const dtr = document.createElement("tr");
+        dtr.className = "detail-row";
+        const td = document.createElement("td");
+        td.colSpan = 12;
+        td.innerHTML = buildDetailHtml(e);
+        dtr.appendChild(td);
+        body.appendChild(dtr);
+        loadEpisodeDetail(e.run_id, expKey);
+      }
+    });
+  }
+
+  function buildDetailHtml(e) {
+    const m = cohortMetrics(e);
+    const u = e.cost && e.cost.usage;
+    const pr = e.cost && e.cost.pricing;
+    const epBoxId = "eps-" + e.run_id.replace(/[^A-Za-z0-9_-]/g, "_");
+    return `<div class="detail-cols">
+      <div>
+        <strong>协议与成本</strong><br>
+        样本数：${m.n || "—"} ｜ 重规划周期：${e.config.replan_period_s || 0.5} s ｜ 时域：${e.config.horizon_s || 20} s<br>
+        跟踪器：${escapeHtml(e.config.tracker || "C2KinematicSmoothTracker")}<br>
+        推理档位：${escapeHtml(e.config.reasoning_effort || "—")}<br>
+        API 总成本：$${num(e.cost.total_usd, 4)}（每千场景约 $${num((e.cost.total_usd / Math.max(1, m.n || 17)) * 1000, 2)}）<br>
+        ${e.cost.api_cost_note || ""}
+      </div>
+      <div>
+        <strong>Token 用量与单价</strong><br>
+        ${u ? `Prompt: ${Number(u.prompt_tokens || 0).toLocaleString()}（缓存 ${Number(u.cached_tokens || 0).toLocaleString()}）<br>Completion: ${Number(u.completion_tokens || 0).toLocaleString()}（reasoning ${Number(u.reasoning_tokens || 0).toLocaleString()}）<br>请求数：${e.cost.requests || "—"}` : "本地模型 / 规则策略：无 API Token 用量"}
+        ${pr ? `<br>单价 ($/M tok)：输入 ${num(pr.input_per_million, 3)}，缓存 ${num(pr.cached_input_per_million, 3)}，输出 ${num(pr.output_per_million, 3)}` : ""}
+      </div>
+      <div>
+        <strong>安全与效率补充指标</strong><br>
+        平均最小净距 cmin：${num(m.cmin, 3)} m ｜ 最小 TTC：${num(m.ttc, 3)} s<br>
+        平均加速度绝对值：${num(m.acc, 3)} m/s² ｜ 低速(<0.5m/s)时长：${num(m.stop, 2)} s<br>
+        CV 回退场景数：${m.cv_fallback_episodes || 0} ｜ 回退总次数：${m.cv_fallbacks_total || 0}<br>
+        平均 jerk：${num(m.jerk, 3)} m/s³ ｜ 平均推进：${num(m.ds, 2)} m
+      </div>
+    </div>
+    <div id="${epBoxId}"><div class="muted-small" style="margin-top:10px">逐场景数据加载中（file:// 模式下若无预载数据，请通过本地 HTTP 服务或 GitHub Pages 查看逐景条形图）…</div></div>`;
+  }
+
+  async function loadEpisodeDetail(runId, expKey) {
+    const e = allEntries().find(x => x.run_id === runId);
+    if (!e) return;
+    if (!state.epCache[runId] && e.episodes_compact) state.epCache[runId] = e.episodes_compact;
+    if (!state.epCache[runId] && !e.local) {
+      try {
+        const resp = await fetch("data/episodes/" + encodeURIComponent(runId) + ".json");
+        if (resp.ok) state.epCache[runId] = await resp.json();
+      } catch (_) { return; }
+    }
+    const list = state.epCache[runId];
+    if (!list) {
+      const b0 = document.getElementById("eps-" + runId.replace(/[^A-Za-z0-9_-]/g, "_"));
+      if (b0) b0.innerHTML = `<div class="muted-small" style="margin-top:10px">本地预览条目未附逐场景列表。</div>`;
+      return;
+    }
+    const boxId = "eps-" + runId.replace(/[^A-Za-z0-9_-]/g, "_");
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.innerHTML = `<div class="muted-small" style="margin-top:12px"><strong>逐场景 CLS* 与事件</strong>（当前样本组 <code>${state.cohort}</code> 内的场景；红色角标表示该场景发生碰撞或越廊）：</div>` +
+      `<div class="scene-bars">` + list.map(ep => {
+        const adm = (state.data.admission && state.data.admission[ep.scene]) || {};
+        const inCohort = state.cohort === "core" ? adm.eligibility === "paired" : adm.permitted;
+        const opacity = inCohort ? 1 : 0.38;
+        return `<div class="scene-bar" style="opacity:${opacity}" title="${ep.scene}: CLS*=${num(ep.cls, 2)}, 碰撞=${ep.col}, 越廊=${ep.off}, Δs=${num(ep.ds, 1)}m">
+          <div><strong>${ep.scene}</strong> · <b>${num(ep.cls, 1)}</b></div>
+          <div class="sub-text">${ep.col ? "碰" : ""}${ep.off ? " 越廊" : ""}${ep.completed ? " 完成" : ""}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, ep.cls))}%"></div></div>
+        </div>`;
+      }).join("") + `</div>`;
+  }
+
+  function importJsonText(text, filename) {
+    text = text.trim();
+    if (!text) return;
+    let entriesToAdd = [];
+    if (filename.endsWith(".jsonl") || (!text.startsWith("{") && !text.startsWith("["))) {
+      const lines = text.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+      entriesToAdd.push(buildLocalFromEpisodes(lines, filename.replace(/\.jsonl$/, "")));
+    } else {
+      const obj = JSON.parse(text);
+      if (Array.isArray(obj)) {
+        // array of episode rows
+        entriesToAdd.push(buildLocalFromEpisodes(obj, filename.replace(/\.json$/, "")));
+      } else if (obj.entries && Array.isArray(obj.entries)) {
+        for (const e of obj.entries) entriesToAdd.push(makeLocalEntry(e));
+      } else if (obj.episodes && Array.isArray(obj.episodes)) {
+        entriesToAdd.push(buildLocalFromEpisodes(obj.episodes, obj.run_id || filename));
+      } else {
+        entriesToAdd.push(makeLocalEntry(obj));
+      }
+    }
+    state.localEntries.push(...entriesToAdd);
+  }
+
+  function makeLocalEntry(obj) {
+    const e = JSON.parse(JSON.stringify(obj));
+    e.local = true;
+    e.run_id = e.run_id || ("local-" + Math.random().toString(36).slice(2, 8));
+    e.model = e.model || { name: e.run_id, family: "LocalPreview", kind: "llm_api" };
+    if (!e.model.kind) e.model.kind = "llm_api";
+    e.config = e.config || { label: e.model.name };
+    e.cost = e.cost || { total_usd: 0 };
+    e.cohorts = e.cohorts || {};
+    if (!e.cohorts.permitted) {
+      const m = e.leaderboard_metrics || e.metrics || {};
+      e.cohorts.permitted = m;
+      if (!e.cohorts.core) e.cohorts.core = m;
+    }
+    return e;
+  }
+
+  function buildLocalFromEpisodes(eps, name) {
+    const calc = (list) => {
+      if (!list.length) return {};
+      const mean = (f) => list.reduce((a, r) => a + Number(f(r) || 0), 0) / list.length;
+      return {
+        cls: mean(r => r.col || r.off ? 0 : (45 * clip01(r.ds / Math.max(2, r.logged || 2)) + 35 * clip01(r.cmin / 1.5) + 20 * clip01(1 - r.jerk / 4.1))),
+        windows_3s_cls: mean(r => r.windows_3s_mean_cls ?? r.cls),
+        collision_rate: mean(r => r.col), off_corridor_rate: mean(r => r.off),
+        completed_rate: mean(r => r.completed ? 1 : 0), ds: mean(r => r.ds), jerk: mean(r => r.jerk),
+        cmin: mean(r => r.cmin), ttc: mean(r => r.ttc), nc: mean(r => r.nc || 0), no: mean(r => r.no || 0),
+        acc: mean(r => r.acc || 0), stop: mean(r => r.stop || 0), speed: mean(r => r.speed || 0),
+        n: list.length,
+      };
+    };
+    function clip01(x) { return Math.max(0, Math.min(1, Number(x) || 0)); }
+    return makeLocalEntry({
+      run_id: name.replace(/[^A-Za-z0-9_-]/g, "_"),
+      model: { name: name + " (本地预览)", family: "LocalPreview", kind: "llm_api" },
+      config: { label: "导入 episodes 预览" },
+      cost: { total_usd: 0 },
+      metrics: calc(eps),
+      cohorts: { permitted: calc(eps), core: calc(eps) },
+    });
+  }
+
+  function exportCurrentJson() {
+    const data = Object.assign({}, state.data, { entries: allEntries() });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tactics-drive-bench-leaderboard.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
+  function exportSvg() {
+    const svg = $("paretoSvg").cloneNode(true);
+    svg.setAttribute("xmlns", NS);
+    const style = document.createElementNS(NS, "style");
+    style.textContent = `text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;}`;
+    svg.insertBefore(style, svg.firstChild);
+    const ser = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([ser], { type: "image/svg+xml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `pareto-${state.cohort}-${state.yMetric}.svg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
+  function refreshAll() {
+    renderPareto();
+    renderTable();
+  }
+
+  function bindEvents() {
+    $("cohortSel").addEventListener("change", (e) => { state.cohort = e.target.value; refreshAll(); });
+    $("yMetricSel").addEventListener("change", (e) => { state.yMetric = e.target.value; renderPareto(); });
+    $("xCostSel").addEventListener("change", (e) => { state.xCost = e.target.value; renderPareto(); });
+    $("scopeSel").addEventListener("change", (e) => { state.scope = e.target.value; refreshAll(); });
+    $("showFrontierChk").addEventListener("change", (e) => { state.showFrontier = e.target.checked; renderPareto(); });
+    $("dimDominatedChk").addEventListener("change", (e) => { state.dimDominated = e.target.checked; renderPareto(); });
+    $("logXChk").addEventListener("change", (e) => { state.logX = e.target.checked; renderPareto(); });
+    $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderTable(); });
+    $("kindFilter").addEventListener("change", (e) => { state.kindFilter = e.target.value; renderTable(); });
+    $("showRefChk").addEventListener("change", (e) => { state.showRef = e.target.checked; renderTable(); });
+    $("downloadJsonBtn").addEventListener("click", exportCurrentJson);
+    $("exportPngBtn").addEventListener("click", exportSvg);
+
+    document.querySelectorAll("#lbTable th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.getAttribute("data-key");
+        if (state.sortKey === k) state.sortDir = -state.sortDir;
+        else {
+          state.sortKey = k;
+          state.sortDir = (k === "collision_rate" || k === "off_corridor_rate" || k === "jerk" || k === "cost" || k === "latency") ? 1 : -1;
+        }
+        renderTable();
+      });
+    });
+
+    const dz = $("dropzone"), fi = $("fileInput");
+    dz.addEventListener("click", () => fi.click());
+    fi.addEventListener("change", () => handleFiles(fi.files));
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); handleFiles(e.dataTransfer.files); });
+  }
+
+  async function handleFiles(fileList) {
+    let ok = 0;
+    const msgs = [];
+    for (const f of fileList) {
+      try { importJsonText(await f.text(), f.name); ok++; }
+      catch (err) { msgs.push(`${f.name}: 解析失败 (${err.message})`); }
+    }
+    if (ok) {
+      // Switch scope to all so local previews always appear on Pareto regardless of model.kind
+      $("scopeSel").value = "all"; state.scope = "all";
+      $("showRefChk").checked = true; state.showRef = true;
+      refreshAll();
+    }
+    msgs.unshift(`成功导入 ${ok} 个文件，已在榜单和帕累托图中标记为“本地预览”。`);
+    $("importMsg").textContent = msgs.join(" ｜ ");
+  }
+
+  async function init() {
+    const em = new URLSearchParams(location.search).get("embed");
+    if (em === "pareto" || em === "table") document.body.classList.add("embed-" + em);
+    bindEvents();
+    if (window.TDB_LEADERBOARD) {
+      state.data = window.TDB_LEADERBOARD;
+    } else {
+      const r = await fetch("data/leaderboard.json");
+      state.data = await r.json();
+    }
+    refreshAll();
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>
