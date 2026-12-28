@@ -37,14 +37,14 @@
 
 ## 2. 云端 LLM 实测与成本—性能明细（主榜 17 景）
 
-成本按每次真实 API 响应返回的 token `usage` 乘以运行时的 `pricing` 单价精确复算（美元）；单次请求延迟中位数、Token 明细、CV 回退次数和原始响应均公开可核查。
+成本提供两个透明口径：① **Formula Cost（统一横轴口径）**：token `usage` × 网关 `/v1/models` 公示 `pricing` 单价，任何模型都可按统一规则复算；② **Gateway-Recorded Cost（网关实计）**：逐请求响应 ID 与本地 Magpie 网关用量记录 1:1 匹配后的实际计费求和（回执存于各条目 `cost_receipt.json`）。两者差异来自网关内部计费单价与公示单价表的细微差别。单次请求延迟中位数、CV 回退次数和全部原始响应均公开可核查。
 
 <!-- AUTO:PARETO:START -->
-| Model (short label) | API Model Route | Effort | Cost (17 scenes, USD) | Cost / 1k episodes ($) | Prompt / Cached / Completion Tokens | Median Latency (s) | CLS* | 3s CLS* | Pareto |
-|---|---|---|---:|---:|---|---:|---:|---:|---|
-| DeepSeek (none) | `deepseek/deepseek-flash` | none | $0.2129 | $12.52 | 1,359,180 / 87,936 / 36,564 | 0.63 | 0.00 | 15.47 | ★ |
-| Step 5 (low) | `stepfun-cn/step-5` | low | $1.8763 | $110.37 | 1,378,900 / 165,888 / 194,813 | 2.66 | 5.50 | 35.10 | ★ |
-| Kimi K3.1 Pro (low) | `volcengine/kimi-k3-1-pro-261024` | low | $9.2265 | $542.74 | 1,428,803 / 189,952 / 665,805 | 13.12 | 3.88 | 34.20 |  |
+| Model (short label) | API Model Route | Effort | Formula Cost (17 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| DeepSeek (none) | `deepseek/deepseek-flash` | none | $0.2129 | $0.4258 | $12.52 | 0.63 | 0.00 | 15.47 | ★ |
+| Step 5 (low) | `stepfun-cn/step-5` | low | $1.8763 | $1.8763 | $110.37 | 2.66 | 5.50 | 35.10 | ★ |
+| Kimi K3.1 Pro (low) | `volcengine/kimi-k3-1-pro-261024` | low | $9.2265 | $7.0033 | $542.74 | 13.12 | 3.88 | 34.20 |  |
 <!-- AUTO:PARETO:END -->
 
 ## 3. 零依赖快速开始（Python ≥ 3.9 标准库）

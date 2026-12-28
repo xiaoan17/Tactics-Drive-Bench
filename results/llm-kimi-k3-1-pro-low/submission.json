@@ -39,7 +39,9 @@
       "cached_input_per_million": 0.19463,
       "output_per_million": 10.18071,
       "source_note": "From http://127.0.0.1:3425/v1/models model pricing metadata at run time"
-    }
+    },
+    "gateway_recorded_usd": 7.003319,
+    "receipt_file": "cost_receipt.json"
   },
   "latency": {
     "mean_s": 19.485,

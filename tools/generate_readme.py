@@ -59,19 +59,19 @@ def main():
     front.sort(key=lambda e: e.get("cohort_cost_usd", {}).get("permitted", e["cost"]["total_usd"]))
 
     plines = [
-        "| Model (short label) | API Model Route | Effort | Cost (17 scenes, USD) | Cost / 1k episodes ($) | Prompt / Cached / Completion Tokens | Median Latency (s) | CLS* | 3s CLS* | Pareto |",
-        "|---|---|---|---:|---:|---|---:|---:|---:|---|",
+        "| Model (short label) | API Model Route | Effort | Formula Cost (17 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for e in llms:
         c17 = e.get("cohort_cost_usd", {}).get("permitted", e["cost"]["total_usd"])
-        u = e["cost"]["usage"] or {}
         m = e["cohorts"]["permitted"]
         lat = (e.get("latency") or {}).get("median_s")
         is_f = "★" if e in front else ""
+        gw = e["cost"].get("gateway_recorded_usd")
+        gw_txt = f"${gw:.4f}" if gw is not None else "—"
         plines.append(
             f"| {e['config'].get('short_label', e['model']['name'])} | `{e['model'].get('api_model_id', '')}` | "
-            f"{e['config'].get('reasoning_effort') or 'default'} | ${c17:.4f} | ${c17/17*1000:.2f} | "
-            f"{int(u.get('prompt_tokens',0)):,} / {int(u.get('cached_tokens',0)):,} / {int(u.get('completion_tokens',0)):,} | "
+            f"{e['config'].get('reasoning_effort') or 'default'} | ${c17:.4f} | {gw_txt} | ${c17/17*1000:.2f} | "
             f"{fmt(lat, 2)} | {fmt(m['cls'])} | {fmt(m['windows_3s_cls'])} | {is_f} |"
         )
 

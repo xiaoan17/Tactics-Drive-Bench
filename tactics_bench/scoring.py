@@ -171,6 +171,13 @@ def verify_submission_dir(run_dir, pack=None, tol=1e-9):
     elif basis in ("zero_api_local", "rule_based", "not_applicable"):
         assert float(cost["total_usd"]) == 0.0, f"Non-zero cost for {basis} in {run_dir}"
 
+    # Optional gateway cost receipt verification (matched per-request records)
+    if cost.get("receipt_file") and (run_dir / cost["receipt_file"]).exists():
+        rc = json.loads((run_dir / cost["receipt_file"]).read_text(encoding="utf-8"))
+        s_gw = sum(float(x["magpie_cost_usd"]) for x in rc["items"])
+        assert abs(s_gw - float(cost["gateway_recorded_usd"])) < 1e-4, f"Gateway cost receipt sum mismatch in {run_dir}"
+        assert int(rc["total_requests"]) == int(cost["requests"]), f"Cost receipt request count mismatch in {run_dir}"
+
     # Optional full trace replay verification: preview -> C2 executor -> referee CLS*
     traces_path = run_dir / sub.get("traces_file", "traces.json.gz")
     trace_check = False
