@@ -1,186 +1,435 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tactics-Drive-Bench · Leaderboard & Cost–CLS* Pareto</title>
+<title>Tactics-Drive-Bench · Leaderboard &amp; Cost–CLS* Pareto</title>
+<meta name="description" content="Pure-trajectory 20-second continuous closed-loop intersection benchmark — public inputs, outputs, zero-dep scorer, leaderboard, and cost–CLS* Pareto frontier.">
+<script>
+  try {
+    var savedTheme = localStorage.getItem("tdb-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <div class="brand">
-      <span class="brand-mark">T</span>
-      <div>
-        <div class="brand-title">Tactics-Drive-Bench</div>
-        <div class="brand-sub">Pure-trajectory closed-loop driving benchmark · Hurong-19</div>
-      </div>
-    </div>
-    <nav class="toplinks">
-      <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub 仓库</a>
-      <a href="data/leaderboard.json" download>下载榜单 JSON</a>
-      <a href="#methodology">指标与协议</a>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+          <path d="M18 3v30M3 18h30" stroke="currentColor" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2.5 3"/>
+          <path d="M18 31V22c0-5.5 3.6-9.5 11.5-10.5" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+          <path d="M25.5 7.6 30.5 11.3 26.8 15.8" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="28" r="3.2" fill="#f8fafc"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">Tactics-Drive-Bench</span>
+        <span class="brand-meta">Hurong-19 · v0.2.1 · Closed-Loop Arena</span>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="主导航">
+      <a href="#pareto-card">Pareto 前沿</a>
+      <a href="#leaderboard-card">排行榜</a>
+      <a href="#matrix-card">场景矩阵</a>
+      <a href="#methodology">协议与公式</a>
     </nav>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggleBtn" type="button" title="切换深浅色主题" aria-label="切换深浅色主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="nav-pill nav-pill-json" href="data/leaderboard.json" download>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        JSON
+      </a>
+      <a class="nav-pill nav-pill-primary" href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.4-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-text">
-      <div class="badges">
-        <span class="badge badge-accent">公开可复现</span>
-        <span class="badge">20 s 连续闭环</span>
-        <span class="badge">0.5 s 重规划</span>
-        <span class="badge">C2 平滑跟踪</span>
-        <span class="badge">纯 Python 评分器</span>
+<section class="hero-band" id="top">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        <span>OPEN &amp; REPRODUCIBLE</span>
+        <span class="eyebrow-sep">/</span>
+        <span>PURE-TRAJECTORY ARENA</span>
       </div>
-      <h1>连续交叉口驾驶竞技场 · Leaderboard 与成本—性能帕累托</h1>
-      <p>所有模型从相同起点与导航任务接管车辆，在 20 秒实测交通回放中闭环行驶。网络输出仅接收当前及历史观测，评分由公开裁判基于执行轨迹统一重算。主榜默认采用 <strong>17 个通过起点重叠准入的场景（permitted）</strong>。</p>
+      <h1>连续交叉口驾驶竞技场<span class="hero-subhead">Leaderboard &amp; Cost–CLS* Pareto</span></h1>
+      <p class="hero-lead">
+        所有规划器从相同起点与导航任务接管车辆，在 <strong>20 秒实测非反应式交通回放</strong> 中以 0.5 s 周期闭环重规划。仅可见当前与历史观测，所有正式成绩均在 CI 中经公开 C2 跟踪器轨迹重放并由裁判独立重算。
+      </p>
+      <div class="spec-chips">
+        <span class="spec-chip"><strong>20 s</strong> · 10 Hz 闭环</span>
+        <span class="spec-chip"><strong>40×</strong> 重规划 (0.5 s)</span>
+        <span class="spec-chip"><strong>C2</strong> 共享平滑跟踪器</span>
+        <span class="spec-chip"><strong>0-Dep</strong> 纯 Python 评分</span>
+        <span class="spec-chip spec-chip-accent" id="heroCohortChip">主榜 · 17 景 permitted</span>
+      </div>
     </div>
-    <div class="kpi-grid" id="kpis">
-      <div class="kpi"><div class="kpi-val" id="kpi-models">—</div><div class="kpi-label">上榜方法</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-best-cls">—</div><div class="kpi-label">最高 CLS*（主榜）</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-pareto">—</div><div class="kpi-label">当前帕累托前沿点</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-llms">—</div><div class="kpi-label">云端 LLM 实测配置</div></div>
-    </div>
-  </section>
 
-  <section class="card" id="pareto-card">
-    <div class="card-head">
-      <div>
-        <h2>性能—成本帕累托前沿 <span class="muted-inline">Cost vs. Performance Frontier</span></h2>
-        <p class="card-desc">纵轴为所选性能指标（越高越好），横轴为 API 调用花费（越低越好，美元）。落在虚线阶梯上的点构成非支配前沿：不存在花费更低且性能更高的另一个方法。</p>
+    <div class="kpi-deck" id="kpis">
+      <div class="kpi-card kpi-card-featured">
+        <div class="kpi-top">
+          <span class="kpi-label">最高 CLS* <span class="kpi-cohort-tag" id="kpiCohortTag">17 景</span></span>
+          <span class="kpi-ico">↑</span>
+        </div>
+        <div class="kpi-val" id="kpi-best-cls">—</div>
+        <div class="kpi-sub" id="kpi-best-cls-sub">加载中…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">最高 3s 滑窗 CLS*</span>
+          <span class="kpi-ico kpi-ico-blue">≈</span>
+        </div>
+        <div class="kpi-val" id="kpi-best-3s">—</div>
+        <div class="kpi-sub" id="kpi-best-3s-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">帕累托前沿节点</span>
+          <span class="kpi-ico kpi-ico-emerald">★</span>
+        </div>
+        <div class="kpi-val" id="kpi-pareto">—</div>
+        <div class="kpi-sub" id="kpi-pareto-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">已核验上榜条目</span>
+          <span class="kpi-ico kpi-ico-slate">✓</span>
+        </div>
+        <div class="kpi-val" id="kpi-models">—</div>
+        <div class="kpi-sub" id="kpi-models-sub">—</div>
       </div>
     </div>
-    <div class="controls-grid">
-      <label>赛道样本组（Cohort）
-        <select id="cohortSel">
-          <option value="permitted">主榜 · 17 个准入场景 (permitted)</option>
-          <option value="core">核心子集 · 7 个 paired 场景 (core)</option>
-        </select>
-      </label>
-      <label>纵轴指标（性能 ↑）
-        <select id="yMetricSel">
-          <option value="cls">CLS*（20 秒全程综合分）↑</option>
-          <option value="windows_3s_cls">3 秒滑窗 CLS* 均值 ↑</option>
-          <option value="completed_rate">任务完成率 (%) ↑</option>
-          <option value="collision_free_rate">无碰撞场景比例 (%) ↑</option>
-          <option value="event_free_rate">全程无碰撞且无越廊比例 (%) ↑</option>
-          <option value="ds">平均沿线推进距离 Δs (m) ↑</option>
-        </select>
-      </label>
-      <label>横轴成本口径
-        <select id="xCostSel">
-          <option value="total">该样本组 API 总花费 (USD)</option>
-          <option value="per1k">每千场景标准 API 花费 (USD / 1k)</option>
-        </select>
-      </label>
-      <label>参与绘图的方法范围
-        <select id="scopeSel">
-          <option value="llm_api">云端 LLM API 模型</option>
-          <option value="llm_all">全部 LLM（云端 + 本地 TextDrive）</option>
-          <option value="with_cv">LLM 模型 + CV 基线</option>
-          <option value="all">全部条目（LLM + CV + 实测 Log 参考）</option>
-        </select>
-      </label>
-    </div>
-    <div class="controls-row">
-      <label class="chk"><input type="checkbox" id="showFrontierChk" checked> 绘制帕累托前沿线</label>
-      <label class="chk"><input type="checkbox" id="dimDominatedChk"> 淡化非前沿点</label>
-      <label class="chk"><input type="checkbox" id="logXChk"> 横轴使用对数刻度</label>
-      <button class="btn btn-small" id="exportPngBtn" type="button">导出 SVG 图</button>
-      <span class="muted-small" id="paretoSummary"></span>
-    </div>
-    <div class="chart-wrap" id="chartWrap">
-      <svg id="paretoSvg" viewBox="0 0 1000 560" role="img" aria-label="Cost performance Pareto frontier"></svg>
-      <div id="tooltip" class="tooltip hidden"></div>
-    </div>
-    <div class="legend" id="familyLegend"></div>
-  </section>
+  </div>
+</section>
 
-  <section class="card" id="leaderboard-card">
-    <div class="card-head">
-      <div>
-        <h2>模型排行榜 <span class="muted-inline">Leaderboard</span></h2>
-        <p class="card-desc">点击任意行可展开逐场景得分、Token 用量与协议详情。所有正式条目均已通过公开评分器从轨迹重算验证；本地导入预览的条目会单独标记。</p>
+<main class="wrap main-stack">
+
+  <!-- GLOBAL COHORT & VIEW BAR -->
+  <div class="cohort-bar" role="region" aria-label="赛道样本组切换">
+    <div class="cohort-bar-left">
+      <span class="bar-label">赛道样本组</span>
+      <div class="segmented" id="cohortSeg" role="tablist">
+        <button type="button" class="seg-btn active" data-cohort="permitted" role="tab" aria-selected="true">
+          主榜 · permitted <span class="seg-count">17 景</span>
+        </button>
+        <button type="button" class="seg-btn" data-cohort="core" role="tab" aria-selected="false">
+          核心子集 · core <span class="seg-count">7 景</span>
+        </button>
       </div>
-    </div>
-    <div class="toolbar">
-      <input type="search" id="searchInput" placeholder="搜索模型名称、配置或 family…" class="search">
-      <select id="kindFilter">
-        <option value="all">全部类别</option>
-        <option value="llm_api">云端 LLM API</option>
-        <option value="local_llm">本地 LLM（TextDrive）</option>
-        <option value="cv">CV 匀速基线</option>
+      <select id="cohortSel" class="sr-select" aria-hidden="true" tabindex="-1">
+        <option value="permitted">permitted</option>
+        <option value="core">core</option>
       </select>
-      <label class="chk"><input type="checkbox" id="showRefChk" checked> 显示实测参考轨迹 (Human Log)</label>
-      <button class="btn btn-small" id="downloadJsonBtn" type="button">下载当前榜单 JSON</button>
     </div>
+    <div class="cohort-bar-right" id="cohortDesc">
+      剔除起点已存在车框重叠的 <code>D1_L</code>、<code>E1_S</code>（固定准入门禁，不按成绩筛选）
+    </div>
+  </div>
+
+  <!-- SECTION 1: PARETO & METRIC PROFILE -->
+  <section class="panel" id="pareto-card">
+    <div class="panel-head">
+      <div class="panel-title-group">
+        <div class="panel-eyebrow">COST–PERFORMANCE FRONTIER</div>
+        <h2>性能—成本帕累托前沿</h2>
+        <p class="panel-desc">纵轴为所选指标（越高越优），横轴为 API 调用花费（越低越优，USD）。位于左上前沿阶梯上的方法构成非支配解集——不存在花费更低且性能更高的替代方案。</p>
+      </div>
+      <div class="view-tabs" id="chartViewTabs" role="tablist">
+        <button type="button" class="vtab active" data-view="pareto" role="tab" aria-selected="true">Pareto 散点前沿</button>
+        <button type="button" class="vtab" data-view="profile" role="tab" aria-selected="false">多维指标对比</button>
+      </div>
+    </div>
+
+    <div id="paretoPane">
+      <div class="chart-controls">
+        <div class="ctrl-group ctrl-group-grow">
+          <span class="ctrl-label">纵轴指标 ↑</span>
+          <div class="pill-group" id="yMetricPills">
+            <button type="button" class="mpill active" data-val="cls">CLS*</button>
+            <button type="button" class="mpill" data-val="windows_3s_cls">3s CLS*</button>
+            <button type="button" class="mpill" data-val="completed_rate">完成率</button>
+            <button type="button" class="mpill" data-val="collision_free_rate">无碰撞</button>
+            <button type="button" class="mpill" data-val="event_free_rate">零事件</button>
+            <button type="button" class="mpill" data-val="ds">推进 Δs</button>
+          </div>
+          <select id="yMetricSel" class="sr-select" aria-hidden="true" tabindex="-1">
+            <option value="cls">CLS*</option>
+            <option value="windows_3s_cls">3s CLS*</option>
+            <option value="completed_rate">完成率</option>
+            <option value="collision_free_rate">无碰撞</option>
+            <option value="event_free_rate">零事件</option>
+            <option value="ds">推进 Δs</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">横轴成本</span>
+          <div class="select-wrap">
+            <select id="xCostSel" aria-label="横轴成本口径">
+              <option value="total">样本组总花费 (USD)</option>
+              <option value="per1k">每千场景 (USD / 1k)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">方法范围</span>
+          <div class="select-wrap">
+            <select id="scopeSel" aria-label="参与绘图的方法范围">
+              <option value="llm_api">云端 LLM API</option>
+              <option value="llm_all">全部 LLM（含本地 TextDrive）</option>
+              <option value="with_cv">LLM + CV 基线</option>
+              <option value="all">全部条目（含 Human Log）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="toggle-group">
+          <label class="switch-chip"><input type="checkbox" id="showFrontierChk" checked><span>前沿阶梯线</span></label>
+          <label class="switch-chip"><input type="checkbox" id="dimDominatedChk"><span>淡化非前沿</span></label>
+          <label class="switch-chip"><input type="checkbox" id="logXChk"><span>对数横轴</span></label>
+        </div>
+        <div class="export-group">
+          <button class="ghost-btn" id="exportSvgBtn" type="button">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            SVG
+          </button>
+          <button class="ghost-btn" id="exportPngBtn" type="button">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-stage" id="chartWrap">
+        <svg id="paretoSvg" viewBox="0 0 1000 480" role="img" aria-label="Cost performance Pareto frontier"></svg>
+        <div id="tooltip" class="tooltip hidden" role="status"></div>
+      </div>
+
+      <div class="insight-strip" id="frontierStrip"></div>
+
+      <div class="legend-bar">
+        <div class="legend-list" id="familyLegend"></div>
+        <div class="shape-legend">
+          <span class="sl-item"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="currentColor"/></svg>云端 LLM</span>
+          <span class="sl-item"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="2" fill="currentColor"/></svg>本地 LLM</span>
+          <span class="sl-item"><svg width="12" height="12" viewBox="0 0 12 12"><polygon points="6,1.5 11,10.5 1,10.5" fill="currentColor"/></svg>规则基线</span>
+          <span class="sl-item"><svg width="12" height="12" viewBox="0 0 12 12"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Log 参考</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="profilePane" class="hidden">
+      <div class="profile-grid" id="profileGrid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LEADERBOARD TABLE -->
+  <section class="panel" id="leaderboard-card">
+    <div class="panel-head">
+      <div class="panel-title-group">
+        <div class="panel-eyebrow">VERIFIED STANDINGS</div>
+        <h2>模型排行榜 <span class="head-badge" id="lbCohortBadge">permitted · 17 景</span></h2>
+        <p class="panel-desc">点击任意行展开详情面板（含 Formula vs 网关实计成本对账、Token 构成条、延迟分布及逐景 CLS*）。所有正式条目均已通过公开评分器从轨迹重放验证。</p>
+      </div>
+      <div class="panel-head-actions">
+        <button class="ghost-btn" id="downloadJsonBtn" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载当前榜单 JSON
+        </button>
+      </div>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input type="search" id="searchInput" placeholder="搜索模型、配置或家族…" aria-label="搜索模型">
+      </div>
+      <div class="segmented segmented-sm" id="kindSeg">
+        <button type="button" class="seg-btn active" data-kind="all">全部</button>
+        <button type="button" class="seg-btn" data-kind="llm_api">云端 LLM</button>
+        <button type="button" class="seg-btn" data-kind="local_llm">本地 LLM</button>
+        <button type="button" class="seg-btn" data-kind="cv">CV 基线</button>
+      </div>
+      <select id="kindFilter" class="sr-select" aria-hidden="true" tabindex="-1">
+        <option value="all">all</option>
+        <option value="llm_api">llm_api</option>
+        <option value="local_llm">local_llm</option>
+        <option value="cv">cv</option>
+      </select>
+      <label class="switch-chip"><input type="checkbox" id="showRefChk" checked><span>显示 Human Log 参考</span></label>
+    </div>
+
     <div class="table-wrap">
       <table id="lbTable">
         <thead>
           <tr>
-            <th data-key="rank">#</th>
-            <th data-key="name">模型</th>
-            <th data-key="cls">CLS* ↑</th>
-            <th data-key="windows_3s_cls">3s CLS* ↑</th>
-            <th data-key="collision_rate">碰撞率 ↓</th>
-            <th data-key="off_corridor_rate">越廊率 ↓</th>
-            <th data-key="completed_rate">完成率 ↑</th>
-            <th data-key="ds">推进 m</th>
-            <th data-key="jerk">Jerk ↓</th>
-            <th data-key="cost">API 花费 $</th>
-            <th data-key="latency">延迟中位 s</th>
-            <th data-key="verify">核验</th>
+            <th data-key="rank" class="col-rank" title="按 CLS* 降序排列">#</th>
+            <th data-key="name" class="col-model">模型 / 配置</th>
+            <th data-key="cls" class="col-num is-sorted" data-dir="-1" title="20秒全程综合得分，任一步接触或越廊整景归零">CLS* <span class="th-dir">↑</span></th>
+            <th data-key="windows_3s_cls" class="col-num" title="3秒滑窗平均 CLS*（更能区分高频清零模型）">3s CLS* <span class="th-dir">↑</span></th>
+            <th data-key="collision_rate" class="col-num" title="发生至少一次车身接触的场景占比">碰撞 <span class="th-dir">↓</span></th>
+            <th data-key="off_corridor_rate" class="col-num" title="越出 3.5m 参考线走廊代理的场景占比">越廊 <span class="th-dir">↓</span></th>
+            <th data-key="completed_rate" class="col-num" title="依次正向穿过进出口断面的任务完成率">完成率 <span class="th-dir">↑</span></th>
+            <th data-key="ds" class="col-num" title="平均沿参考折线投影推进弧长">推进 m</th>
+            <th data-key="jerk" class="col-num" title="平均纵向加加速度 |da/dt| (m/s³)">Jerk <span class="th-dir">↓</span></th>
+            <th data-key="cost" class="col-num" title="Formula 统一口径 API 成本（括号内为网关实计）">API 成本</th>
+            <th data-key="latency" class="col-num" title="单次 API 调用延迟中位数 (s)">延迟 P50</th>
+            <th data-key="verify" class="col-verify" title="轨迹重放与裁判重算校验状态">核验</th>
           </tr>
         </thead>
         <tbody id="lbBody"></tbody>
       </table>
     </div>
-    <div class="table-foot muted-small">注：碰撞与越廊按“任一步发生即清零 CLS*”统计；碰撞率、越廊率为发生至少一次事件的场景比例。越廊为 3.5 m 参考线走廊代理几何，不等同于法定车道压线或信号灯违规。</div>
+    <div class="table-foot">
+      <span>注：<strong>碰撞</strong> 与 <strong>越廊</strong> 按“任一步发生即整景清零 CLS*”统计；越廊基于 3.5 m 参考线缓冲走廊代理几何，不等同于法定车道压线或信号灯违规。API 成本以 <code>usage × pricing</code> Formula 口径为主（<code>permitted</code> 下同步展示网关实计对账）。</span>
+    </div>
   </section>
 
-  <section class="card import-card" id="import-card">
-    <div class="card-head">
-      <div>
-        <h2>导入 JSON 预览打榜 <span class="muted-inline">Local JSON Preview</span></h2>
-        <p class="card-desc">将评测脚本生成的 <code>submission.json</code>（或含多行 episode 记录的 <code>episodes.jsonl</code>）拖入下方区域，无需修改仓库即可实时查看该模型在榜单和帕累托图中的位置。</p>
+  <!-- SECTION 3: SCENARIO OUTCOME MATRIX -->
+  <section class="panel" id="matrix-card">
+    <div class="panel-head">
+      <div class="panel-title-group">
+        <div class="panel-eyebrow">PER-SCENARIO DIAGNOSTICS</div>
+        <h2>逐场景结果矩阵 <span class="head-badge" id="matrixCountBadge">17 景</span></h2>
+        <p class="panel-desc">横向按准入层级分组（前 7 景为 <code>core · paired</code> 核心子集，其后为其余 <code>permitted</code> 场景），一目了然定位每个模型的无事件得分与碰撞/越廊失效分布。悬停查看单景明细，点击展开对应模型。</p>
+      </div>
+      <div class="matrix-controls">
+        <label class="switch-chip"><input type="checkbox" id="showAllScenesChk"><span>含准入剔除 (D1_L / E1_S)</span></label>
       </div>
     </div>
-    <div class="dropzone" id="dropzone">
-      <p><strong>点击选择 JSON 文件</strong> 或将文件拖拽至此（支持多选）</p>
-      <p class="muted-small">本地预览仅在当前浏览器生效，不写入服务器。若需正式上榜，请通过 Pull Request 提交 <code>results/&lt;run_id&gt;/</code> 目录。</p>
-      <input type="file" id="fileInput" accept=".json,.jsonl,application/json" multiple hidden>
+    <div class="matrix-legend">
+      <span class="mx-leg"><span class="mx-sw mx-sw-pass"></span>无事件得分 (色深∝CLS*)</span>
+      <span class="mx-leg"><span class="mx-sw mx-sw-col"></span>仅碰撞 (Col)</span>
+      <span class="mx-leg"><span class="mx-sw mx-sw-off"></span>仅越廊 (Off)</span>
+      <span class="mx-leg"><span class="mx-sw mx-sw-both"></span>碰撞 + 越廊</span>
+      <span class="mx-leg"><span class="mx-dot-demo"></span>右上角圆点 = 穿过目标出口完成</span>
+      <span class="mx-leg"><span class="mx-sw mx-sw-blocked"></span>起点重叠剔除 / 未跑</span>
     </div>
-    <div id="importMsg" class="import-msg"></div>
-  </section>
-
-  <section id="methodology" class="grid-2">
-    <div class="card">
-      <h3>CLS* 综合得分定义</h3>
-      <p>每个场景独立清零后再求平均（非零样本加权）。任一步发生车身矩形接触（<code>col</code>）或越出 3.5 m 参考走廊（<code>off</code>），该场景 CLS* 直接记为 0：</p>
-      <div class="formula">CLS* = 100 · (1 − Col)(1 − Off) · [0.45 · clip(Δs / max(Δs<sub>log</sub>, 2m), 0, 1) + 0.35 · clip(c<sub>min</sub> / 1.5m, 0, 1) + 0.20 · clip(1 − j̄ / 4.1, 0, 1)]</div>
-      <ul class="clean-list">
-        <li>跟踪器：C2KinematicSmoothTracker（纵向加/减速上限 3 m/s²，横向 4.5 m/s²，曲率上限 0.23 m⁻¹），执行每次规划前 5 个 10 Hz 点。</li>
-        <li>任务完成：按顺序正向穿过进口与目标出口断面，出口航向误差 ≤ 45° 并继续向前 ≥ 1 m；完成率单列，不直接并入 CLS*。</li>
-        <li>环境交通：实测非反应式回放（背景车不响应自车动作），邻车观测采用与主会话 v0.2.1 一致的因果滤波。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>准入分层、成本与数据来源</h3>
-      <ul class="clean-list">
-        <li><strong>样本准入（不看模型成绩筛选）</strong>：19 个开发任务中，D1_L 与 E1_S 在接管起点即存在原始车框重叠，按统一质量门禁禁止启动；其余 17 景构成主榜 <code>permitted</code>。其中 7 个 paired 场景构成 <code>core</code> 子榜。</li>
-        <li><strong>成本口径</strong>：云端 LLM 按 <code>cost = (prompt − cached) × 输入单价 + cached × 缓存单价 + completion × 输出单价</code> 从实际 token 用量精确复算（USD）。本地模型与规则基线 API 费用记为 $0，其算力/电费不含在 API 横轴内。</li>
-        <li><strong>可追溯性</strong>：每个 LLM 条目在仓库 <code>outputs/</code> 中公开全部原始提示文本、模型原始响应、Token usage、延迟与响应 SHA-256。</li>
-        <li><strong>数据来源与许可</strong>：场景源自 SWIFTraj 沪蓉交叉口（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a>，上游代码 <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>）。衍生局部矢量化任务切片按 CC BY 4.0 署名共享，未包含航拍影像。</li>
-      </ul>
+    <div class="matrix-scroll">
+      <div id="scenarioMatrix" class="scenario-matrix"></div>
     </div>
   </section>
 
-  <footer class="footer">
-    Tactics-Drive-Bench · 代码 MIT License · 衍生场景数据 CC BY 4.0 · 本榜单为公开开发基准，论文正式测试结果以学位论文正文为准。
-  </footer>
+  <!-- SECTION 4: LOCAL JSON PREVIEW IMPORTER -->
+  <section class="panel import-panel" id="import-card">
+    <div class="import-flex">
+      <div class="import-intro">
+        <div class="panel-eyebrow">SANDBOX PREVIEW</div>
+        <h3>导入本地 JSON 预览打榜</h3>
+        <p>拖入评测脚本产出的 <code>submission.json</code> 或 <code>episodes.jsonl</code>，仅在当前浏览器渲染预览对比，不上传服务器。正式上榜请提交 PR 至 <code>results/&lt;run_id&gt;/</code>。</p>
+      </div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传或拖入 JSON 文件">
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="dz-text">
+          <strong>点击选择文件或拖拽至此</strong>
+          <span>支持多选 · <code>.json</code> / <code>.jsonl</code></span>
+        </div>
+        <input type="file" id="fileInput" accept=".json,.jsonl,application/json" multiple hidden>
+      </div>
+    </div>
+    <div id="importStatus" class="import-status hidden">
+      <span id="importMsg"></span>
+      <button type="button" class="ghost-btn ghost-btn-sm" id="clearLocalBtn">清除本地预览</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: METHODOLOGY & PROVENANCE -->
+  <section id="methodology" class="method-grid">
+    <article class="panel method-card">
+      <div class="panel-eyebrow">SCORING DEFINITION</div>
+      <h3>CLS* 综合得分与权重</h3>
+      <p class="method-lead">每个场景独立清零后再求算术平均。只要第 1–200 执行步内发生任一次车身矩形接触（<code>Col</code>）或越出 3.5 m 参考走廊（<code>Off</code>），整景 <strong>CLS* = 0</strong>：</p>
+
+      <div class="equation-box" aria-label="CLS star formula">
+        <span class="eq-lhs">CLS* = 100 · (1 − Col)(1 − Off) · [</span>
+        <span class="eq-rhs">
+          <span class="eq-term"><span class="eq-w eq-w-prog">0.45</span>·clip(Δs / max(Δs<sub>log</sub>, 2m))</span>
+          + <span class="eq-term"><span class="eq-w eq-w-gap">0.35</span>·clip(c<sub>min</sub> / 1.5m)</span>
+          + <span class="eq-term"><span class="eq-w eq-w-comf">0.20</span>·clip(1 − j̄ / 4.1)</span> ]
+        </span>
+      </div>
+
+      <div class="weight-bar" aria-label="指标权重分布：推进45%、安全净距35%、舒适度20%">
+        <div class="wb-seg wb-prog" style="width:45%"><span>推进 Δs · 45%</span></div>
+        <div class="wb-seg wb-gap" style="width:35%"><span>净距 c<sub>min</sub> · 35%</span></div>
+        <div class="wb-seg wb-comf" style="width:20%"><span>舒适 · 20%</span></div>
+      </div>
+
+      <ul class="method-list">
+        <li><strong>共享跟踪器</strong>：<code>C2KinematicSmoothTracker</code>（曲率 ≤ 0.23 m⁻¹，纵向加/减速 ≤ 3.0 m/s²，横向 ≤ 4.5 m/s²，合力 ≤ 6.0 m/s²），每 0.5 s 取规划前 5 个 10 Hz 点滚动执行。</li>
+        <li><strong>任务完成</strong>：依次正向穿过指定进口与目标出口断面（航向误差 ≤ 45°、推进 &gt; 0.15 m、越过法向 ≥ 1 m），单独列示，不直接并入 CLS*。</li>
+        <li><strong>非反应式回放</strong>：背景车辆按实测日志回放，不响应自车动作；邻车观测执行与 v0.2.1 一致的因果滤波（50 m 内最近 16 辆）。</li>
+      </ul>
+    </article>
+
+    <article class="panel method-card">
+      <div class="panel-eyebrow">ADMISSION &amp; PROVENANCE</div>
+      <h3>准入分层、成本对账与数据许可</h3>
+
+      <div class="funnel">
+        <div class="funnel-step">
+          <div class="funnel-num">19</div>
+          <div class="funnel-info"><strong>Hurong-19 全集</strong><span>20 s 交叉口切片</span></div>
+        </div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step funnel-step-active">
+          <div class="funnel-num">17</div>
+          <div class="funnel-info"><strong>permitted 主榜</strong><span>剔除 <code>D1_L</code> / <code>E1_S</code></span></div>
+        </div>
+        <div class="funnel-arrow">→</div>
+        <div class="funnel-step funnel-step-core">
+          <div class="funnel-num">7</div>
+          <div class="funnel-info"><strong>core 子榜</strong><span>双几何零接触</span></div>
+        </div>
+      </div>
+
+      <ul class="method-list">
+        <li><strong>双口径成本核验</strong>：主口径按 <code>(prompt − cached)·P<sub>in</sub> + cached·P<sub>cache</sub> + completion·P<sub>out</sub></code> 从 token usage 统一复算；同时公开逐请求响应 ID 与本地 Magpie 网关用量 1:1 匹配的实计回执（<code>cost_receipt.json</code>）。</li>
+        <li><strong>原始回执可审计</strong>：每个云端 LLM 条目均在 <code>outputs/&lt;run_id&gt;/calls.jsonl.gz</code> 公开 prompt 原文、原始响应、延迟与 SHA-256。</li>
+        <li><strong>数据来源与许可</strong>：衍生自 <strong>SWIFTraj Hurong Intersections</strong>（Zenodo DOI <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">10.5281/zenodo.18616239</a> · <a href="https://github.com/XinkaiJi/SWIFTraj-Digital-Twin" target="_blank" rel="noopener">SWIFTraj-Digital-Twin</a>），局部矢量化切片按 <strong>CC BY 4.0</strong> 署名共享，不含任何航拍原图或视频。</li>
+      </ul>
+    </article>
+  </section>
+
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>Tactics-Drive-Bench</strong>
+      <span>Pure-trajectory closed-loop intersection benchmark · track <code>hurong-20s-v0.2.1</code></span>
+    </div>
+    <div class="footer-links">
+      <span class="foot-badge">Code: MIT</span>
+      <span class="foot-badge">Data: CC BY 4.0</span>
+      <a href="https://github.com/xiaoan17/Tactics-Drive-Bench" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.18616239" target="_blank" rel="noopener">SWIFTraj DOI</a>
+    </div>
+  </div>
+</footer>
+
+<div id="matrixTooltip" class="tooltip hidden" role="status"></div>
 
 <script src="data/leaderboard.js"></script>
 <script src="app.js"></script>
