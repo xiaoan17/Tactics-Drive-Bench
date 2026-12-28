@@ -7,14 +7,14 @@
   const PALETTE = {
     DeepSeek: "#2563eb",
     MiniMax: "#d97706",
-    Kimi: "#c02677",
-    Step: "#0d9488",
+    Kimi: "#9333ea",
+    Step: "#059669",
     TextDrive: "#ea580c",
     RiskPlan: "#0284c7",
     GameFormer: "#6d28d9",
-    RuleBaseline: "#64748b",
-    Reference: "#64748b",
-    LocalPreview: "#7c3aed",
+    RuleBaseline: "#6b7280",
+    Reference: "#9ca3af",
+    LocalPreview: "#4f46e5",
     default: "#4f46e5",
   };
 
@@ -491,8 +491,10 @@
     const comp = rows.filter((e) => e.model.kind !== "human_log");
     const rankMap = new Map([...comp].sort((a, b) => (cohortMetrics(b).cls || 0) - (cohortMetrics(a).cls || 0)).map((e, i) => [e.run_id, i + 1]));
     const maxCls = Math.max(10, ...rows.map((e) => cohortMetrics(e).cls || 0));
-    const max3s = Math.max(30, ...rows.map((e) => cohortMetrics(e).windows_3s_cls || 0));
-    const maxDs = Math.max(100, ...rows.map((e) => cohortMetrics(e).ds || 0));
+    const minCol = Math.min(...comp.map((e) => cohortMetrics(e).collision_rate ?? 1));
+    const minOff = Math.min(...comp.map((e) => cohortMetrics(e).off_corridor_rate ?? 1));
+    const maxComp = Math.max(...comp.map((e) => cohortMetrics(e).completed_rate ?? 0));
+    const minJerk = Math.min(...comp.map((e) => cohortMetrics(e).jerk ?? 999));
 
     document.querySelectorAll("#lbTable thead th").forEach((th) => {
       const k = th.getAttribute("data-key");
@@ -512,13 +514,17 @@
         body.appendChild(dtr); divDone = true;
       }
       const rank = rankMap.get(e.run_id);
-      const rankHtml = isRef ? `<span class="rank-badge rank-ref">REF</span>` : `<span class="rank-badge${rank <= 3 ? " rank-" + rank : ""}">${rank}</span>`;
+      const rankHtml = isRef
+        ? `<span class="rank-num rank-ref">REF</span>`
+        : `<span class="rank-num${rank <= 3 ? " rank-top" : ""}">${rank}</span>`;
       const expKey = (e.local ? "local:" : "") + e.run_id;
       const isExp = state.expanded.has(expKey), isP = state.lastFrontierIds.has(expKey), col = colorFor(e);
 
-      const effort = e.config.reasoning_effort ? `<span class="chip chip-effort">${esc(e.config.reasoning_effort)}</span>` : (e.model.kind === "local_llm" ? `<span class="chip chip-kind">local</span>` : "");
-      const pChip = isP ? `<span class="chip chip-pareto">★ Pareto</span>` : "";
-      const lChip = e.local ? `<span class="chip chip-local">预览</span>` : "";
+      const effort = e.config.reasoning_effort
+        ? `<span class="tag-quiet">${esc(e.config.reasoning_effort)}</span>`
+        : (e.model.kind === "local_llm" ? `<span class="tag-quiet">local</span>` : "");
+      const pChip = isP ? `<span class="tag-pareto">Pareto</span>` : "";
+      const lChip = e.local ? `<span class="tag-local">预览</span>` : "";
 
       let costHtml = `<span class="mv-muted">—</span>`;
       if (!isRef) {
@@ -526,25 +532,30 @@
           const gw = state.cohort === "permitted" && e.cost.gateway_recorded_usd != null ? `<span class="cost-sub">实计 $${num(e.cost.gateway_recorded_usd, 3)}</span>` : "";
           costHtml = `<span class="cost-cell"><span class="mv">$${num(pointCost(e), 3)}</span>${gw}</span>`;
         } else {
-          costHtml = `<span class="cost-cell"><span class="mv">$0</span><span class="cost-sub">本地</span></span>`;
+          costHtml = `<span class="cost-cell"><span class="mv-muted">$0</span><span class="cost-sub">本地</span></span>`;
         }
       }
       const latHtml = e.latency && e.latency.median_s != null ? `<span class="mv">${num(e.latency.median_s, 2)} s</span>` : `<span class="mv-muted">—</span>`;
-      const verHtml = e.local ? `<span class="verify-local">未核验</span>` : `<span class="verify-ok" title="已通过轨迹重放校验">✓</span>`;
+      const verHtml = e.local ? `<span class="verify-local">未验</span>` : `<span class="verify-ok" title="已通过轨迹重放校验">✓</span>`;
+
+      const colCls = !isRef && m.collision_rate === minCol ? "mv-best" : (m.collision_rate >= 0.85 ? "mv-high-err" : "mv");
+      const offCls = !isRef && m.off_corridor_rate === minOff ? "mv-best" : (m.off_corridor_rate >= 0.8 ? "mv-high-err" : "mv");
+      const cmpCls = !isRef && m.completed_rate === maxComp ? "mv-strong" : "mv";
+      const jrkCls = !isRef && m.jerk === minJerk ? "mv-best" : "mv";
 
       const tr = document.createElement("tr");
       tr.className = "data-row" + (isRef ? " ref-row" : "") + (isExp ? " is-expanded" : "");
       tr.setAttribute("data-run", e.run_id);
       tr.innerHTML =
         `<td class="td-rank">${rankHtml}</td>` +
-        `<td><div class="model-wrap"><span class="model-dot" style="background:${isRef ? "#94a3b8" : col}"></span><div class="model-line"><span class="model-name">${esc(e.model.name)}</span>${effort}${pChip}${lChip}<span class="expand-caret">▸</span></div></div></td>` +
-        `<td class="td-num"><span class="metric-cell"><span class="mv mv-hero">${num(m.cls, 2)}</span><span class="bar"><i style="width:${Math.max(m.cls > 0 ? 5 : 0, Math.min(100, (m.cls || 0) / maxCls * 100)).toFixed(1)}%;background:${col}"></i></span></span></td>` +
-        `<td class="td-num"><span class="metric-cell"><span class="mv">${num(m.windows_3s_cls, 2)}</span><span class="bar"><i style="width:${Math.max(4, Math.min(100, (m.windows_3s_cls || 0) / max3s * 100)).toFixed(1)}%;background:${isRef ? "#94a3b8" : "#2563eb"}"></i></span></span></td>` +
-        `<td class="td-num"><span class="rate-pill ${rateCls(m.collision_rate)}">${num(m.collision_rate * 100, 1)}%</span></td>` +
-        `<td class="td-num"><span class="rate-pill ${rateCls(m.off_corridor_rate)}">${num(m.off_corridor_rate * 100, 1)}%</span></td>` +
-        `<td class="td-num"><span class="mv">${num(m.completed_rate * 100, 1)}%</span></td>` +
-        `<td class="td-num"><span class="metric-cell"><span class="mv">${num(m.ds, 1)}</span><span class="bar"><i style="width:${Math.max(4, Math.min(100, (m.ds || 0) / maxDs * 100)).toFixed(1)}%;background:#64748b"></i></span></span></td>` +
-        `<td class="td-num"><span class="mv">${num(m.jerk, 2)}</span></td>` +
+        `<td><div class="model-wrap"><span class="model-dot" style="background:${isRef ? "#9ca3af" : col}"></span><div class="model-line"><span class="model-name">${esc(e.model.name)}</span>${effort}${pChip}${lChip}</div></div></td>` +
+        `<td class="td-num"><span class="cls-cell"><span class="mv-hero">${num(m.cls, 2)}</span><span class="bar${isRef ? " bar-ref" : ""}"><i style="width:${Math.max(m.cls > 0 ? 6 : 0, Math.min(100, (m.cls || 0) / maxCls * 100)).toFixed(1)}%"></i></span></span></td>` +
+        `<td class="td-num"><span class="mv${!isRef && rank === 1 ? " mv-strong" : ""}">${num(m.windows_3s_cls, 2)}</span></td>` +
+        `<td class="td-num"><span class="${colCls}">${num(m.collision_rate * 100, 1)}%</span></td>` +
+        `<td class="td-num"><span class="${offCls}">${num(m.off_corridor_rate * 100, 1)}%</span></td>` +
+        `<td class="td-num"><span class="${cmpCls}">${num(m.completed_rate * 100, 1)}%</span></td>` +
+        `<td class="td-num"><span class="mv">${num(m.ds, 1)}</span></td>` +
+        `<td class="td-num"><span class="${jrkCls}">${num(m.jerk, 2)}</span></td>` +
         `<td class="td-num">${costHtml}</td>` +
         `<td class="td-num">${latHtml}</td>` +
         `<td class="td-verify">${verHtml}</td>`;
@@ -638,8 +649,8 @@
         else if (ep.off) { cls = "is-off"; txt = "越"; }
         else {
           const t = Math.max(0.28, Math.min(1, Number(ep.cls || 0) / 80));
-          const bg = isDark ? `rgba(20,184,166,${(0.32 + t * 0.6).toFixed(2)})` : `rgba(13,148,136,${(0.25 + t * 0.72).toFixed(2)})`;
-          st = `style="background:${bg};color:${t > 0.48 || isDark ? "#fff" : "#042f2e"};border-color:rgba(13,148,136,.55)"`;
+          const bg = isDark ? `rgba(16,185,129,${(0.3 + t * 0.56).toFixed(2)})` : `rgba(5,150,105,${(0.22 + t * 0.68).toFixed(2)})`;
+          st = `style="background:${bg};color:${t > 0.45 || isDark ? "#fff" : "#064e3b"};border-color:rgba(5,150,105,.45)"`;
         }
         const dot = ep.completed ? `<span class="mx-comp-dot"></span>` : "";
         const payload = esc(JSON.stringify({ s: displayShort(e), sc, col, cls: ep.cls, hit: ep.col, off: ep.off, ds: ep.ds, j: ep.jerk, done: ep.completed, ds_: ep.completed_s, run: e.run_id, local: !!e.local }));
