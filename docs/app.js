@@ -328,9 +328,15 @@
       const r = isF ? 10 : 8;
       const title = p.shortLabel;
       const sub = `${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}`;
-      const pwPill = Math.max(estW(title, 12.5) + 28, estW(sub, 10.8) + 28);
+      const pwPill = Math.max(estW(title, 12.5) + 38, estW(sub, 10.8) + 38);
       const phPill = 42;
-      const cands = [[20, -phPill - 8], [20, -phPill / 2], [-pwPill - 20, -phPill - 8], [20, 14], [-pwPill - 20, -phPill / 2], [-pwPill - 20, 14], [-pwPill / 2, -phPill - 20], [-pwPill / 2, 20]];
+      const cands = [
+        [20, -phPill - 8], [20, -phPill / 2], [-pwPill - 20, -phPill - 8], [20, 14],
+        [-pwPill - 20, -phPill / 2], [-pwPill - 20, 14], [-pwPill / 2, -phPill - 20], [-pwPill / 2, 20],
+        [20, -phPill - 58], [20, -phPill - 108], [pwPill * 0.65, -phPill - 8], [pwPill + 36, -phPill / 2],
+        [20, phPill + 26], [pwPill + 36, 14], [-pwPill - 20, -phPill - 58], [20, -phPill - 158],
+        [pwPill + 36, -phPill - 8], [pwPill + 36, -phPill - 58], [pwPill * 1.1, 14], [20, -phPill - 208],
+      ];
       let best = null, bestS = Infinity;
       for (let i = 0; i < cands.length; i++) {
         const bx = Math.max(ml + 6, Math.min(ml + pw - pwPill - 6, cx + cands[i][0]));

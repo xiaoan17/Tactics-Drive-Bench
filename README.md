@@ -24,11 +24,13 @@
 <!-- AUTO:LEADERBOARD:START -->
 | Rank | Model / Configuration | Type | CLS* ↑ | 3s CLS* ↑ | Col. ↓ | Off. ↓ | Completion ↑ | Δs (m) | Jerk ↓ | API Cost ($) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | TextDrive (v0.2.1) | Local LLM | 18.99 | 43.94 | 70.6% | 47.1% | 35.3% | 89.7 | 0.95 | 0 (local) |
-| 2 | Step 5 (low) | Cloud LLM | 5.50 | 35.10 | 88.2% | 29.4% | 41.2% | 83.2 | 2.55 | 1.876 |
-| 3 | Kimi K3.1 Pro (low) | Cloud LLM | 3.88 | 34.20 | 88.2% | 52.9% | 52.9% | 93.0 | 2.61 | 9.227 |
-| 4 | DeepSeek (none) | Cloud LLM | 0.00 | 15.47 | 76.5% | 82.4% | 41.2% | 85.0 | 5.48 | 0.213 |
-| 5 | 匀速外推 CV (C2 跟踪) | Rule | 0.00 | 15.33 | 64.7% | 100.0% | 17.6% | 88.4 | 0.19 | 0 (local) |
+| 1 | GPT-6.3 Astra (high) | Cloud LLM | 34.32 | 72.53 | 52.9% | 5.9% | 94.1% | 153.8 | 0.88 | 28.672 |
+| 2 | TextDrive (v0.2.1) | Local LLM | 18.99 | 43.94 | 70.6% | 47.1% | 35.3% | 89.7 | 0.95 | 0 (local) |
+| 3 | Step 5 (low) | Cloud LLM | 5.50 | 35.10 | 88.2% | 29.4% | 41.2% | 83.2 | 2.55 | 1.876 |
+| 4 | Kimi K3.1 Pro (low) | Cloud LLM | 3.88 | 34.20 | 88.2% | 52.9% | 52.9% | 93.0 | 2.61 | 9.227 |
+| 5 | DeepSeek (none) | Cloud LLM | 0.00 | 15.47 | 76.5% | 82.4% | 41.2% | 85.0 | 5.48 | 0.213 |
+| 6 | Kimi K3.2 Flash (low) | Cloud LLM | 0.00 | 22.07 | 82.4% | 41.2% | 29.4% | 65.1 | 3.82 | 0.517 |
+| 7 | 匀速外推 CV (C2 跟踪) | Rule | 0.00 | 15.33 | 64.7% | 100.0% | 17.6% | 88.4 | 0.19 | 0 (local) |
 | ref | Human Log Reference (non-competing) | Log | 11.79 | 50.60 | 58.8% | 47.1% | 100.0% | 144.3 | 51.29 | — |
 <!-- AUTO:LEADERBOARD:END -->
 
@@ -40,8 +42,10 @@
 | Model (short label) | API Model Route | Effort | Formula Cost (17 scenes, USD) | Gateway-Recorded Cost (USD) | Cost / 1k episodes ($) | Median Latency (s) | CLS* | 3s CLS* | Pareto |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | DeepSeek (none) | `deepseek/deepseek-flash` | none | $0.2129 | $0.4258 | $12.52 | 0.63 | 0.00 | 15.47 | ★ |
+| Kimi K3.2 Flash (low) | `kimi-code-cn/k3.2-flash` | low | $0.5170 | $0.5170 | $30.41 | 1.71 | 0.00 | 22.07 |  |
 | Step 5 (low) | `stepfun-cn/step-5` | low | $1.8763 | $1.8763 | $110.37 | 2.66 | 5.50 | 35.10 | ★ |
 | Kimi K3.1 Pro (low) | `volcengine/kimi-k3-1-pro-261024` | low | $9.2265 | $7.0033 | $542.74 | 13.12 | 3.88 | 34.20 |  |
+| GPT-6.3 Astra (high) | `nmfuture/gpt-6.3-astra` | high | $28.6716 | $28.6716 | $1686.56 | 12.54 | 34.32 | 72.53 | ★ |
 <!-- AUTO:PARETO:END -->
 
 ## 3. 零依赖快速开始（Python ≥ 3.9 标准库）

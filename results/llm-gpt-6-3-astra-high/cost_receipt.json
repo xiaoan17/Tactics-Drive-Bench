@@ -1,0 +1,6128 @@
+{
+  "source": "local magpie usage CSV matched by response_id",
+  "matched_requests": 680,
+  "total_requests": 680,
+  "gateway_cost_usd": 28.671554,
+  "items": [
+    {
+      "seq": 0,
+      "scene": "C3_L",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0ada77ae19dcb2b9016b31fe2478a087d089734293ee6aaa8b",
+      "magpie_request_id": "5bede2a2-9b73-4029-a7c1-6707fd1b9bef",
+      "magpie_cost_usd": 0.006032,
+      "status": "200"
+    },
+    {
+      "seq": 1,
+      "scene": "C3_L",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0b5c14783c10f67f016b31fe2c654c87d0a9170fe7d8587260",
+      "magpie_request_id": "f0bbd55e-bc54-4b48-b18f-ab0a0ba74201",
+      "magpie_cost_usd": 0.014584,
+      "status": "200"
+    },
+    {
+      "seq": 2,
+      "scene": "C3_L",
+      "t": 10,
+      "response_id": "chatcmpl-resp_02a6720ec0da5dbc016b31fe3b83a887d0a9c8d88267d7bea6",
+      "magpie_request_id": "1d28be0d-4920-464e-9d19-854b648ad30a",
+      "magpie_cost_usd": 0.014984,
+      "status": "200"
+    },
+    {
+      "seq": 3,
+      "scene": "C3_L",
+      "t": 15,
+      "response_id": "chatcmpl-resp_00e52303e9fbbc5a016b31fe42fa2487d096fa5c0a6826d80a",
+      "magpie_request_id": "025deda3-8bf4-4680-8825-258cf6e03132",
+      "magpie_cost_usd": 0.033792,
+      "status": "200"
+    },
+    {
+      "seq": 4,
+      "scene": "C3_L",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0a48dd8bc14660e9016b31fe58fa0087d28445fa73b0695a23",
+      "magpie_request_id": "e165e19f-5860-4944-9bfd-b8b7084362c9",
+      "magpie_cost_usd": 0.04196,
+      "status": "200"
+    },
+    {
+      "seq": 5,
+      "scene": "C3_L",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0436b29f2dec549c016b31fe7930e887d28b1ca47e1c0ea070",
+      "magpie_request_id": "51a0a9e5-c44d-4518-a15a-5be0c2fc866d",
+      "magpie_cost_usd": 0.05752,
+      "status": "200"
+    },
+    {
+      "seq": 6,
+      "scene": "C3_L",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0de7d90699c6fd62016b31fea506d087d08f9ba45b3651352b",
+      "magpie_request_id": "cd8f1f5b-a28d-4672-9f46-ba97dae36ea7",
+      "magpie_cost_usd": 0.05276,
+      "status": "200"
+    },
+    {
+      "seq": 7,
+      "scene": "C3_L",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0dc673e792b040cf016b31fecfbecc87d092fb1a712323591d",
+      "magpie_request_id": "7612576a-e43b-4b76-99e3-4b36a44e39e9",
+      "magpie_cost_usd": 0.0352,
+      "status": "200"
+    },
+    {
+      "seq": 8,
+      "scene": "C3_L",
+      "t": 40,
+      "response_id": "chatcmpl-resp_09f05a24f2991c11016b31fee6602887d0a5a7fafee807bbeb",
+      "magpie_request_id": "3c07e8f7-84e5-4c11-9a48-1606c1510a47",
+      "magpie_cost_usd": 0.04264,
+      "status": "200"
+    },
+    {
+      "seq": 9,
+      "scene": "C3_L",
+      "t": 45,
+      "response_id": "chatcmpl-resp_02aa6d400dc1c4b0016b31ff020aac87d0a0fc6bf87d06e259",
+      "magpie_request_id": "ccb76402-222c-46b7-b467-a0efcc2c3d3e",
+      "magpie_cost_usd": 0.02796,
+      "status": "200"
+    },
+    {
+      "seq": 10,
+      "scene": "C3_L",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0562af42c9ebc9c1016b31ff12566487d0a871b71ead4389ef",
+      "magpie_request_id": "9ad69c96-1208-41cd-a835-a6fa61070a35",
+      "magpie_cost_usd": 0.02412,
+      "status": "200"
+    },
+    {
+      "seq": 11,
+      "scene": "C3_L",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0c4a95bac531cfff016b31ff2111a887d0835f0f4e393e2d18",
+      "magpie_request_id": "52ea6cd1-4b43-4dae-aeed-bf8f61438b44",
+      "magpie_cost_usd": 0.02444,
+      "status": "200"
+    },
+    {
+      "seq": 12,
+      "scene": "C3_L",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0ee50abe215b5c5b016b31ff306be887d0acd8b4bfcd91028e",
+      "magpie_request_id": "a20209a5-5e93-4b68-9e35-eb17ff9b4b72",
+      "magpie_cost_usd": 0.02076,
+      "status": "200"
+    },
+    {
+      "seq": 13,
+      "scene": "C3_L",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0320529027c4a5b3016b31ff3bc89c87d0ab634ce481341ebb",
+      "magpie_request_id": "38c1484b-9d80-468c-8b93-9f99443a164c",
+      "magpie_cost_usd": 0.02372,
+      "status": "200"
+    },
+    {
+      "seq": 14,
+      "scene": "C3_L",
+      "t": 70,
+      "response_id": "chatcmpl-resp_038b6454805c6939016b31ff480c4087d08fc919f1689307c1",
+      "magpie_request_id": "f7e7d8c9-a188-4c21-87e3-70c4bc08fc73",
+      "magpie_cost_usd": 0.021832,
+      "status": "200"
+    },
+    {
+      "seq": 15,
+      "scene": "C3_L",
+      "t": 75,
+      "response_id": "chatcmpl-resp_034546dac96eef7a016b31ff55211c87d0ab18f1118742903e",
+      "magpie_request_id": "2ef76bc6-045c-444f-9bc1-058661734115",
+      "magpie_cost_usd": 0.021328,
+      "status": "200"
+    },
+    {
+      "seq": 16,
+      "scene": "C3_L",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0524643b168e6698016b31ff5f73ec87d0932aa5fd3eeff8dd",
+      "magpie_request_id": "3d7c3e50-bdb2-4b20-9dc6-d9d8affd4b5c",
+      "magpie_cost_usd": 0.02188,
+      "status": "200"
+    },
+    {
+      "seq": 17,
+      "scene": "C3_L",
+      "t": 85,
+      "response_id": "chatcmpl-resp_039ec23f1ee384b2016b31ff70c2f887d0980485c96d298382",
+      "magpie_request_id": "6888f758-5353-43c6-b508-2fdf0388cb9f",
+      "magpie_cost_usd": 0.0214,
+      "status": "200"
+    },
+    {
+      "seq": 18,
+      "scene": "C3_L",
+      "t": 90,
+      "response_id": "chatcmpl-resp_016ec4103de6f1b0016b31ff7d200487d08e7448de73b3b286",
+      "magpie_request_id": "7152529b-1209-4278-86e5-40f1f0fc393e",
+      "magpie_cost_usd": 0.01932,
+      "status": "200"
+    },
+    {
+      "seq": 19,
+      "scene": "C3_L",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0d437d32934c1352016b31ff9bcba887d0b8e1a065ce49ced1",
+      "magpie_request_id": "92e3be3b-704a-4ff3-8b2a-940b50485e16",
+      "magpie_cost_usd": 0.02416,
+      "status": "200"
+    },
+    {
+      "seq": 20,
+      "scene": "C3_L",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0ea27341e1f76205016b31ffadd38087d095ce28cfd2ef519f",
+      "magpie_request_id": "5d7be70e-9550-49dd-98a5-bf60d7f7adcc",
+      "magpie_cost_usd": 0.02288,
+      "status": "200"
+    },
+    {
+      "seq": 21,
+      "scene": "C3_L",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0c4b94f92050ffea016b31ffbb84c487d095f701523d14f091",
+      "magpie_request_id": "5f765054-d5f4-489d-8b62-d6092d99d2b3",
+      "magpie_cost_usd": 0.02756,
+      "status": "200"
+    },
+    {
+      "seq": 22,
+      "scene": "C3_L",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0ac57476b889708b016b31ffce543087d0add68df3e491d320",
+      "magpie_request_id": "e1e5eb43-e23c-40d0-a946-2a3487e4df15",
+      "magpie_cost_usd": 0.01816,
+      "status": "200"
+    },
+    {
+      "seq": 23,
+      "scene": "C3_L",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0adb92c5cee0a1b4016b31ffd782c887d0be7323b0a14d8bb5",
+      "magpie_request_id": "47886ab7-3421-4174-a211-eea0df0d0180",
+      "magpie_cost_usd": 0.01764,
+      "status": "200"
+    },
+    {
+      "seq": 24,
+      "scene": "C3_L",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0ea74b7e7f50d800016b31ffdfc89487d0bdef787094f9a1c1",
+      "magpie_request_id": "2cdd2b8e-2062-489a-802b-592d87f71eb6",
+      "magpie_cost_usd": 0.016008,
+      "status": "200"
+    },
+    {
+      "seq": 25,
+      "scene": "C3_L",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0974ce3cdd34bbb2016b31ffe8186087d0849380c77a46099b",
+      "magpie_request_id": "94d90b09-66f3-4dee-a8e2-b49dfd74502e",
+      "magpie_cost_usd": 0.015088,
+      "status": "200"
+    },
+    {
+      "seq": 26,
+      "scene": "C3_L",
+      "t": 130,
+      "response_id": "chatcmpl-resp_006532893adc7410016b31ffefde1487d097721bd9cbd5411b",
+      "magpie_request_id": "1385f77b-8166-42fc-887d-3b96c651939d",
+      "magpie_cost_usd": 0.015088,
+      "status": "200"
+    },
+    {
+      "seq": 27,
+      "scene": "C3_L",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0d46fbb7410037cc016b31fff87b5887d0ad014ae2d6a1510b",
+      "magpie_request_id": "61924b65-1c34-4eaa-9649-e4bf9e4a1293",
+      "magpie_cost_usd": 0.014568,
+      "status": "200"
+    },
+    {
+      "seq": 28,
+      "scene": "C3_L",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0bd746691f5f3c47016b32000c6c4887d08992087fa0ef78d0",
+      "magpie_request_id": "663bca5e-46a5-4439-add5-402b9dbf3292",
+      "magpie_cost_usd": 0.014848,
+      "status": "200"
+    },
+    {
+      "seq": 29,
+      "scene": "C3_L",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0d0c420efff13638016b320016a39c87d0a7c3233479998ea9",
+      "magpie_request_id": "84d56030-ed4b-4ebc-8690-5f80c041d78e",
+      "magpie_cost_usd": 0.014312,
+      "status": "200"
+    },
+    {
+      "seq": 30,
+      "scene": "C3_L",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0bd89819437b3b33016b32001d9ee487d0a2bbe6173161ecfa",
+      "magpie_request_id": "d39d9f6f-8c4b-4647-b793-2e93eac16abe",
+      "magpie_cost_usd": 0.015312,
+      "status": "200"
+    },
+    {
+      "seq": 31,
+      "scene": "C3_L",
+      "t": 155,
+      "response_id": "chatcmpl-resp_07a8baed0dda1dea016b320027c82887d0b72c4e9a203e9f96",
+      "magpie_request_id": "cd0694f3-8d5c-470e-aab4-f9a712660e6f",
+      "magpie_cost_usd": 0.014392,
+      "status": "200"
+    },
+    {
+      "seq": 32,
+      "scene": "C3_L",
+      "t": 160,
+      "response_id": "chatcmpl-resp_00e8560d54255eb5016b3200310b6887d0bb100eb137881887",
+      "magpie_request_id": "c4059240-5ffb-40f8-9fe0-bb4412389d61",
+      "magpie_cost_usd": 0.014712,
+      "status": "200"
+    },
+    {
+      "seq": 33,
+      "scene": "C3_L",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0853accf670de91b016b320039a45487d09887483ea67f0807",
+      "magpie_request_id": "aea941ea-c87c-4d65-9ee6-7a1bb537a1ec",
+      "magpie_cost_usd": 0.014472,
+      "status": "200"
+    },
+    {
+      "seq": 34,
+      "scene": "C3_L",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0a91c920495d284d016b32004257b887d08e46b63b2bb68b33",
+      "magpie_request_id": "d88f12df-7e4e-4b7b-9925-4b89a48c25d9",
+      "magpie_cost_usd": 0.066632,
+      "status": "200"
+    },
+    {
+      "seq": 35,
+      "scene": "C3_L",
+      "t": 175,
+      "response_id": "chatcmpl-resp_068a37f2744b03ef016b32007c144087d08935a770fd4cee20",
+      "magpie_request_id": "ad193541-df1f-4f33-a4e4-878e7f07bc45",
+      "magpie_cost_usd": 0.012992,
+      "status": "200"
+    },
+    {
+      "seq": 36,
+      "scene": "C3_L",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0f56aab50281ec64016b3200830f1087d08dd3522fc2f6cc3f",
+      "magpie_request_id": "535f63a2-e6b4-41c3-964a-417d77ac6d6c",
+      "magpie_cost_usd": 0.014712,
+      "status": "200"
+    },
+    {
+      "seq": 37,
+      "scene": "C3_L",
+      "t": 185,
+      "response_id": "chatcmpl-resp_07551c26ca8c509e016b3200989ea887d0a6df64aae06167c2",
+      "magpie_request_id": "4867d712-46bb-4472-829f-228c17545191",
+      "magpie_cost_usd": 0.014272,
+      "status": "200"
+    },
+    {
+      "seq": 38,
+      "scene": "C3_L",
+      "t": 190,
+      "response_id": "chatcmpl-resp_01e4f9258f1a6499016b3200a0384487d0bba3ab41f934721f",
+      "magpie_request_id": "9f86fbbf-163f-4aac-af82-807fa5fef328",
+      "magpie_cost_usd": 0.014312,
+      "status": "200"
+    },
+    {
+      "seq": 39,
+      "scene": "C3_L",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0bf5b9887e5f4ae1016b3200a8668c87d083a492fe9445a1b9",
+      "magpie_request_id": "69aaca9f-33ab-4c23-81a2-adef349a665d",
+      "magpie_cost_usd": 0.014872,
+      "status": "200"
+    },
+    {
+      "seq": 40,
+      "scene": "C3_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0565bed72d018fe5016b31fe2487f087d0b41703b4b5102600",
+      "magpie_request_id": "a090e5c1-85c8-46db-b8c4-57a8ae6636de",
+      "magpie_cost_usd": 0.10476,
+      "status": "200"
+    },
+    {
+      "seq": 41,
+      "scene": "C3_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_04bef45020deff69016b31fe5539f887d090830e129dd95925",
+      "magpie_request_id": "caea7051-8a4a-4863-8f26-c051e253e26d",
+      "magpie_cost_usd": 0.017096,
+      "status": "200"
+    },
+    {
+      "seq": 42,
+      "scene": "C3_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_075940a7aa1668bf016b31fe5cdfc887d0b6ce9c950e3685ce",
+      "magpie_request_id": "03019231-acf0-4c9c-a604-4a55bcb175d7",
+      "magpie_cost_usd": 0.016176,
+      "status": "200"
+    },
+    {
+      "seq": 43,
+      "scene": "C3_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0b3d6886b5704878016b31fe87918087d08458858d12a16676",
+      "magpie_request_id": "7ddda1de-f300-4d99-b1a6-780511df8d77",
+      "magpie_cost_usd": 0.018096,
+      "status": "200"
+    },
+    {
+      "seq": 44,
+      "scene": "C3_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_027b283f350ad81c016b31fe8ef1fc87d0809e9137c4086981",
+      "magpie_request_id": "c7539967-dd89-460e-ba16-b70b61aa0ad9",
+      "magpie_cost_usd": 0.020656,
+      "status": "200"
+    },
+    {
+      "seq": 45,
+      "scene": "C3_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_02e693a4c108d347016b31fe98b31887d0937d2c69fe8747ed",
+      "magpie_request_id": "977e8b17-843a-4f00-a982-bfec48951c29",
+      "magpie_cost_usd": 0.023776,
+      "status": "200"
+    },
+    {
+      "seq": 46,
+      "scene": "C3_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_08f72a1938a31360016b31fea5f53087d097e1709d168c4061",
+      "magpie_request_id": "3822ecf4-b6b1-4150-a350-b1ec1a1f98d4",
+      "magpie_cost_usd": 0.174936,
+      "status": "200"
+    },
+    {
+      "seq": 47,
+      "scene": "C3_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_02e10fcd3a731b14016b31ff0758d487d0b1fe6d95a6991d2e",
+      "magpie_request_id": "869962c7-1719-4e3c-9256-fe6c088345b9",
+      "magpie_cost_usd": 0.025216,
+      "status": "200"
+    },
+    {
+      "seq": 48,
+      "scene": "C3_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0b16aef65073c824016b31ff16911487d0b55ddd4367d252ee",
+      "magpie_request_id": "9f39cc5b-4e0a-4e9c-9a5d-fa9cf2c36687",
+      "magpie_cost_usd": 0.158416,
+      "status": "200"
+    },
+    {
+      "seq": 49,
+      "scene": "C3_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0f03935483cdea6f016b31ff6559d887d09ea7f79a5302d024",
+      "magpie_request_id": "54968fff-014e-41fd-a010-0f98a6b2ee92",
+      "magpie_cost_usd": 0.13052,
+      "status": "200"
+    },
+    {
+      "seq": 50,
+      "scene": "C3_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_042c71a79451e95d016b31ffa620c087d0bb7f556fe0210fd6",
+      "magpie_request_id": "10fbbef2-7b9f-464a-bd61-f2aeabc6de51",
+      "magpie_cost_usd": 0.02284,
+      "status": "200"
+    },
+    {
+      "seq": 51,
+      "scene": "C3_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0632f9c44cde1e4b016b31ffb4ecd087d09280eb67a808b66f",
+      "magpie_request_id": "2149d1c1-65b8-4f08-aeea-331f045c598f",
+      "magpie_cost_usd": 0.02132,
+      "status": "200"
+    },
+    {
+      "seq": 52,
+      "scene": "C3_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0ea82865c0a5289a016b31ffbf868887d0a5c948fc2ce49139",
+      "magpie_request_id": "ab18cebd-2c93-42ef-bd2e-a93b229e548e",
+      "magpie_cost_usd": 0.01976,
+      "status": "200"
+    },
+    {
+      "seq": 53,
+      "scene": "C3_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_081a5aefffda4812016b31ffd0615087d0b24fa0f65b75d350",
+      "magpie_request_id": "3408acbf-b78c-43d4-99e2-f8fc0cd68bcc",
+      "magpie_cost_usd": 0.174936,
+      "status": "200"
+    },
+    {
+      "seq": 54,
+      "scene": "C3_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0d0688369116c919016b320025e3f487d0a13eed6ce8dfe62e",
+      "magpie_request_id": "1ec8f73e-2e78-46bc-9fca-7e92737bf60c",
+      "magpie_cost_usd": 0.174936,
+      "status": "200"
+    },
+    {
+      "seq": 55,
+      "scene": "C3_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_095d6a46d3da0f0b016b32007ed07087d094f4c2a41dc7bf9c",
+      "magpie_request_id": "0ecf83eb-1a29-4b2a-9e7f-1da0c84d8d29",
+      "magpie_cost_usd": 0.023656,
+      "status": "200"
+    },
+    {
+      "seq": 56,
+      "scene": "C3_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_09dcb1df5285dc29016b32008e05c087d0883c5a5707c0cf9e",
+      "magpie_request_id": "88b4a4b2-503b-4420-902e-1821534887ca",
+      "magpie_cost_usd": 0.023976,
+      "status": "200"
+    },
+    {
+      "seq": 57,
+      "scene": "C3_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0a72c3de0e25b190016b3200a0459087d0956fb118919c2434",
+      "magpie_request_id": "2b7be7ef-aff4-40b7-b44d-658c3131fa8d",
+      "magpie_cost_usd": 0.019176,
+      "status": "200"
+    },
+    {
+      "seq": 58,
+      "scene": "C3_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0897e54c27cab93d016b3200aead2487d08beb1e723f4f63a7",
+      "magpie_request_id": "3d5c8858-4faa-4dee-a8f5-fc95e4e17651",
+      "magpie_cost_usd": 0.147256,
+      "status": "200"
+    },
+    {
+      "seq": 59,
+      "scene": "C3_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_08aec9e34592f5ff016b3200f53d3c87d08bfcbda8d25e6d0f",
+      "magpie_request_id": "6289e745-9f70-41dd-8876-476cfd93434f",
+      "magpie_cost_usd": 0.14328,
+      "status": "200"
+    },
+    {
+      "seq": 60,
+      "scene": "C3_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_04f49d221079ef46016b32013ac3ec87d08bdd31de600f9ce7",
+      "magpie_request_id": "cd8a1ee4-4cda-41bf-9d30-28e13a1e89a9",
+      "magpie_cost_usd": 0.016048,
+      "status": "200"
+    },
+    {
+      "seq": 61,
+      "scene": "C3_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_04fc1e223c2bbff0016b320149cdf087d0a1a3a41529e39057",
+      "magpie_request_id": "708a8855-816e-4009-be77-92087daf36f1",
+      "magpie_cost_usd": 0.016328,
+      "status": "200"
+    },
+    {
+      "seq": 62,
+      "scene": "C3_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_04cd4fa6ed93db6d016b320151a9d087d08a239713b7e06511",
+      "magpie_request_id": "25b2c809-d3f3-4ce9-bcba-cdacbe1dc013",
+      "magpie_cost_usd": 0.019904,
+      "status": "200"
+    },
+    {
+      "seq": 63,
+      "scene": "C3_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0f28887668688617016b320167e73487d08e08e2eda2508451",
+      "magpie_request_id": "d73c3946-f15b-42fc-a5c2-4bb7dfbc2575",
+      "magpie_cost_usd": 0.018864,
+      "status": "200"
+    },
+    {
+      "seq": 64,
+      "scene": "C3_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0574283fe3a0ae63016b320174a98087d09359f3b648182559",
+      "magpie_request_id": "cb3a9f2f-602e-4a7f-b848-2b99ff572215",
+      "magpie_cost_usd": 0.017744,
+      "status": "200"
+    },
+    {
+      "seq": 65,
+      "scene": "C3_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_08cf9a6ef68c7748016b320181225087d0abceb53dff602545",
+      "magpie_request_id": "0697d658-093a-4379-bc83-7368fa8fc451",
+      "magpie_cost_usd": 0.018144,
+      "status": "200"
+    },
+    {
+      "seq": 66,
+      "scene": "C3_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_05d77bf94bb44d14016b32018cdf3487d0b6ca86066845632d",
+      "magpie_request_id": "2f137c0a-0b39-490e-8015-f71cbe9ab877",
+      "magpie_cost_usd": 0.017624,
+      "status": "200"
+    },
+    {
+      "seq": 67,
+      "scene": "C3_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0c5f2814169c4b10016b320195acc087d0a7f8c4ff68cb0926",
+      "magpie_request_id": "ccbfd348-5818-4c62-b02c-cf67fd94870f",
+      "magpie_cost_usd": 0.018184,
+      "status": "200"
+    },
+    {
+      "seq": 68,
+      "scene": "C3_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_098473236eee6218016b3201a1f48887d09c73e9578720152f",
+      "magpie_request_id": "707b4b7a-aa24-4912-81c9-eaf8ba101184",
+      "magpie_cost_usd": 0.018424,
+      "status": "200"
+    },
+    {
+      "seq": 69,
+      "scene": "C3_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0ca67acb575390d5016b3201ad90d887d085270368db8ce37f",
+      "magpie_request_id": "a0732b15-b2fa-4e12-be9e-1cc138bd0c6b",
+      "magpie_cost_usd": 0.015848,
+      "status": "200"
+    },
+    {
+      "seq": 70,
+      "scene": "C3_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0b9dab1be2648fc2016b3201ba19a487d0a2543d5b7a35918b",
+      "magpie_request_id": "b5a70c8a-c99c-420b-a9af-9ee4f3c0450e",
+      "magpie_cost_usd": 0.016048,
+      "status": "200"
+    },
+    {
+      "seq": 71,
+      "scene": "C3_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_06403bfc76ff6cd8016b3201c20b5c87d082309e5051f3231b",
+      "magpie_request_id": "f48b1b68-2e4e-473d-9feb-0ead4f1449f6",
+      "magpie_cost_usd": 0.015352,
+      "status": "200"
+    },
+    {
+      "seq": 72,
+      "scene": "C3_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_05a5b42fb28d71d3016b3201cb1af087d0b7013c1916d2d662",
+      "magpie_request_id": "1864fdc3-8210-4b89-b74a-f54a762c1ed0",
+      "magpie_cost_usd": 0.173632,
+      "status": "200"
+    },
+    {
+      "seq": 73,
+      "scene": "C3_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0ad4fa4fdd51bb1e016b320224345087d0bf5f15ce6ae52eb9",
+      "magpie_request_id": "b03e9830-a27b-407f-937b-8b8932b6c4cf",
+      "magpie_cost_usd": 0.015784,
+      "status": "200"
+    },
+    {
+      "seq": 74,
+      "scene": "C3_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0bdd066cd4249ddd016b32022c205087d0a4b2e6cd12b43de9",
+      "magpie_request_id": "d3700033-4747-4842-821f-a75953b82244",
+      "magpie_cost_usd": 0.015256,
+      "status": "200"
+    },
+    {
+      "seq": 75,
+      "scene": "C3_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_01a9c00f6b0ad9e5016b32023515d887d0bf677d7409ad5735",
+      "magpie_request_id": "4c3b9871-678e-4e8e-a4a0-2252021164e4",
+      "magpie_cost_usd": 0.013968,
+      "status": "200"
+    },
+    {
+      "seq": 76,
+      "scene": "C3_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_04b415aad7628986016b32023cba6887d0992102560e30fdcc",
+      "magpie_request_id": "5201201e-759c-44c2-a6f9-14c530edd3dd",
+      "magpie_cost_usd": 0.013672,
+      "status": "200"
+    },
+    {
+      "seq": 77,
+      "scene": "C3_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_058e3cb315f7e0e8016b320249f8f087d08560dcb79f9291af",
+      "magpie_request_id": "d460f288-fd40-4806-8b59-025d4f0a2320",
+      "magpie_cost_usd": 0.01156,
+      "status": "200"
+    },
+    {
+      "seq": 78,
+      "scene": "C3_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_05c8522f06ab25d8016b32024fd38c87d0a740c1259e6b6054",
+      "magpie_request_id": "8d46bf25-0b8f-4fe6-8a0b-b7494a2ccd74",
+      "magpie_cost_usd": 0.013672,
+      "status": "200"
+    },
+    {
+      "seq": 79,
+      "scene": "C3_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0136663c196b6a6f016b32025d467c87d08861c85b12163913",
+      "magpie_request_id": "51b0d535-861b-4598-91a6-d6ae9431c1b7",
+      "magpie_cost_usd": 0.012656,
+      "status": "200"
+    },
+    {
+      "seq": 80,
+      "scene": "C4_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_075bc9b35fcbff54016b31fe24b54c87d084e164af98d9c397",
+      "magpie_request_id": "b2687624-1eb3-46a6-aefc-4b3440ecfd6c",
+      "magpie_cost_usd": 0.094936,
+      "status": "200"
+    },
+    {
+      "seq": 81,
+      "scene": "C4_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0b9ca30004a87964016b31fe5162e487d2bbb6a9dcdeeeb9e8",
+      "magpie_request_id": "48ab1fbc-9f25-4626-b472-df7ef61eb1f4",
+      "magpie_cost_usd": 0.014536,
+      "status": "200"
+    },
+    {
+      "seq": 82,
+      "scene": "C4_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_008e3936418aeca7016b31fe59eed487d280b9e738bbad15dc",
+      "magpie_request_id": "ff940cf6-94f2-4cf5-8f8d-1916e1d0506e",
+      "magpie_cost_usd": 0.016096,
+      "status": "200"
+    },
+    {
+      "seq": 83,
+      "scene": "C4_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0ffeab379767997a016b31fe62858087d1a15b71dfc675b6b9",
+      "magpie_request_id": "5645b2c6-b85a-42f4-8255-c90228fc321f",
+      "magpie_cost_usd": 0.017416,
+      "status": "200"
+    },
+    {
+      "seq": 84,
+      "scene": "C4_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_05babb6e7cb9857e016b31fe6d6cc087d0a67ecd494eea7260",
+      "magpie_request_id": "13176b08-cb06-464f-a214-dd0f523a9b7c",
+      "magpie_cost_usd": 0.016016,
+      "status": "200"
+    },
+    {
+      "seq": 85,
+      "scene": "C4_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_09a2aecb84420946016b31fe757f7c87d0ab6816a55a6eef33",
+      "magpie_request_id": "9b7bb3ee-9f52-4ac7-9263-5e6818942ecc",
+      "magpie_cost_usd": 0.016376,
+      "status": "200"
+    },
+    {
+      "seq": 86,
+      "scene": "C4_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0cc1869caf22abd2016b31fe81447087d18f5abf0f40dd95a7",
+      "magpie_request_id": "70d566a8-f417-4d26-b6b2-5530750304a7",
+      "magpie_cost_usd": 0.015736,
+      "status": "200"
+    },
+    {
+      "seq": 87,
+      "scene": "C4_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0d088f9c7c0af2a3016b31fe96d60087d195c9a0a8f853015d",
+      "magpie_request_id": "3a88b217-a403-4fb3-927b-1d0c42bf76cd",
+      "magpie_cost_usd": 0.017296,
+      "status": "200"
+    },
+    {
+      "seq": 88,
+      "scene": "C4_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0d85652126412ac4016b31fea060b087d28710edab3fdf07d9",
+      "magpie_request_id": "de307a73-1bed-4baf-8746-9fcd0e3560a0",
+      "magpie_cost_usd": 0.015096,
+      "status": "200"
+    },
+    {
+      "seq": 89,
+      "scene": "C4_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0d3a5c18cb21582c016b31feacb68c87d18ac86fc4c1b2779b",
+      "magpie_request_id": "fcd73220-9339-4da1-9e0d-061a07742f0c",
+      "magpie_cost_usd": 0.020656,
+      "status": "200"
+    },
+    {
+      "seq": 90,
+      "scene": "C4_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_039d3ed100e2b3e4016b31fec0d76087d0883eb62f1b75dd2c",
+      "magpie_request_id": "f5098d0e-33f3-439b-bc76-1ae6afa99967",
+      "magpie_cost_usd": 0.016376,
+      "status": "200"
+    },
+    {
+      "seq": 91,
+      "scene": "C4_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0b6e2bd6d94a933a016b31fed9b58487d0bbb59a9638a930cd",
+      "magpie_request_id": "9a2d47e5-dc5e-456f-bb5e-95b10b97a88f",
+      "magpie_cost_usd": 0.019936,
+      "status": "200"
+    },
+    {
+      "seq": 92,
+      "scene": "C4_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_00183f759d3605fd016b31fee4f44487d0a0c5daec437c45ae",
+      "magpie_request_id": "0d7ba511-4a80-49bc-bffe-2c68f48668bf",
+      "magpie_cost_usd": 0.020344,
+      "status": "200"
+    },
+    {
+      "seq": 93,
+      "scene": "C4_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0162f2eb3011e020016b31feeed93887d0b12f05bc2bd97b2f",
+      "magpie_request_id": "86a17ac6-fdd3-4d49-af88-2e3fbd1b5c16",
+      "magpie_cost_usd": 0.018344,
+      "status": "200"
+    },
+    {
+      "seq": 94,
+      "scene": "C4_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_06e81fb57bc8d96b016b31fef82c0887d0a004f7e66f2088c9",
+      "magpie_request_id": "7cb46a17-1bf9-46e6-aa66-9b8634e59376",
+      "magpie_cost_usd": 0.017544,
+      "status": "200"
+    },
+    {
+      "seq": 95,
+      "scene": "C4_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0bcea33db87a7fdf016b31fefff27487d0b1de6a88b5f435ab",
+      "magpie_request_id": "434de0bf-aa1c-492c-a83f-c424ffe1a945",
+      "magpie_cost_usd": 0.020024,
+      "status": "200"
+    },
+    {
+      "seq": 96,
+      "scene": "C4_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_00028e1c6a622518016b31ff0b9be487d0b538c295ecca310a",
+      "magpie_request_id": "baab3c9d-05e6-4b53-8877-19b1986d76d3",
+      "magpie_cost_usd": 0.020904,
+      "status": "200"
+    },
+    {
+      "seq": 97,
+      "scene": "C4_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_03dfee730e1daee1016b31ff37135087d0a812e147c83523ed",
+      "magpie_request_id": "ebe946fa-80a8-4bc4-bdbb-aefe06b02ea2",
+      "magpie_cost_usd": 0.018064,
+      "status": "200"
+    },
+    {
+      "seq": 98,
+      "scene": "C4_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_05850954acdf62e2016b31ff3fc39887d0961098debecd94bf",
+      "magpie_request_id": "f72fe10e-37d1-43d4-81df-d9bb7a6b0725",
+      "magpie_cost_usd": 0.017704,
+      "status": "200"
+    },
+    {
+      "seq": 99,
+      "scene": "C4_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_05d9366276d7996a016b31ff4899f487d0972d1f1d1227afdf",
+      "magpie_request_id": "6a9c311f-b1dc-46d0-9e3e-b4039b782a32",
+      "magpie_cost_usd": 0.018216,
+      "status": "200"
+    },
+    {
+      "seq": 100,
+      "scene": "C4_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_06aae2e1b50f2df4016b31ff5389b887d0be0f1401c0b36304",
+      "magpie_request_id": "de4fce07-2f6e-447c-929d-14a1e52e10bb",
+      "magpie_cost_usd": 0.018616,
+      "status": "200"
+    },
+    {
+      "seq": 101,
+      "scene": "C4_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_07482d9a4070f72b016b31ff5f01c887d0a4e63f0fbb6d8689",
+      "magpie_request_id": "a1ba4c65-3fac-4a35-b4fb-120978dae79f",
+      "magpie_cost_usd": 0.019736,
+      "status": "200"
+    },
+    {
+      "seq": 102,
+      "scene": "C4_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_09801b11bd8c1d99016b31ff6b126087d092841d1bae1b1d96",
+      "magpie_request_id": "92807ba2-bb32-498a-98d4-6dc234bd2de4",
+      "magpie_cost_usd": 0.015816,
+      "status": "200"
+    },
+    {
+      "seq": 103,
+      "scene": "C4_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0cbd9f97c8a154af016b31ff76b55487d097c04fe0ce76b031",
+      "magpie_request_id": "5c276e68-a425-4b95-861b-fc29939bf82d",
+      "magpie_cost_usd": 0.021456,
+      "status": "200"
+    },
+    {
+      "seq": 104,
+      "scene": "C4_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0acb1962da7c4a18016b31ff87aeb487d08d2de3826e50ae92",
+      "magpie_request_id": "7fe4fff4-9f89-4fc1-a9b9-05bfd9b18b22",
+      "magpie_cost_usd": 0.017904,
+      "status": "200"
+    },
+    {
+      "seq": 105,
+      "scene": "C4_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0f9aff4adb59878b016b31ff9482a887d0bfbf151f6947bb0e",
+      "magpie_request_id": "444fa891-9a56-4910-b6f6-cc3d8eccd523",
+      "magpie_cost_usd": 0.015624,
+      "status": "200"
+    },
+    {
+      "seq": 106,
+      "scene": "C4_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0c39d5bef8d46bb5016b31ff9c8fc487d0b65b610909ca7b50",
+      "magpie_request_id": "7af09e64-f964-4ebe-ba67-3960c889374b",
+      "magpie_cost_usd": 0.018432,
+      "status": "200"
+    },
+    {
+      "seq": 107,
+      "scene": "C4_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_00ae14a2240e9762016b31ffb0878487d099e0ae33ad111aa4",
+      "magpie_request_id": "f6e49e13-7090-4724-b88a-ea90ab523ff2",
+      "magpie_cost_usd": 0.054152,
+      "status": "200"
+    },
+    {
+      "seq": 108,
+      "scene": "C4_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_05b086a8756e443e016b31ffc862a487d0a5c0930f8baeaa1b",
+      "magpie_request_id": "9cc7c424-2267-4316-ab6e-804330aff0dd",
+      "magpie_cost_usd": 0.054152,
+      "status": "200"
+    },
+    {
+      "seq": 109,
+      "scene": "C4_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_05d1b64609324275016b31ffe7ebd487d0a9461ddfb92cc63a",
+      "magpie_request_id": "c5e37834-6668-46d4-a6ee-cd313a76c5f0",
+      "magpie_cost_usd": 0.015152,
+      "status": "200"
+    },
+    {
+      "seq": 110,
+      "scene": "C4_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_08db74f87906fe58016b31fff1bd6487d090ed34b16ecd9a3e",
+      "magpie_request_id": "afb46a2c-4c94-46c1-a50e-5bf4aeba476c",
+      "magpie_cost_usd": 0.015032,
+      "status": "200"
+    },
+    {
+      "seq": 111,
+      "scene": "C4_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0c5d244abe736b60016b31ffff95d087d085d82bb959711b32",
+      "magpie_request_id": "cb478482-11fc-4299-8b35-74faa66ec20b",
+      "magpie_cost_usd": 0.015552,
+      "status": "200"
+    },
+    {
+      "seq": 112,
+      "scene": "C4_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0a8a36bd414711dc016b3200077f1c87d0aac67bcfa3d2c658",
+      "magpie_request_id": "02d79627-8ed0-44ea-84d8-2eeaabf7c33b",
+      "magpie_cost_usd": 0.01956,
+      "status": "200"
+    },
+    {
+      "seq": 113,
+      "scene": "C4_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0c9d569e73649f60016b320012a38887d0ba23b1fb2692311c",
+      "magpie_request_id": "3a9bab28-54f3-4acc-b023-b093e0079340",
+      "magpie_cost_usd": 0.01732,
+      "status": "200"
+    },
+    {
+      "seq": 114,
+      "scene": "C4_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0fb08ed0a2bb2341016b32001e437c87d09ae20ca5785fd8ba",
+      "magpie_request_id": "bcfdfdd3-ac9c-4f50-8648-76a3246eaab9",
+      "magpie_cost_usd": 0.01936,
+      "status": "200"
+    },
+    {
+      "seq": 115,
+      "scene": "C4_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_01ec673bbe39b2af016b320029245487d0b118b083eec58d17",
+      "magpie_request_id": "ac5d6bbf-2224-42d6-b58c-1a6e56f5cdc1",
+      "magpie_cost_usd": 0.043328,
+      "status": "200"
+    },
+    {
+      "seq": 116,
+      "scene": "C4_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_039b22793e36fe42016b320041923087d0b83770ce266923d0",
+      "magpie_request_id": "72473e13-5e38-46e3-a9a8-7c11fad9392e",
+      "magpie_cost_usd": 0.02848,
+      "status": "200"
+    },
+    {
+      "seq": 117,
+      "scene": "C4_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0831f8f3bd37834f016b320055350087d081c94f5863bd6ed5",
+      "magpie_request_id": "532c76bf-bef5-4dbc-95ff-09ac81a7110d",
+      "magpie_cost_usd": 0.03088,
+      "status": "200"
+    },
+    {
+      "seq": 118,
+      "scene": "C4_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_048309e2d1f6ebc3016b32006a3a9c87d0b88de657434c1907",
+      "magpie_request_id": "49bcdb7c-7d73-4f9b-93d1-eedf7648676b",
+      "magpie_cost_usd": 0.03708,
+      "status": "200"
+    },
+    {
+      "seq": 119,
+      "scene": "C4_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0eddcab17f01eb71016b32008c489c87d0880b50b519ac66c9",
+      "magpie_request_id": "6d14ce3a-4821-426c-8971-b06d600ad5cc",
+      "magpie_cost_usd": 0.03596,
+      "status": "200"
+    },
+    {
+      "seq": 120,
+      "scene": "C4_S",
+      "t": 0,
+      "response_id": "chatcmpl-resp_00da68408679c200016b31fe24ad7087d089b8309f44b571a9",
+      "magpie_request_id": "0c34da51-6d21-45db-a2c2-434411bf2557",
+      "magpie_cost_usd": 0.16572,
+      "status": "200"
+    },
+    {
+      "seq": 121,
+      "scene": "C4_S",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0c989e5ee586c759016b31fe73542c87d0a0d85b06202b72e0",
+      "magpie_request_id": "6d805010-bdbf-4357-8002-a7db4d2cfd88",
+      "magpie_cost_usd": 0.01848,
+      "status": "200"
+    },
+    {
+      "seq": 122,
+      "scene": "C4_S",
+      "t": 10,
+      "response_id": "chatcmpl-resp_01bdf8bd1a24d26e016b31fe7d8f1c87d0b5621d5e43743789",
+      "magpie_request_id": "846ca747-11f4-4ff8-8d06-a7265843ce01",
+      "magpie_cost_usd": 0.01956,
+      "status": "200"
+    },
+    {
+      "seq": 123,
+      "scene": "C4_S",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0320364b6562343b016b31fe8898a887d2ae5d6a4d8b8eea7f",
+      "magpie_request_id": "91b16d6a-2b15-4efd-97a7-559c57b657e8",
+      "magpie_cost_usd": 0.021744,
+      "status": "200"
+    },
+    {
+      "seq": 124,
+      "scene": "C4_S",
+      "t": 20,
+      "response_id": "chatcmpl-resp_089bc55fc2a8f54c016b31fea2e1d887d0a7d98b64583d84c4",
+      "magpie_request_id": "e25eb2a3-4d22-4ae2-b9b2-762afe17b2e6",
+      "magpie_cost_usd": 0.017464,
+      "status": "200"
+    },
+    {
+      "seq": 125,
+      "scene": "C4_S",
+      "t": 25,
+      "response_id": "chatcmpl-resp_064a6250f0ba9036016b31febab24c87d0946d99c100d2256d",
+      "magpie_request_id": "a02216ce-ba3e-42fe-b24c-cbff5622ed9a",
+      "magpie_cost_usd": 0.015664,
+      "status": "200"
+    },
+    {
+      "seq": 126,
+      "scene": "C4_S",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0b02c27d5b100395016b31fec8a79887d0855d3bc853dbfdd5",
+      "magpie_request_id": "e717e05e-0e7f-45a1-9e93-d851e7b38462",
+      "magpie_cost_usd": 0.015944,
+      "status": "200"
+    },
+    {
+      "seq": 127,
+      "scene": "C4_S",
+      "t": 35,
+      "response_id": "chatcmpl-resp_041fae7487fe4a32016b31fed01f3487d0baff8abc72db3a68",
+      "magpie_request_id": "13940a37-0ed7-4bc9-a1fe-94f5113bb107",
+      "magpie_cost_usd": 0.01664,
+      "status": "200"
+    },
+    {
+      "seq": 128,
+      "scene": "C4_S",
+      "t": 40,
+      "response_id": "chatcmpl-resp_00072cfd56581b2f016b31fed8b17487d0bf70d24d019eb38e",
+      "magpie_request_id": "b7b0cb23-e757-4814-a8e1-e7efc5551918",
+      "magpie_cost_usd": 0.01624,
+      "status": "200"
+    },
+    {
+      "seq": 129,
+      "scene": "C4_S",
+      "t": 45,
+      "response_id": "chatcmpl-resp_02a558533b59d632016b31fef6e03887d0afe3136b2aa86760",
+      "magpie_request_id": "81811900-34a0-4862-96e4-f9a3d88058ab",
+      "magpie_cost_usd": 0.01656,
+      "status": "200"
+    },
+    {
+      "seq": 130,
+      "scene": "C4_S",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0f9659f90995779c016b31ff0093f887d0af777f3788ea641e",
+      "magpie_request_id": "178d3f62-752d-476a-9678-90eadd446c48",
+      "magpie_cost_usd": 0.01592,
+      "status": "200"
+    },
+    {
+      "seq": 131,
+      "scene": "C4_S",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0e5cb802c77a0ff4016b31ff09926c87d088954dbc2430f1f3",
+      "magpie_request_id": "2badf697-7944-4c7a-9579-cefbb24f7361",
+      "magpie_cost_usd": 0.01604,
+      "status": "200"
+    },
+    {
+      "seq": 132,
+      "scene": "C4_S",
+      "t": 60,
+      "response_id": "chatcmpl-resp_023472935709120a016b31ff16fc7c87d08e37e5cda7b3ffd6",
+      "magpie_request_id": "0e216612-91d0-4986-9a30-f6f89cedd1fa",
+      "magpie_cost_usd": 0.016888,
+      "status": "200"
+    },
+    {
+      "seq": 133,
+      "scene": "C4_S",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0a5e68732e831e59016b31ff200a3887d0ba64da4ac9ed485b",
+      "magpie_request_id": "2428f4ab-fe9a-469a-8a0f-e88b912808d4",
+      "magpie_cost_usd": 0.017344,
+      "status": "200"
+    },
+    {
+      "seq": 134,
+      "scene": "C4_S",
+      "t": 70,
+      "response_id": "chatcmpl-resp_02707e294efa7d79016b31ff2762e087d0a4bf4a25c12ac83f",
+      "magpie_request_id": "f7b9a0b6-8435-45d3-aac8-8383bf6e799f",
+      "magpie_cost_usd": 0.017144,
+      "status": "200"
+    },
+    {
+      "seq": 135,
+      "scene": "C4_S",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0ee9878d18ae51c5016b31ff2eb6b887d092a914fad067c41f",
+      "magpie_request_id": "a080b8e2-1015-4c72-9371-5de8bb65a8f7",
+      "magpie_cost_usd": 0.017416,
+      "status": "200"
+    },
+    {
+      "seq": 136,
+      "scene": "C4_S",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0e4e47c07ac4af13016b31ff614e9887d0b45233db7cb0ea53",
+      "magpie_request_id": "1c7d8d86-7958-4972-96fd-9b72e17dfdf7",
+      "magpie_cost_usd": 0.016256,
+      "status": "200"
+    },
+    {
+      "seq": 137,
+      "scene": "C4_S",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0d752888895531ba016b31ff697a0487d095fd8669ab09c247",
+      "magpie_request_id": "d74a59a0-9f2a-4026-b021-68e12de52740",
+      "magpie_cost_usd": 0.016736,
+      "status": "200"
+    },
+    {
+      "seq": 138,
+      "scene": "C4_S",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0679339bd5546b98016b31ff88478c87d09a50094834c8d7c7",
+      "magpie_request_id": "8d71e1a9-b448-44a9-9035-7f2dd8fad67d",
+      "magpie_cost_usd": 0.015784,
+      "status": "200"
+    },
+    {
+      "seq": 139,
+      "scene": "C4_S",
+      "t": 95,
+      "response_id": "chatcmpl-resp_005f584371d0d9e1016b31ff903a6c87d098afab714f8be255",
+      "magpie_request_id": "d746100d-8e59-4082-ad70-4c9588d3cf2c",
+      "magpie_cost_usd": 0.015688,
+      "status": "200"
+    },
+    {
+      "seq": 140,
+      "scene": "C4_S",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0204e25a27d2dd8d016b31ff972a1c87d0ba6dc6d572340048",
+      "magpie_request_id": "06af5362-d5c0-4b00-828e-2d90e1ed12f1",
+      "magpie_cost_usd": 0.015208,
+      "status": "200"
+    },
+    {
+      "seq": 141,
+      "scene": "C4_S",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0d01f409a6681d06016b31ffa3886087d0a5c43a75e652db26",
+      "magpie_request_id": "8eef6701-5c3d-4462-9c2e-19fbd34d7259",
+      "magpie_cost_usd": 0.034088,
+      "status": "200"
+    },
+    {
+      "seq": 142,
+      "scene": "C4_S",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0c630a0d0f5727a7016b31ffc288ec87d09a842b4855c8a0d9",
+      "magpie_request_id": "20818c45-b7c4-40c0-8211-ab9753d9aebf",
+      "magpie_cost_usd": 0.034088,
+      "status": "200"
+    },
+    {
+      "seq": 143,
+      "scene": "C4_S",
+      "t": 115,
+      "response_id": "chatcmpl-resp_07e1f1bb3dd39115016b31ffd0c18487d0b0a110b3c3c2381b",
+      "magpie_request_id": "f65dfa22-4c25-4aa7-b491-4f21337b2d72",
+      "magpie_cost_usd": 0.079272,
+      "status": "200"
+    },
+    {
+      "seq": 144,
+      "scene": "C4_S",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0f5231e565d20cb8016b31fff51d8487d0ac077fe72248887b",
+      "magpie_request_id": "c829b652-76d2-4f27-b6b8-c3ceb430b13e",
+      "magpie_cost_usd": 0.033432,
+      "status": "200"
+    },
+    {
+      "seq": 145,
+      "scene": "C4_S",
+      "t": 125,
+      "response_id": "chatcmpl-resp_02bd53259487785b016b3200059de087d0a4899c34ed3eca46",
+      "magpie_request_id": "6ac09f5d-9773-488f-9d85-63393ddb2bb2",
+      "magpie_cost_usd": 0.074872,
+      "status": "200"
+    },
+    {
+      "seq": 146,
+      "scene": "C4_S",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0c7c603176c1cf9e016b320027a7a887d0a801e8d5d65dd45a",
+      "magpie_request_id": "69d47bcd-4b27-4ea3-9816-8fd6e2fb54dd",
+      "magpie_cost_usd": 0.054152,
+      "status": "200"
+    },
+    {
+      "seq": 147,
+      "scene": "C4_S",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0cd28312beb1a34e016b320045259c87d09a3f5ac2cefafdb8",
+      "magpie_request_id": "3ad5b541-bc6b-4e09-a7e0-16b3944e6776",
+      "magpie_cost_usd": 0.013952,
+      "status": "200"
+    },
+    {
+      "seq": 148,
+      "scene": "C4_S",
+      "t": 140,
+      "response_id": "chatcmpl-resp_060a0731deddbd7b016b32004ccdbc87d0871d02686c526e40",
+      "magpie_request_id": "e0aa2acd-4a3b-4d29-86b2-aafae420e5e7",
+      "magpie_cost_usd": 0.013352,
+      "status": "200"
+    },
+    {
+      "seq": 149,
+      "scene": "C4_S",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0be0110733b6cffb016b32005a248087d0adfb88ca6a44d184",
+      "magpie_request_id": "44a77065-0e6c-4069-9b9f-ee91d22de608",
+      "magpie_cost_usd": 0.013424,
+      "status": "200"
+    },
+    {
+      "seq": 150,
+      "scene": "C4_S",
+      "t": 150,
+      "response_id": "chatcmpl-resp_03d530919aed6d2d016b320060efd887d08ec91e5298632949",
+      "magpie_request_id": "1d392733-f36f-4c4e-aa8d-289a5f029756",
+      "magpie_cost_usd": 0.013704,
+      "status": "200"
+    },
+    {
+      "seq": 151,
+      "scene": "C4_S",
+      "t": 155,
+      "response_id": "chatcmpl-resp_05e39645186d32db016b320069350c87d09124507f7d44be0b",
+      "magpie_request_id": "16d5161a-359e-4b70-a8f8-a22b6f8e1a12",
+      "magpie_cost_usd": 0.030104,
+      "status": "200"
+    },
+    {
+      "seq": 152,
+      "scene": "C4_S",
+      "t": 160,
+      "response_id": "chatcmpl-resp_07eb2fe0fcf5f9c0016b32007540a087d0b47d253c601cf922",
+      "magpie_request_id": "57e499ab-5ed2-40df-ae25-bfc411b68969",
+      "magpie_cost_usd": 0.074224,
+      "status": "200"
+    },
+    {
+      "seq": 153,
+      "scene": "C4_S",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0040437b1f7a2212016b3200a0913887d0820a5f0dc6c29867",
+      "magpie_request_id": "428bfe7e-9af8-46db-9017-ca1c9a085c8f",
+      "magpie_cost_usd": 0.01348,
+      "status": "200"
+    },
+    {
+      "seq": 154,
+      "scene": "C4_S",
+      "t": 170,
+      "response_id": "chatcmpl-resp_07ec5b35ab62d5e5016b3200a7348887d0aac77c7d79ca8895",
+      "magpie_request_id": "68bb055a-6569-4cf4-9410-4c91c072afce",
+      "magpie_cost_usd": 0.01512,
+      "status": "200"
+    },
+    {
+      "seq": 155,
+      "scene": "C4_S",
+      "t": 175,
+      "response_id": "chatcmpl-resp_021e0518b63e087a016b3200aed64887d087fbe61716401def",
+      "magpie_request_id": "18952e3a-d9c1-43b9-8381-c850e59d70e1",
+      "magpie_cost_usd": 0.01372,
+      "status": "200"
+    },
+    {
+      "seq": 156,
+      "scene": "C4_S",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0f1421706cf04f1d016b3200b4845087d091d44ec19a56d3a2",
+      "magpie_request_id": "d5a6ca46-b92c-4093-8f4c-5a1b0adb8502",
+      "magpie_cost_usd": 0.01328,
+      "status": "200"
+    },
+    {
+      "seq": 157,
+      "scene": "C4_S",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0b7c64cf99835033016b3200c0850087d0b878eab55a236520",
+      "magpie_request_id": "fd29ba54-578e-4e5f-b7c0-aa5a53e568a5",
+      "magpie_cost_usd": 0.013464,
+      "status": "200"
+    },
+    {
+      "seq": 158,
+      "scene": "C4_S",
+      "t": 190,
+      "response_id": "chatcmpl-resp_03d26e21322ac124016b3200c7731c87d0bcc5730fc14fc173",
+      "magpie_request_id": "f8968ae7-d0c1-4b14-a829-b3dba5c44f6b",
+      "magpie_cost_usd": 0.012744,
+      "status": "200"
+    },
+    {
+      "seq": 159,
+      "scene": "C4_S",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0c38aa8db2771301016b3200d01b6887d09838eb4557161362",
+      "magpie_request_id": "9bc388ff-5f75-4de7-a080-4cb3a3b13aee",
+      "magpie_cost_usd": 0.011496,
+      "status": "200"
+    },
+    {
+      "seq": 160,
+      "scene": "C4_L",
+      "t": 0,
+      "response_id": "chatcmpl-resp_08939f1ccb90c0e6016b31fe249b7087d0aaafa7ac3cf7d14b",
+      "magpie_request_id": "7b9b7a1d-a15d-4737-b7d2-3a75ae43b605",
+      "magpie_cost_usd": 0.098864,
+      "status": "200"
+    },
+    {
+      "seq": 161,
+      "scene": "C4_L",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0cc1f67c5392a8ce016b31fe50da1887d0aed57a1c388cf352",
+      "magpie_request_id": "dd2678a9-8910-40b1-a15f-7e12d9c67107",
+      "magpie_cost_usd": 0.019184,
+      "status": "200"
+    },
+    {
+      "seq": 162,
+      "scene": "C4_L",
+      "t": 10,
+      "response_id": "chatcmpl-resp_01cbbcc6b1817f95016b31fe5acb8c87d0b4c51e75b31dde04",
+      "magpie_request_id": "0e287bda-dbb8-40c4-be9e-aa1897016af3",
+      "magpie_cost_usd": 0.019464,
+      "status": "200"
+    },
+    {
+      "seq": 163,
+      "scene": "C4_L",
+      "t": 15,
+      "response_id": "chatcmpl-resp_09ae0fbbc51d3fc8016b31fe66028487d0ad3b0461059cd115",
+      "magpie_request_id": "0eb2e20b-3575-449b-a988-c4952efc3113",
+      "magpie_cost_usd": 0.174184,
+      "status": "200"
+    },
+    {
+      "seq": 164,
+      "scene": "C4_L",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0357d80fd62a8ee0016b31feb7fbb887d0b03ccd7215d57bda",
+      "magpie_request_id": "00c1bd4d-19a7-496b-9a03-02d9e3bebcb4",
+      "magpie_cost_usd": 0.02052,
+      "status": "200"
+    },
+    {
+      "seq": 165,
+      "scene": "C4_L",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0ff8e11093d914dc016b31fec0089087d0b4853711b4201181",
+      "magpie_request_id": "efe11379-d3a4-44cb-b890-2683eed7fe9b",
+      "magpie_cost_usd": 0.1782,
+      "status": "200"
+    },
+    {
+      "seq": 166,
+      "scene": "C4_L",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0fb942fd209b845a016b31ff167d8487d086e5c2f8919bbaf7",
+      "magpie_request_id": "ffdf39b3-7e9c-4e88-b9fd-a6b30f83ad26",
+      "magpie_cost_usd": 0.16856,
+      "status": "200"
+    },
+    {
+      "seq": 167,
+      "scene": "C4_L",
+      "t": 35,
+      "response_id": "chatcmpl-resp_04d8c5ac9675ed7a016b31ff6e283887d089a0e0e43e07a012",
+      "magpie_request_id": "50b3df69-1d47-4f38-af7f-c39124b2ffcf",
+      "magpie_cost_usd": 0.0206,
+      "status": "200"
+    },
+    {
+      "seq": 168,
+      "scene": "C4_L",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0fd461fbd798bb43016b31ff7a390c87d0985d3eb918e4d5e2",
+      "magpie_request_id": "87516ec5-b275-4887-a068-8a9f4cbe5aa9",
+      "magpie_cost_usd": 0.021,
+      "status": "200"
+    },
+    {
+      "seq": 169,
+      "scene": "C4_L",
+      "t": 45,
+      "response_id": "chatcmpl-resp_015252c5008cfe0e016b31ff82b9e487d0bb4a26fad2fbc45a",
+      "magpie_request_id": "9a7940cc-4561-451d-b2b4-cc14f2b2c5c6",
+      "magpie_cost_usd": 0.020664,
+      "status": "200"
+    },
+    {
+      "seq": 170,
+      "scene": "C4_L",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0c9d7ecd0cf1d231016b31ff8c36a087d09ff0086b4150a045",
+      "magpie_request_id": "0af7be19-8ab9-4998-94b6-7f40686a300f",
+      "magpie_cost_usd": 0.118664,
+      "status": "200"
+    },
+    {
+      "seq": 171,
+      "scene": "C4_L",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0262be0418109cc6016b31ffc7ab0887d09f9af22f6c2853c7",
+      "magpie_request_id": "cc714f6e-b15f-4016-ab37-7accf1024e4b",
+      "magpie_cost_usd": 0.022184,
+      "status": "200"
+    },
+    {
+      "seq": 172,
+      "scene": "C4_L",
+      "t": 60,
+      "response_id": "chatcmpl-resp_012378769310abdd016b31ffda9b2c87d0850b23c608322859",
+      "magpie_request_id": "c99d4efe-f614-403e-b550-40e3481dc455",
+      "magpie_cost_usd": 0.025024,
+      "status": "200"
+    },
+    {
+      "seq": 173,
+      "scene": "C4_L",
+      "t": 65,
+      "response_id": "chatcmpl-resp_045c8cc36f8d0f19016b31fff7695487d09856e8873ad116bd",
+      "magpie_request_id": "3b7186a3-0d73-464f-9f57-668823544831",
+      "magpie_cost_usd": 0.019664,
+      "status": "200"
+    },
+    {
+      "seq": 174,
+      "scene": "C4_L",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0e85d19f36f65f54016b320001c63487d0a87be9e63f9f120e",
+      "magpie_request_id": "24c4a0d8-4617-4419-aa5f-3a9a2b5d8b33",
+      "magpie_cost_usd": 0.021464,
+      "status": "200"
+    },
+    {
+      "seq": 175,
+      "scene": "C4_L",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0103fa3f3d25b256016b320041a20c87d088d2c21aaf899527",
+      "magpie_request_id": "8a5f14c8-8d6f-4873-98a9-e4f12754a456",
+      "magpie_cost_usd": 0.022064,
+      "status": "200"
+    },
+    {
+      "seq": 176,
+      "scene": "C4_L",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0d9d59fd5a5d5a49016b32004d1a9887d0a065a3a0fe2c097f",
+      "magpie_request_id": "8216b93a-45fe-4c6d-aea5-a41ec2a72b78",
+      "magpie_cost_usd": 0.026264,
+      "status": "200"
+    },
+    {
+      "seq": 177,
+      "scene": "C4_L",
+      "t": 85,
+      "response_id": "chatcmpl-resp_07ecf75e6de920c8016b320062ec4487d0a6642cd92c986182",
+      "magpie_request_id": "498fab7b-b3ca-438c-a95d-c504d164012e",
+      "magpie_cost_usd": 0.025224,
+      "status": "200"
+    },
+    {
+      "seq": 178,
+      "scene": "C4_L",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0f13388dfe4e3043016b32007011a487d0bc210ed51aeaca25",
+      "magpie_request_id": "fb7fb3c2-5f9e-476c-8872-fbd1b9598be9",
+      "magpie_cost_usd": 0.021584,
+      "status": "200"
+    },
+    {
+      "seq": 179,
+      "scene": "C4_L",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0cbda71f30fc8337016b32007cd60c87d0bd6c06c35b8aa7fe",
+      "magpie_request_id": "bc1c047a-4434-42c4-9446-6ef5e27ff071",
+      "magpie_cost_usd": 0.177544,
+      "status": "200"
+    },
+    {
+      "seq": 180,
+      "scene": "C4_L",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0791653baadd0958016b3200d6b24887d0aed4cc1d4884e0b3",
+      "magpie_request_id": "b0cb205a-bd10-4df3-8494-f79c52823094",
+      "magpie_cost_usd": 0.021904,
+      "status": "200"
+    },
+    {
+      "seq": 181,
+      "scene": "C4_L",
+      "t": 105,
+      "response_id": "chatcmpl-resp_08fbf4c0475203ad016b3200e010d087d0a26a5d51958aa122",
+      "magpie_request_id": "436be16e-3b14-4a31-bbfe-a2fb3df07af9",
+      "magpie_cost_usd": 0.027304,
+      "status": "200"
+    },
+    {
+      "seq": 182,
+      "scene": "C4_L",
+      "t": 110,
+      "response_id": "chatcmpl-resp_08d0383b46ab855f016b3200f0c6ac87d080c21793694d76e8",
+      "magpie_request_id": "586da023-b796-4446-9459-1492bccefa13",
+      "magpie_cost_usd": 0.027024,
+      "status": "200"
+    },
+    {
+      "seq": 183,
+      "scene": "C4_L",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0256d0c9ad1c9341016b3200fd69c087d092ca6f6814869f9d",
+      "magpie_request_id": "17d33bab-e080-4e89-a929-d1fa78791a5b",
+      "magpie_cost_usd": 0.024944,
+      "status": "200"
+    },
+    {
+      "seq": 184,
+      "scene": "C4_L",
+      "t": 120,
+      "response_id": "chatcmpl-resp_046c5b1588cf89be016b32011a7f4887d0aa8844878d5d9168",
+      "magpie_request_id": "d25a9eb6-9757-4fff-ad98-be8235df82df",
+      "magpie_cost_usd": 0.022704,
+      "status": "200"
+    },
+    {
+      "seq": 185,
+      "scene": "C4_L",
+      "t": 125,
+      "response_id": "chatcmpl-resp_03b01c16f8253080016b320138f91887d0bef588050b8a48f7",
+      "magpie_request_id": "06c0221c-481c-4861-b4b9-c50df765a3e1",
+      "magpie_cost_usd": 0.078144,
+      "status": "200"
+    },
+    {
+      "seq": 186,
+      "scene": "C4_L",
+      "t": 130,
+      "response_id": "chatcmpl-resp_07589650b74c8b5e016b32015ad75487d0877811f0cad03f6f",
+      "magpie_request_id": "58dc5de5-a26d-49a4-89c4-2ffd8a61ced8",
+      "magpie_cost_usd": 0.022848,
+      "status": "200"
+    },
+    {
+      "seq": 187,
+      "scene": "C4_L",
+      "t": 135,
+      "response_id": "chatcmpl-resp_06758a02c78b0d96016b3201732e8887d0bd80c52d14ad2e17",
+      "magpie_request_id": "f08258c7-3fb6-4d1f-8414-83e2ff0544e1",
+      "magpie_cost_usd": 0.019688,
+      "status": "200"
+    },
+    {
+      "seq": 188,
+      "scene": "C4_L",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0bd8f56e92cb1a23016b32017be56c87d0b449d4e21adf1e0b",
+      "magpie_request_id": "8a61fa69-9702-484d-868a-945fc53db34c",
+      "magpie_cost_usd": 0.019064,
+      "status": "200"
+    },
+    {
+      "seq": 189,
+      "scene": "C4_L",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0eac58c757fb2631016b320185302087d09e2b1e8edaa3b48a",
+      "magpie_request_id": "f5a5076e-60e1-418b-acee-34b3dd1ca64a",
+      "magpie_cost_usd": 0.020584,
+      "status": "200"
+    },
+    {
+      "seq": 190,
+      "scene": "C4_L",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0f4882b9467be58b016b32018e482c87d0b9c5907dd62f7528",
+      "magpie_request_id": "37130dff-a0ba-4acb-bcd2-9a45baa9a457",
+      "magpie_cost_usd": 0.017728,
+      "status": "200"
+    },
+    {
+      "seq": 191,
+      "scene": "C4_L",
+      "t": 155,
+      "response_id": "chatcmpl-resp_04e92ba0a948a431016b320195fd0087d09cc6668e54f4ad39",
+      "magpie_request_id": "24d91e28-3f40-4451-905a-e63921b6d277",
+      "magpie_cost_usd": 0.01728,
+      "status": "200"
+    },
+    {
+      "seq": 192,
+      "scene": "C4_L",
+      "t": 160,
+      "response_id": "chatcmpl-resp_019f59d537271248016b3201b21e9087d0afd334ca183889e4",
+      "magpie_request_id": "d795b5df-c615-49e4-b140-2c3fe80920e8",
+      "magpie_cost_usd": 0.01664,
+      "status": "200"
+    },
+    {
+      "seq": 193,
+      "scene": "C4_L",
+      "t": 165,
+      "response_id": "chatcmpl-resp_04055eb2bc3b76ee016b3201bb2d4087d08b136fe596852198",
+      "magpie_request_id": "ec757e69-a3b7-4a20-bffb-d70d0850f593",
+      "magpie_cost_usd": 0.01708,
+      "status": "200"
+    },
+    {
+      "seq": 194,
+      "scene": "C4_L",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0e550d1cbc069fb9016b3201c37ee087d08a0cdd1ea52e99ba",
+      "magpie_request_id": "81ed46c9-7022-4e0e-827c-7ba755c3a8c2",
+      "magpie_cost_usd": 0.017816,
+      "status": "200"
+    },
+    {
+      "seq": 195,
+      "scene": "C4_L",
+      "t": 175,
+      "response_id": "chatcmpl-resp_0203540580024932016b3201cc0bc087d0b11a1d84eded47b2",
+      "magpie_request_id": "64409372-9144-4afd-8b0d-fcd9d1bdb556",
+      "magpie_cost_usd": 0.10712,
+      "status": "200"
+    },
+    {
+      "seq": 196,
+      "scene": "C4_L",
+      "t": 180,
+      "response_id": "chatcmpl-resp_01e16b210d83a07e016b3201ff2a8487d0a6dd72d28407dcb3",
+      "magpie_request_id": "ea93d7c0-d0c9-4753-aafc-483eb81705c4",
+      "magpie_cost_usd": 0.16968,
+      "status": "200"
+    },
+    {
+      "seq": 197,
+      "scene": "C4_L",
+      "t": 185,
+      "response_id": "chatcmpl-resp_02eda4f15c823fea016b320251d58087d08aa781dc8b80ae87",
+      "magpie_request_id": "b5b5a073-f59a-4e25-8083-b25a1803514c",
+      "magpie_cost_usd": 0.015384,
+      "status": "200"
+    },
+    {
+      "seq": 198,
+      "scene": "C4_L",
+      "t": 190,
+      "response_id": "chatcmpl-resp_05010f5602f4d2f5016b320259fec887d0a5264a3f3f7ac3ee",
+      "magpie_request_id": "b9cf2259-5ebc-4bae-afab-d1824d7b886f",
+      "magpie_cost_usd": 0.01664,
+      "status": "200"
+    },
+    {
+      "seq": 199,
+      "scene": "C4_L",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0d81d9b5d3e52d70016b320264b0d087d09ae7582c6ae91f9d",
+      "magpie_request_id": "2ee22899-033f-45c5-9979-bb992832a485",
+      "magpie_cost_usd": 0.016224,
+      "status": "200"
+    },
+    {
+      "seq": 200,
+      "scene": "D1_S",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0955d7b63dbb59dd016b31fe65487c87d080a542feb4f17afa",
+      "magpie_request_id": "46003a02-146b-4207-8b6b-871f4d816587",
+      "magpie_cost_usd": 0.139,
+      "status": "200"
+    },
+    {
+      "seq": 201,
+      "scene": "D1_S",
+      "t": 5,
+      "response_id": "chatcmpl-resp_06a465594f4c3e72016b31feac6b1087d0a45e800e018ea02a",
+      "magpie_request_id": "fd0d4d44-c3ab-47b8-a371-44e5d9052293",
+      "magpie_cost_usd": 0.02012,
+      "status": "200"
+    },
+    {
+      "seq": 202,
+      "scene": "D1_S",
+      "t": 10,
+      "response_id": "chatcmpl-resp_03aa35e5bbc8392e016b31feb62c4c87d0ac69da62654a82f1",
+      "magpie_request_id": "432951ea-0a1e-4404-9dd3-83f4355368f0",
+      "magpie_cost_usd": 0.019592,
+      "status": "200"
+    },
+    {
+      "seq": 203,
+      "scene": "D1_S",
+      "t": 15,
+      "response_id": "chatcmpl-resp_04bac07f7a6f6f40016b31fec2b15c87d0a72f6f45285df045",
+      "magpie_request_id": "60b1b977-e1c2-4ef6-a0a0-4defffdafcba",
+      "magpie_cost_usd": 0.018472,
+      "status": "200"
+    },
+    {
+      "seq": 204,
+      "scene": "D1_S",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0fa71386e09b5d9c016b31fecc0d5487d0ab4e561639c4bc1e",
+      "magpie_request_id": "8853bd8f-bb3c-42f7-aca5-8a6ca5d289ce",
+      "magpie_cost_usd": 0.018152,
+      "status": "200"
+    },
+    {
+      "seq": 205,
+      "scene": "D1_S",
+      "t": 25,
+      "response_id": "chatcmpl-resp_073f114fce09f4f9016b31fed4106487d0afbc96d8bdf83fe5",
+      "magpie_request_id": "2cc03c76-a715-44bd-ba45-60cb169db084",
+      "magpie_cost_usd": 0.018112,
+      "status": "200"
+    },
+    {
+      "seq": 206,
+      "scene": "D1_S",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0bfd943119b50e27016b31fee0970887d084d6d6d02dad7c7b",
+      "magpie_request_id": "c34534ae-6566-4873-8667-f27085001ed2",
+      "magpie_cost_usd": 0.01836,
+      "status": "200"
+    },
+    {
+      "seq": 207,
+      "scene": "D1_S",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0f70250d85af4993016b31fee6f39487d0859431a861061735",
+      "magpie_request_id": "a1e7397c-58ed-4565-b9ee-97b02abc0a7b",
+      "magpie_cost_usd": 0.021088,
+      "status": "200"
+    },
+    {
+      "seq": 208,
+      "scene": "D1_S",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0de39722052339be016b31feeee15487d08ff6af06fde67a7a",
+      "magpie_request_id": "24c55cc3-197b-464a-8064-e7ef933d1f22",
+      "magpie_cost_usd": 0.020616,
+      "status": "200"
+    },
+    {
+      "seq": 209,
+      "scene": "D1_S",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0f62773ef350b461016b31fef9a44487d0ac0849a6a622a77c",
+      "magpie_request_id": "27c571a6-50c0-4988-9d01-f9bd264a2d85",
+      "magpie_cost_usd": 0.019936,
+      "status": "200"
+    },
+    {
+      "seq": 210,
+      "scene": "D1_S",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0ef762039808ef54016b31ff050d3487d0ab7a9db6209030b4",
+      "magpie_request_id": "197390ac-2de3-4c0a-baf2-9c7fa7f3983b",
+      "magpie_cost_usd": 0.019936,
+      "status": "200"
+    },
+    {
+      "seq": 211,
+      "scene": "D1_S",
+      "t": 55,
+      "response_id": "chatcmpl-resp_053626df7c57196c016b31ff11e3d887d0836e4cab18e61cfb",
+      "magpie_request_id": "e7121891-4bdc-4d9d-9e92-e1bb28409a27",
+      "magpie_cost_usd": 0.021688,
+      "status": "200"
+    },
+    {
+      "seq": 212,
+      "scene": "D1_S",
+      "t": 60,
+      "response_id": "chatcmpl-resp_01490f834be0be59016b31ff1b941087d0b5242ae210fb3ebb",
+      "magpie_request_id": "01f5f3ae-7943-40b6-bc88-442bd2da7be9",
+      "magpie_cost_usd": 0.020288,
+      "status": "200"
+    },
+    {
+      "seq": 213,
+      "scene": "D1_S",
+      "t": 65,
+      "response_id": "chatcmpl-resp_032ae8664bf9861d016b31ff23108087d08ddab51adc695860",
+      "magpie_request_id": "0e18a797-488b-4d59-81c7-96b9128303f7",
+      "magpie_cost_usd": 0.019976,
+      "status": "200"
+    },
+    {
+      "seq": 214,
+      "scene": "D1_S",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0d00ffb658433219016b31ff2876a087d0aeed43607a2ac812",
+      "magpie_request_id": "0d6228d6-259d-4ca2-918b-38646b1b44f6",
+      "magpie_cost_usd": 0.023352,
+      "status": "200"
+    },
+    {
+      "seq": 215,
+      "scene": "D1_S",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0924643439ed8653016b31ff33652887d0be0639a313bc6f45",
+      "magpie_request_id": "99e0aa85-119c-421e-b0f7-547f16dd56f1",
+      "magpie_cost_usd": 0.02216,
+      "status": "200"
+    },
+    {
+      "seq": 216,
+      "scene": "D1_S",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0d56d1127f852fe8016b31ff40df2887d0a68223cb5a7d02c9",
+      "magpie_request_id": "8ac85998-5b75-4b26-8997-22722949ad5c",
+      "magpie_cost_usd": 0.024448,
+      "status": "200"
+    },
+    {
+      "seq": 217,
+      "scene": "D1_S",
+      "t": 85,
+      "response_id": "chatcmpl-resp_03c9af09bf124ef8016b31ff4958b087d0b726e85e2fd925aa",
+      "magpie_request_id": "5717a286-e2fc-4267-9501-a2cf6f89b187",
+      "magpie_cost_usd": 0.024256,
+      "status": "200"
+    },
+    {
+      "seq": 218,
+      "scene": "D1_S",
+      "t": 90,
+      "response_id": "chatcmpl-resp_08153244ada313b8016b31ff50dd8c87d0ab8a538327717dd3",
+      "magpie_request_id": "dad227b9-d611-4e40-9453-974e8217682f",
+      "magpie_cost_usd": 0.024176,
+      "status": "200"
+    },
+    {
+      "seq": 219,
+      "scene": "D1_S",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0fe4c2519f432732016b31ff5a883887d0b63912202b41f9ae",
+      "magpie_request_id": "622257db-7869-4ad4-9b17-a61666e0bb47",
+      "magpie_cost_usd": 0.024256,
+      "status": "200"
+    },
+    {
+      "seq": 220,
+      "scene": "D1_S",
+      "t": 100,
+      "response_id": "chatcmpl-resp_02e7a2a9bc52eaf9016b31ff6438f487d0a1354bbe319b1ae2",
+      "magpie_request_id": "e9777b4f-0e89-4db8-af1c-174f63b85dbd",
+      "magpie_cost_usd": 0.034496,
+      "status": "200"
+    },
+    {
+      "seq": 221,
+      "scene": "D1_S",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0def657209c7d1b0016b31ff6e856887d0ba83bdc5189c617f",
+      "magpie_request_id": "d85ccde6-fb9a-4368-9228-d19ea41e2859",
+      "magpie_cost_usd": 0.039904,
+      "status": "200"
+    },
+    {
+      "seq": 222,
+      "scene": "D1_S",
+      "t": 110,
+      "response_id": "chatcmpl-resp_000df6478f4f334a016b31ff7a9d7c87d0ba2053fded3f5ff2",
+      "magpie_request_id": "771d1faa-30c0-45cb-b4d1-2983cb537ad2",
+      "magpie_cost_usd": 0.042504,
+      "status": "200"
+    },
+    {
+      "seq": 223,
+      "scene": "D1_S",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0fe781a8ccfc4769016b31ff8781f887d09821cd457e909fca",
+      "magpie_request_id": "e1643c17-8151-435c-a1e6-21bac6d9a12f",
+      "magpie_cost_usd": 0.039544,
+      "status": "200"
+    },
+    {
+      "seq": 224,
+      "scene": "D1_S",
+      "t": 120,
+      "response_id": "chatcmpl-resp_07bf0bf24ca042e1016b31ff9f332887d092bedf3b58a5cec4",
+      "magpie_request_id": "192fc7ba-eb14-4631-9a19-c34709dba5fd",
+      "magpie_cost_usd": 0.028104,
+      "status": "200"
+    },
+    {
+      "seq": 225,
+      "scene": "D1_S",
+      "t": 125,
+      "response_id": "chatcmpl-resp_017691e76ce3968f016b31ffacb27487d0b82986c6c00c9e40",
+      "magpie_request_id": "63b023bb-258d-4231-8da7-9385870f61f0",
+      "magpie_cost_usd": 0.043464,
+      "status": "200"
+    },
+    {
+      "seq": 226,
+      "scene": "D1_S",
+      "t": 130,
+      "response_id": "chatcmpl-resp_07ffaa2387e89143016b31ffc9373087d08c47186035213b52",
+      "magpie_request_id": "630c2478-b78c-49c7-be53-cc7ef21c17d8",
+      "magpie_cost_usd": 0.040864,
+      "status": "200"
+    },
+    {
+      "seq": 227,
+      "scene": "D1_S",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0a3637b72c9de068016b31ffe0316c87d0be500f34a8e88e07",
+      "magpie_request_id": "aa28c8a6-cf40-4ba1-8400-df9f3ae9532b",
+      "magpie_cost_usd": 0.042504,
+      "status": "200"
+    },
+    {
+      "seq": 228,
+      "scene": "D1_S",
+      "t": 140,
+      "response_id": "chatcmpl-resp_029e249ddca7c331016b31fff6ce0487d08b6883aa5e3a7521",
+      "magpie_request_id": "04b43b16-085e-41f1-838c-befb51f3a079",
+      "magpie_cost_usd": 0.027704,
+      "status": "200"
+    },
+    {
+      "seq": 229,
+      "scene": "D1_S",
+      "t": 145,
+      "response_id": "chatcmpl-resp_01a4c5fe39acbf44016b3200035bc887d092dedf584f79c30a",
+      "magpie_request_id": "f7066740-b705-4ebb-8b49-829331b335da",
+      "magpie_cost_usd": 0.040984,
+      "status": "200"
+    },
+    {
+      "seq": 230,
+      "scene": "D1_S",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0d47992b7b872dc2016b32001c1aac87d08affbaa3f584d987",
+      "magpie_request_id": "37409dca-2eec-4595-b8da-45c9e34b93c8",
+      "magpie_cost_usd": 0.048704,
+      "status": "200"
+    },
+    {
+      "seq": 231,
+      "scene": "D1_S",
+      "t": 155,
+      "response_id": "chatcmpl-resp_090d19748b769a2f016b320053c28c87d0b254584d0b0ca1c2",
+      "magpie_request_id": "8174624a-d9ae-4786-887a-020b8f3de42f",
+      "magpie_cost_usd": 0.072504,
+      "status": "200"
+    },
+    {
+      "seq": 232,
+      "scene": "D1_S",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0c2fc730b8a8ffce016b320081d6c887d0b6fb8faac81f2ac6",
+      "magpie_request_id": "9162948d-4102-4d97-893e-6ede49060553",
+      "magpie_cost_usd": 0.051224,
+      "status": "200"
+    },
+    {
+      "seq": 233,
+      "scene": "D1_S",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0b7b8677712858e1016b3200a5a3a087d0ac969b946e9f617a",
+      "magpie_request_id": "df36ba28-d884-4338-b188-fc689219fd0a",
+      "magpie_cost_usd": 0.145544,
+      "status": "200"
+    },
+    {
+      "seq": 234,
+      "scene": "D1_S",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0ee563ad5ed3faea016b3200ed2f7887d0924dca765361f361",
+      "magpie_request_id": "76ee29ac-4dcf-4312-91ff-f2f5fda8f115",
+      "magpie_cost_usd": 0.028544,
+      "status": "200"
+    },
+    {
+      "seq": 235,
+      "scene": "D1_S",
+      "t": 175,
+      "response_id": "chatcmpl-resp_0dc3a7d97a6695d1016b32010764cc87d09f1af078ee627bc5",
+      "magpie_request_id": "01344e33-b83d-43e4-ad66-670561d6c8fd",
+      "magpie_cost_usd": 0.084024,
+      "status": "200"
+    },
+    {
+      "seq": 236,
+      "scene": "D1_S",
+      "t": 180,
+      "response_id": "chatcmpl-resp_073e1013cf9bf679016b3201420e6487d0b93beae5fc938278",
+      "magpie_request_id": "7fe51cd4-d09a-4598-8db5-f1067c22f240",
+      "magpie_cost_usd": 0.027224,
+      "status": "200"
+    },
+    {
+      "seq": 237,
+      "scene": "D1_S",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0b28fecb99ef1d3e016b32014d536c87d0b7fd7b847ccfbecf",
+      "magpie_request_id": "f9576b81-435e-4d28-bbef-9ca9c300dd8d",
+      "magpie_cost_usd": 0.027184,
+      "status": "200"
+    },
+    {
+      "seq": 238,
+      "scene": "D1_S",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0ed3ebc9cdce5a30016b3201583b1487d0a2059805fb5d2757",
+      "magpie_request_id": "cb1ccb4b-ec89-4087-a682-556a18363fb1",
+      "magpie_cost_usd": 0.047664,
+      "status": "200"
+    },
+    {
+      "seq": 239,
+      "scene": "D1_S",
+      "t": 195,
+      "response_id": "chatcmpl-resp_025865bffc2b00a5016b3201711cf887d0a32022e9430ed18d",
+      "magpie_request_id": "895aee48-c1f2-4ad7-ba4a-bc2eee641cc4",
+      "magpie_cost_usd": 0.044704,
+      "status": "200"
+    },
+    {
+      "seq": 240,
+      "scene": "D1_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_06a8ff0d178a0caa016b3200a67b7487d0b374f6981a31410d",
+      "magpie_request_id": "30f8d004-3c0b-493f-8e1f-c28acc5ca594",
+      "magpie_cost_usd": 0.021872,
+      "status": "200"
+    },
+    {
+      "seq": 241,
+      "scene": "D1_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0b1b49c14d725ce7016b3200b0149087d0a26cc13eb874e5ac",
+      "magpie_request_id": "61740a62-3225-4eda-a08a-bbfac55ed34c",
+      "magpie_cost_usd": 0.025408,
+      "status": "200"
+    },
+    {
+      "seq": 242,
+      "scene": "D1_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_026b82aba17c262d016b3200bac0b487d0aaabc904f078e3bd",
+      "magpie_request_id": "739dd4c0-4bb6-4ce3-9740-16ab1c5a9503",
+      "magpie_cost_usd": 0.024224,
+      "status": "200"
+    },
+    {
+      "seq": 243,
+      "scene": "D1_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_04fa9d539a4a4929016b3200cc37b087d088263dae86ced57d",
+      "magpie_request_id": "2b5c3357-baa8-43ed-a65c-16f3558c15a9",
+      "magpie_cost_usd": 0.027064,
+      "status": "200"
+    },
+    {
+      "seq": 244,
+      "scene": "D1_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0f664f45ddcf5291016b3200d77d8887d0911a8e867d78590d",
+      "magpie_request_id": "77aef920-46eb-4235-aaef-66de02c85181",
+      "magpie_cost_usd": 0.027064,
+      "status": "200"
+    },
+    {
+      "seq": 245,
+      "scene": "D1_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0e8c71caca065f50016b3200e2079887d0951467e858c6373a",
+      "magpie_request_id": "49f4874c-f9ea-449e-9cb3-908c226e21c6",
+      "magpie_cost_usd": 0.025984,
+      "status": "200"
+    },
+    {
+      "seq": 246,
+      "scene": "D1_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0cc01ac8aa5c7ba2016b3200f54f8c87d0a2fdac1efe657721",
+      "magpie_request_id": "6370e179-7308-464d-9124-2abc72b79455",
+      "magpie_cost_usd": 0.183344,
+      "status": "200"
+    },
+    {
+      "seq": 247,
+      "scene": "D1_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_072a7f6f82d8d7dc016b32014aaf6087d08def1d90a6c9051b",
+      "magpie_request_id": "088a3f9d-017b-4fb3-afc3-816c5bd89cb8",
+      "magpie_cost_usd": 0.183344,
+      "status": "200"
+    },
+    {
+      "seq": 248,
+      "scene": "D1_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0af65e6c0999d3b8016b3201a23d7487d0bff9da29fe612ef9",
+      "magpie_request_id": "c988a6f7-7200-4294-9894-8ec34c45542e",
+      "magpie_cost_usd": 0.026304,
+      "status": "200"
+    },
+    {
+      "seq": 249,
+      "scene": "D1_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0c3ec2199d821ca8016b3201aa1cf487d0a3e9974a07745935",
+      "magpie_request_id": "0f74478a-c75f-40c4-92e4-8697258218af",
+      "magpie_cost_usd": 0.027384,
+      "status": "200"
+    },
+    {
+      "seq": 250,
+      "scene": "D1_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0bc9827a03aa08f7016b3201b472dc87d09932eba502360716",
+      "magpie_request_id": "3a13d7d1-32df-430c-9e42-d5cefe561bdd",
+      "magpie_cost_usd": 0.024544,
+      "status": "200"
+    },
+    {
+      "seq": 251,
+      "scene": "D1_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0a89463064a1c86c016b3201bbe76887d093063147ee5bb26b",
+      "magpie_request_id": "7335b656-f0f9-4f1b-ae45-1ebbd5dce778",
+      "magpie_cost_usd": 0.025624,
+      "status": "200"
+    },
+    {
+      "seq": 252,
+      "scene": "D1_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0c19f28e3e2c40de016b3201c64b5c87d0938d2de48fdfb56f",
+      "magpie_request_id": "08bc93be-a27a-4baf-b972-51076a771d1a",
+      "magpie_cost_usd": 0.027824,
+      "status": "200"
+    },
+    {
+      "seq": 253,
+      "scene": "D1_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0946c3a770f8805d016b3201d2b7f487d0b0ce02ace97bb916",
+      "magpie_request_id": "24028e37-7ad2-4cd4-a055-1a0eeb89a8bd",
+      "magpie_cost_usd": 0.027744,
+      "status": "200"
+    },
+    {
+      "seq": 254,
+      "scene": "D1_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_073effe7e145b5e3016b3201dc8f3887d09add5fa36dbeb7cc",
+      "magpie_request_id": "2c36c6fa-d82f-4d12-ab95-ef72d62fb0f1",
+      "magpie_cost_usd": 0.027144,
+      "status": "200"
+    },
+    {
+      "seq": 255,
+      "scene": "D1_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0e2e33eb986fb5fb016b3201e6c0a087d0adcc71b08159bc04",
+      "magpie_request_id": "79d5c6a5-bea2-4396-b39c-7a963d4468b0",
+      "magpie_cost_usd": 0.026864,
+      "status": "200"
+    },
+    {
+      "seq": 256,
+      "scene": "D1_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0760be501682fa44016b3201f7fda887d0aef071c3b9f91d72",
+      "magpie_request_id": "70bbd087-f6f3-4830-b4e2-459fe91c93d4",
+      "magpie_cost_usd": 0.028592,
+      "status": "200"
+    },
+    {
+      "seq": 257,
+      "scene": "D1_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0b7931ee1c0fc947016b320205ee2487d0a21b9a66742733cb",
+      "magpie_request_id": "1800c300-cc22-4e11-a9da-8e8b773de32e",
+      "magpie_cost_usd": 0.026272,
+      "status": "200"
+    },
+    {
+      "seq": 258,
+      "scene": "D1_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0f5078971fed208a016b320211d4e087d091fb323de924ed89",
+      "magpie_request_id": "e02eac20-8bc5-4b11-92fa-c46d942346ba",
+      "magpie_cost_usd": 0.02664,
+      "status": "200"
+    },
+    {
+      "seq": 259,
+      "scene": "D1_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0157408c67844a4c016b32021b456087d0ba5db4ac737cb079",
+      "magpie_request_id": "d0ed4ae7-21ba-40ab-b976-0cf34a069bbb",
+      "magpie_cost_usd": 0.026408,
+      "status": "200"
+    },
+    {
+      "seq": 260,
+      "scene": "D1_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0628ab8457b13a0e016b32024547e487d0ab294cdb683bd711",
+      "magpie_request_id": "1716d20e-c7f9-499c-9cae-6ffba5f3f0c2",
+      "magpie_cost_usd": 0.024328,
+      "status": "200"
+    },
+    {
+      "seq": 261,
+      "scene": "D1_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_06ff802c808a0531016b32024cf09487d0bdd7afc3df526a6c",
+      "magpie_request_id": "0d3011eb-edf5-440c-983d-4218cbf788ce",
+      "magpie_cost_usd": 0.024696,
+      "status": "200"
+    },
+    {
+      "seq": 262,
+      "scene": "D1_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0167b5bb9c6f6a48016b320256094087d08d4b8a388806b6af",
+      "magpie_request_id": "97e57225-3405-4abe-a819-948d1b6e197e",
+      "magpie_cost_usd": 0.042552,
+      "status": "200"
+    },
+    {
+      "seq": 263,
+      "scene": "D1_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0c03b1e9c0389015016b3202642f8c87d0bcfd9d4a12f114e6",
+      "magpie_request_id": "8e29a250-fdcf-46c9-a130-4f4e8bdadc91",
+      "magpie_cost_usd": 0.025072,
+      "status": "200"
+    },
+    {
+      "seq": 264,
+      "scene": "D1_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0abd8de1cf35e9a6016b32026d67e487d0898a65f8f4ebd8da",
+      "magpie_request_id": "788d4761-ed12-45e1-b5d5-d53e8422bcba",
+      "magpie_cost_usd": 0.022864,
+      "status": "200"
+    },
+    {
+      "seq": 265,
+      "scene": "D1_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0299a1d27b83449f016b320275abd887d0b39db83a7f22c8b2",
+      "magpie_request_id": "caea80e2-f038-4ab4-9528-848920dd1473",
+      "magpie_cost_usd": 0.05676,
+      "status": "200"
+    },
+    {
+      "seq": 266,
+      "scene": "D1_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0f9cfcf7566f2ccd016b32028c723087d082ed1d11544c59ca",
+      "magpie_request_id": "a11e1349-cf26-415d-bfc7-037cf2221e88",
+      "magpie_cost_usd": 0.023872,
+      "status": "200"
+    },
+    {
+      "seq": 267,
+      "scene": "D1_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_028491feed51ddbc016b32029defc087d09563d004798dc5d1",
+      "magpie_request_id": "b7f61dda-9e3f-44b9-a37b-7733829342ea",
+      "magpie_cost_usd": 0.027304,
+      "status": "200"
+    },
+    {
+      "seq": 268,
+      "scene": "D1_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0dea97767d10fc52016b3202aa3f5c87d08a26666cf24ae477",
+      "magpie_request_id": "2542aed0-c749-4b35-9c87-442b5fd1ea58",
+      "magpie_cost_usd": 0.025272,
+      "status": "200"
+    },
+    {
+      "seq": 269,
+      "scene": "D1_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0410ed796cc1a4c9016b3202bcdaa887d09952fa2f5b86365a",
+      "magpie_request_id": "5af17de8-3c8b-4016-8ac1-040921440b82",
+      "magpie_cost_usd": 0.021992,
+      "status": "200"
+    },
+    {
+      "seq": 270,
+      "scene": "D1_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0abb13cc7f86c569016b3202c7a94887d0bad39b448b5a32c3",
+      "magpie_request_id": "d3539f8e-7614-400b-ba2d-1035c8b27a4f",
+      "magpie_cost_usd": 0.021344,
+      "status": "200"
+    },
+    {
+      "seq": 271,
+      "scene": "D1_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0169120df8fa6361016b3202d1153887d0afe5334ad1bedefc",
+      "magpie_request_id": "9523d4d7-500f-4304-96a3-135ee9c4dad0",
+      "magpie_cost_usd": 0.019016,
+      "status": "200"
+    },
+    {
+      "seq": 272,
+      "scene": "D1_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0c496855ba0637d3016b3202ded07487d08dbf9636a86d220e",
+      "magpie_request_id": "a7ef277c-82e8-4573-88cc-181016ef0066",
+      "magpie_cost_usd": 0.01716,
+      "status": "200"
+    },
+    {
+      "seq": 273,
+      "scene": "D1_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_020214fb98e0d1ab016b3202ea865887d0a5c73b47c9901fe2",
+      "magpie_request_id": "57cbbeb6-9a3b-4ea0-b22e-438d14d7e1ce",
+      "magpie_cost_usd": 0.016856,
+      "status": "200"
+    },
+    {
+      "seq": 274,
+      "scene": "D1_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_05565945991c6dd7016b3202f59bb087d08999e356f52231ab",
+      "magpie_request_id": "3632320a-6765-4d16-90d9-29f4c8431c8a",
+      "magpie_cost_usd": 0.017896,
+      "status": "200"
+    },
+    {
+      "seq": 275,
+      "scene": "D1_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_046ea7b35ac3efde016b320303ba7087d0ae85a52d93bbc30b",
+      "magpie_request_id": "d18cda36-0190-4bb3-8e78-a51b61e0a900",
+      "magpie_cost_usd": 0.017016,
+      "status": "200"
+    },
+    {
+      "seq": 276,
+      "scene": "D1_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0c5879427f0514a6016b32030f3d3c87d08326a376a05338c4",
+      "magpie_request_id": "1d7d5119-6a9c-412f-a9d9-3bc2e4abc718",
+      "magpie_cost_usd": 0.016776,
+      "status": "200"
+    },
+    {
+      "seq": 277,
+      "scene": "D1_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_01d966cc995aa402016b32031a539c87d0aff080db51670002",
+      "magpie_request_id": "48f7d582-f92b-47fc-865b-b932708b7775",
+      "magpie_cost_usd": 0.102552,
+      "status": "200"
+    },
+    {
+      "seq": 278,
+      "scene": "D1_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0ef34bcf071d9700016b32034a272087d0861a7a26b777e764",
+      "magpie_request_id": "41405722-91d8-4847-8068-b58d1ef35a77",
+      "magpie_cost_usd": 0.016808,
+      "status": "200"
+    },
+    {
+      "seq": 279,
+      "scene": "D1_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_077b09c015cd9250016b320369e7f887d09a8cc8d3feb71197",
+      "magpie_request_id": "6b729bae-d96c-4626-9cfc-2438801fe061",
+      "magpie_cost_usd": 0.017944,
+      "status": "200"
+    },
+    {
+      "seq": 280,
+      "scene": "D2_L",
+      "t": 0,
+      "response_id": "chatcmpl-resp_05d434c4203a3c59016b3200b820a087d09649485d83f1c07d",
+      "magpie_request_id": "5690ffa6-458c-432a-b2e2-b22e0378e542",
+      "magpie_cost_usd": 0.025904,
+      "status": "200"
+    },
+    {
+      "seq": 281,
+      "scene": "D2_L",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0b51f1af3a58087c016b3200c3a3a487d08e8be0305f719421",
+      "magpie_request_id": "312119f0-32d0-4773-8d41-eb0ff51e84a6",
+      "magpie_cost_usd": 0.026464,
+      "status": "200"
+    },
+    {
+      "seq": 282,
+      "scene": "D2_L",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0cdde66cf1a86ee7016b3200d2ccec87d0984d1c2a1f0313ac",
+      "magpie_request_id": "a152b59c-ce7c-43ab-9955-55befae4aaa6",
+      "magpie_cost_usd": 0.023784,
+      "status": "200"
+    },
+    {
+      "seq": 283,
+      "scene": "D2_L",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0767def641b66323016b3200e471d887d0bbe78d8ec8a51b9a",
+      "magpie_request_id": "4db82526-7190-4e12-a2ce-b268c2099637",
+      "magpie_cost_usd": 0.025384,
+      "status": "200"
+    },
+    {
+      "seq": 284,
+      "scene": "D2_L",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0f88e258b517eace016b3200ecaf5c87d0bcc9d84f739c408e",
+      "magpie_request_id": "f5c750da-4201-4653-ae9e-3b3b203835f6",
+      "magpie_cost_usd": 0.025264,
+      "status": "200"
+    },
+    {
+      "seq": 285,
+      "scene": "D2_L",
+      "t": 25,
+      "response_id": "chatcmpl-resp_046e3908aaca1596016b3200f5e6dc87d0a000da303949e69b",
+      "magpie_request_id": "b862c593-9786-4425-a34a-5ca1ff03572c",
+      "magpie_cost_usd": 0.024864,
+      "status": "200"
+    },
+    {
+      "seq": 286,
+      "scene": "D2_L",
+      "t": 30,
+      "response_id": "chatcmpl-resp_02c440a6d2a01e98016b3200ff794487d09a012527f2c95c62",
+      "magpie_request_id": "34d4631b-90e0-4927-8337-7a26b4282140",
+      "magpie_cost_usd": 0.025136,
+      "status": "200"
+    },
+    {
+      "seq": 287,
+      "scene": "D2_L",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0423ca5fdbe1ef1d016b320108aa1087d0858744136567eec1",
+      "magpie_request_id": "3244189c-7d45-4d29-9a73-d59d14121736",
+      "magpie_cost_usd": 0.025976,
+      "status": "200"
+    },
+    {
+      "seq": 288,
+      "scene": "D2_L",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0c2d86fed7965280016b320112957c87d0accad411a1ba9083",
+      "magpie_request_id": "dd6f8900-04e8-4e8e-bab8-cf02ed677975",
+      "magpie_cost_usd": 0.024656,
+      "status": "200"
+    },
+    {
+      "seq": 289,
+      "scene": "D2_L",
+      "t": 45,
+      "response_id": "chatcmpl-resp_060814728dc366d4016b32011c9a8c87d08d1bb65ee6bf39a9",
+      "magpie_request_id": "a8095834-ce84-4aee-b28f-fbe4153d4624",
+      "magpie_cost_usd": 0.024816,
+      "status": "200"
+    },
+    {
+      "seq": 290,
+      "scene": "D2_L",
+      "t": 50,
+      "response_id": "chatcmpl-resp_06f1efddddd331cb016b320124cbb087d0a41d5a5a91d9cf6d",
+      "magpie_request_id": "3edf15f8-884e-4c53-bebb-341a928d257d",
+      "magpie_cost_usd": 0.026064,
+      "status": "200"
+    },
+    {
+      "seq": 291,
+      "scene": "D2_L",
+      "t": 55,
+      "response_id": "chatcmpl-resp_03e0e5b054bd92a3016b32012eef4087d0a80263564963beb7",
+      "magpie_request_id": "98c56450-f240-4478-8332-1bedee385af7",
+      "magpie_cost_usd": 0.026264,
+      "status": "200"
+    },
+    {
+      "seq": 292,
+      "scene": "D2_L",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0397a44b43ae12ae016b3201389ee887d0b3cae70ce3dd2525",
+      "magpie_request_id": "2c9890cb-d3c0-4586-9431-483a87a50daa",
+      "magpie_cost_usd": 0.025464,
+      "status": "200"
+    },
+    {
+      "seq": 293,
+      "scene": "D2_L",
+      "t": 65,
+      "response_id": "chatcmpl-resp_03faf951e885a626016b320142ae9487d0a0eb222351ac4385",
+      "magpie_request_id": "ffbe915c-cc21-41ad-ad15-7ea354a7962d",
+      "magpie_cost_usd": 0.025824,
+      "status": "200"
+    },
+    {
+      "seq": 294,
+      "scene": "D2_L",
+      "t": 70,
+      "response_id": "chatcmpl-resp_05ef30866c6a8496016b32015bdecc87d0a35adff139236095",
+      "magpie_request_id": "f434d86b-1915-4fe3-9891-66c56e743f2c",
+      "magpie_cost_usd": 0.027304,
+      "status": "200"
+    },
+    {
+      "seq": 295,
+      "scene": "D2_L",
+      "t": 75,
+      "response_id": "chatcmpl-resp_07d39c0336c37ff7016b3201671f5c87d09effa55fac2a57de",
+      "magpie_request_id": "e9a08bbe-9be0-4526-a663-a1e45570eed0",
+      "magpie_cost_usd": 0.028344,
+      "status": "200"
+    },
+    {
+      "seq": 296,
+      "scene": "D2_L",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0465ae0e11320e1e016b320177c5a887d0b9bcd2a8d5a2a3de",
+      "magpie_request_id": "f17e6fa1-ff4b-4d29-9066-acd453904d76",
+      "magpie_cost_usd": 0.183376,
+      "status": "200"
+    },
+    {
+      "seq": 297,
+      "scene": "D2_L",
+      "t": 85,
+      "response_id": "chatcmpl-resp_040eb9f5b09cb4ea016b3201cf20e487d0b31ba102ea50c918",
+      "magpie_request_id": "90020ce0-fcde-426f-a4e3-5ae3525024ce",
+      "magpie_cost_usd": 0.031976,
+      "status": "200"
+    },
+    {
+      "seq": 298,
+      "scene": "D2_L",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0871e00a36199eef016b3201dd0b2c87d0af1fa28152999dfe",
+      "magpie_request_id": "2bcf5d31-a539-4a2a-8470-adecfdafd607",
+      "magpie_cost_usd": 0.030416,
+      "status": "200"
+    },
+    {
+      "seq": 299,
+      "scene": "D2_L",
+      "t": 95,
+      "response_id": "chatcmpl-resp_009201fce7d9328c016b3201ea312487d081002da63cb23daf",
+      "magpie_request_id": "2df99c66-41c7-4bed-b72f-ad21bb545220",
+      "magpie_cost_usd": 0.032304,
+      "status": "200"
+    },
+    {
+      "seq": 300,
+      "scene": "D2_L",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0f9d0914ab90ac2c016b3201f7fd2887d0a83b94a0b823a250",
+      "magpie_request_id": "b713fb40-7150-4f42-826d-bbe6f0e273f2",
+      "magpie_cost_usd": 0.027896,
+      "status": "200"
+    },
+    {
+      "seq": 301,
+      "scene": "D2_L",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0bb0dd8eb729fed6016b320203293c87d0bf86736eb22f134f",
+      "magpie_request_id": "d16bf1a5-7cde-4141-8189-01c915390f91",
+      "magpie_cost_usd": 0.030256,
+      "status": "200"
+    },
+    {
+      "seq": 302,
+      "scene": "D2_L",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0c78d0e8ec2033f0016b32021f9f5087d0b092299d881c5a2c",
+      "magpie_request_id": "5802c2c3-dc21-49c6-9c8d-58caa71c9f69",
+      "magpie_cost_usd": 0.125408,
+      "status": "200"
+    },
+    {
+      "seq": 303,
+      "scene": "D2_L",
+      "t": 115,
+      "response_id": "chatcmpl-resp_00016656ec4d7fee016b320258f0a887d086663077e8537f05",
+      "magpie_request_id": "87062a6d-8efd-427e-98fb-ef1a65ab6cec",
+      "magpie_cost_usd": 0.02672,
+      "status": "200"
+    },
+    {
+      "seq": 304,
+      "scene": "D2_L",
+      "t": 120,
+      "response_id": "chatcmpl-resp_05044be7d314f8cc016b3202628ee087d0937badf29f38485b",
+      "magpie_request_id": "efdbab48-0a78-4f16-90ab-9adb9ea5c2a4",
+      "magpie_cost_usd": 0.03104,
+      "status": "200"
+    },
+    {
+      "seq": 305,
+      "scene": "D2_L",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0ef4cdf7881849cf016b3202754e4c87d0abcec89b314b5ddd",
+      "magpie_request_id": "933d9ef5-ffdf-4d46-afbe-68c83fd61731",
+      "magpie_cost_usd": 0.104672,
+      "status": "200"
+    },
+    {
+      "seq": 306,
+      "scene": "D2_L",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0b367ed676908c35016b3202a41c7487d0a414b8304c0a4e61",
+      "magpie_request_id": "bbb24126-6f15-492a-925d-f86e7cbbf654",
+      "magpie_cost_usd": 0.079072,
+      "status": "200"
+    },
+    {
+      "seq": 307,
+      "scene": "D2_L",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0470ce7794669904016b3202c7f9f087d08e582b8ab87cb88e",
+      "magpie_request_id": "cad8aa3b-1888-4016-9127-e5327ebb0e4d",
+      "magpie_cost_usd": 0.063224,
+      "status": "200"
+    },
+    {
+      "seq": 308,
+      "scene": "D2_L",
+      "t": 140,
+      "response_id": "chatcmpl-resp_08f6b44be0f91e7e016b3202e413bc87d088550659f7b2c53c",
+      "magpie_request_id": "22617dbe-ff3b-4552-8e2e-defabd0bf521",
+      "magpie_cost_usd": 0.02568,
+      "status": "200"
+    },
+    {
+      "seq": 309,
+      "scene": "D2_L",
+      "t": 145,
+      "response_id": "chatcmpl-resp_009a45666c2c2cc3016b3202ee5fc087d0b73d32602d4705c2",
+      "magpie_request_id": "edda5d2b-8d97-47f8-b7f2-948467335d6d",
+      "magpie_cost_usd": 0.138872,
+      "status": "200"
+    },
+    {
+      "seq": 310,
+      "scene": "D2_L",
+      "t": 150,
+      "response_id": "chatcmpl-resp_071be8aa768a55c7016b32032d6dd887d0bd64671cc5dea5fd",
+      "magpie_request_id": "fc1cdabd-71d5-4a05-bcf6-86ef2e157589",
+      "magpie_cost_usd": 0.028432,
+      "status": "200"
+    },
+    {
+      "seq": 311,
+      "scene": "D2_L",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0c938cebcfc26489016b320338d99887d094aae0fe1aa37ad3",
+      "magpie_request_id": "dedb79fa-8626-40d9-bf95-c5313aa27e83",
+      "magpie_cost_usd": 0.026872,
+      "status": "200"
+    },
+    {
+      "seq": 312,
+      "scene": "D2_L",
+      "t": 160,
+      "response_id": "chatcmpl-resp_033e8863630651a6016b320341415887d0a06c1d543fa0e480",
+      "magpie_request_id": "ec3e75b6-5827-44a7-9881-d8c9077a4f25",
+      "magpie_cost_usd": 0.024232,
+      "status": "200"
+    },
+    {
+      "seq": 313,
+      "scene": "D2_L",
+      "t": 165,
+      "response_id": "chatcmpl-resp_02241e25909adeb5016b320348f83887d091ab8a4337a60b88",
+      "magpie_request_id": "748f27dd-3ba1-46cb-ad40-038ccc82cdd1",
+      "magpie_cost_usd": 0.104672,
+      "status": "200"
+    },
+    {
+      "seq": 314,
+      "scene": "D2_L",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0dc0cf4a4c76762e016b320377d69c87d0b73fd318f9f7a947",
+      "magpie_request_id": "73e29991-418b-4978-9a83-e724ecaac1e6",
+      "magpie_cost_usd": 0.024472,
+      "status": "200"
+    },
+    {
+      "seq": 315,
+      "scene": "D2_L",
+      "t": 175,
+      "response_id": "chatcmpl-resp_0556327ab175d1f9016b3203880a9487d0821ad367c6feeadd",
+      "magpie_request_id": "119142d9-b6de-471e-bbb7-6d1c71e72f34",
+      "magpie_cost_usd": 0.025152,
+      "status": "200"
+    },
+    {
+      "seq": 316,
+      "scene": "D2_L",
+      "t": 180,
+      "response_id": "chatcmpl-resp_08eda8d3e3b411c5016b3203938c5487d09a06f75a3864fca5",
+      "magpie_request_id": "9d710896-6ca8-4598-8159-9c4964aedba5",
+      "magpie_cost_usd": 0.023832,
+      "status": "200"
+    },
+    {
+      "seq": 317,
+      "scene": "D2_L",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0a95b7dfce2108fb016b32039b3b7887d0a416546717ef4336",
+      "magpie_request_id": "7c501bea-7d1b-441b-b4a5-08b28cfa365e",
+      "magpie_cost_usd": 0.024632,
+      "status": "200"
+    },
+    {
+      "seq": 318,
+      "scene": "D2_L",
+      "t": 190,
+      "response_id": "chatcmpl-resp_089f75f5539b1ba7016b3203a2b23487d086bbe9e1ce211223",
+      "magpie_request_id": "e3b2834b-3bb2-48d1-ae03-1f6d5db74381",
+      "magpie_cost_usd": 0.025112,
+      "status": "200"
+    },
+    {
+      "seq": 319,
+      "scene": "D2_L",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0dca69479109f65b016b3203ae6f5c87d0855a4e0a3f133326",
+      "magpie_request_id": "5b960d15-74f4-4b4f-a0b9-c93e73c6d3c6",
+      "magpie_cost_usd": 0.024592,
+      "status": "200"
+    },
+    {
+      "seq": 320,
+      "scene": "D2_S",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0a8f952985eb1f50016b3200d984a087d08947c135e1687467",
+      "magpie_request_id": "b1a09968-5016-451f-9d15-08f2ebe4eae7",
+      "magpie_cost_usd": 0.02772,
+      "status": "200"
+    },
+    {
+      "seq": 321,
+      "scene": "D2_S",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0bc04ac68551592c016b3200e598c487d0b3da657c1982ac04",
+      "magpie_request_id": "44b536a8-216c-4bec-b4ae-411ada0daab5",
+      "magpie_cost_usd": 0.0308,
+      "status": "200"
+    },
+    {
+      "seq": 322,
+      "scene": "D2_S",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0a4162219ddb3b05016b3200f7261487d0ad90b75fe424b1c1",
+      "magpie_request_id": "1aa8fc9e-3df9-4101-a6c4-383d8dc53af7",
+      "magpie_cost_usd": 0.03324,
+      "status": "200"
+    },
+    {
+      "seq": 323,
+      "scene": "D2_S",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0000fa5bf5604569016b32010c299c87d09fd1ea1ee36aabb7",
+      "magpie_request_id": "f3b45f87-a935-4dd1-badc-290f66229a36",
+      "magpie_cost_usd": 0.031384,
+      "status": "200"
+    },
+    {
+      "seq": 324,
+      "scene": "D2_S",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0d3f259ae6ef0611016b320123aab487d098632b0ea0239a66",
+      "magpie_request_id": "abbbf8aa-0fef-450f-8325-360ac1ff065f",
+      "magpie_cost_usd": 0.026752,
+      "status": "200"
+    },
+    {
+      "seq": 325,
+      "scene": "D2_S",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0b5f5f5508dbdf7f016b3201301c1c87d080afff8b408d3d02",
+      "magpie_request_id": "c04b1856-fe9b-4b83-8664-cef334cc4584",
+      "magpie_cost_usd": 0.025312,
+      "status": "200"
+    },
+    {
+      "seq": 326,
+      "scene": "D2_S",
+      "t": 30,
+      "response_id": "chatcmpl-resp_01c2701ce261be8a016b3201406b8c87d0b9437326ede2146d",
+      "magpie_request_id": "59bac901-fc59-4a3b-a63e-0d18d7c3f951",
+      "magpie_cost_usd": 0.0264,
+      "status": "200"
+    },
+    {
+      "seq": 327,
+      "scene": "D2_S",
+      "t": 35,
+      "response_id": "chatcmpl-resp_07f4c69c372f7653016b32014acc7487d0b1426b3b198b7b29",
+      "magpie_request_id": "592aaf0c-88be-4c0c-9514-045a3a23c5a3",
+      "magpie_cost_usd": 0.104008,
+      "status": "200"
+    },
+    {
+      "seq": 328,
+      "scene": "D2_S",
+      "t": 40,
+      "response_id": "chatcmpl-resp_05b16a80be6114f4016b320193cd6087d083d342f3e08984de",
+      "magpie_request_id": "034e89f0-7387-4575-8213-b4f76b407a71",
+      "magpie_cost_usd": 0.027688,
+      "status": "200"
+    },
+    {
+      "seq": 329,
+      "scene": "D2_S",
+      "t": 45,
+      "response_id": "chatcmpl-resp_054ca2e2045b5bca016b32019f294887d08cba1dddfeaf7ff9",
+      "magpie_request_id": "2988f66e-1484-45f8-88f0-06d1324aca34",
+      "magpie_cost_usd": 0.039856,
+      "status": "200"
+    },
+    {
+      "seq": 330,
+      "scene": "D2_S",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0f9dbfa9a2315d55016b3201b3019887d08e1efc19b12c8f05",
+      "magpie_request_id": "ad78b622-44f5-4d2e-acfb-a4f436c7834f",
+      "magpie_cost_usd": 0.026696,
+      "status": "200"
+    },
+    {
+      "seq": 331,
+      "scene": "D2_S",
+      "t": 55,
+      "response_id": "chatcmpl-resp_05ab083118d5b13e016b3201ca7f1487d08113fc1d28a6ec8e",
+      "magpie_request_id": "47a9689e-b1de-4eb5-b1ef-f253c031c4a5",
+      "magpie_cost_usd": 0.025296,
+      "status": "200"
+    },
+    {
+      "seq": 332,
+      "scene": "D2_S",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0fd5487e42934d26016b3201d736ec87d08e0f6ca98d4bf025",
+      "magpie_request_id": "7ead4820-e606-4a5f-82db-54632586d3b7",
+      "magpie_cost_usd": 0.024776,
+      "status": "200"
+    },
+    {
+      "seq": 333,
+      "scene": "D2_S",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0110a70ef14bf177016b3201de81c087d0b6d7940300fb74e7",
+      "magpie_request_id": "bfa364e7-5717-4dee-86f6-76e7774fbee0",
+      "magpie_cost_usd": 0.024576,
+      "status": "200"
+    },
+    {
+      "seq": 334,
+      "scene": "D2_S",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0db24b94cb744417016b3201f0083487d0ada20a59ee150381",
+      "magpie_request_id": "5e9769f8-82b8-4883-aec8-e6cc77659c6c",
+      "magpie_cost_usd": 0.024576,
+      "status": "200"
+    },
+    {
+      "seq": 335,
+      "scene": "D2_S",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0a4373d8e9237b65016b3201f75fd887d085d5f66f6e7b2c26",
+      "magpie_request_id": "b0b3c7dc-54df-40e7-87bf-de90c7a0a0b0",
+      "magpie_cost_usd": 0.024776,
+      "status": "200"
+    },
+    {
+      "seq": 336,
+      "scene": "D2_S",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0f3b6802d8fd1092016b3202033b9087d094698b29b9f39187",
+      "magpie_request_id": "869e9a97-9b5f-4856-a2bc-ce953507fe3b",
+      "magpie_cost_usd": 0.024256,
+      "status": "200"
+    },
+    {
+      "seq": 337,
+      "scene": "D2_S",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0505d57436215f61016b32020b10f487d08dd3333026234fda",
+      "magpie_request_id": "602f91ac-311d-4aa6-833b-3adbd555c70b",
+      "magpie_cost_usd": 0.024216,
+      "status": "200"
+    },
+    {
+      "seq": 338,
+      "scene": "D2_S",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0e8f75b656d0ef24016b320213568c87d08814003fb4ea363f",
+      "magpie_request_id": "8488f941-77e3-4e31-9594-13d523529809",
+      "magpie_cost_usd": 0.024616,
+      "status": "200"
+    },
+    {
+      "seq": 339,
+      "scene": "D2_S",
+      "t": 95,
+      "response_id": "chatcmpl-resp_03722057990a8b13016b32021c630887d0b4085b14f457fdbb",
+      "magpie_request_id": "9980d9e2-aa6f-488c-8ac8-4e4430a8fe76",
+      "magpie_cost_usd": 0.024616,
+      "status": "200"
+    },
+    {
+      "seq": 340,
+      "scene": "D2_S",
+      "t": 100,
+      "response_id": "chatcmpl-resp_03db09b507b0979c016b320225166487d08d8c0d8d69eb35a5",
+      "magpie_request_id": "c63d70b2-111d-4e80-a859-d0d7060f8426",
+      "magpie_cost_usd": 0.024416,
+      "status": "200"
+    },
+    {
+      "seq": 341,
+      "scene": "D2_S",
+      "t": 105,
+      "response_id": "chatcmpl-resp_05a6f8f4d6414ac0016b32022d1a8c87d08dac613e1a2d49b6",
+      "magpie_request_id": "ca68a9c3-fead-46b3-81e0-a77762ee5f56",
+      "magpie_cost_usd": 0.024456,
+      "status": "200"
+    },
+    {
+      "seq": 342,
+      "scene": "D2_S",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0474fc0d70004a4d016b32023485cc87d0b7a66737b5d1d849",
+      "magpie_request_id": "a7c23171-e2bc-4baf-907e-73db219e65d8",
+      "magpie_cost_usd": 0.023368,
+      "status": "200"
+    },
+    {
+      "seq": 343,
+      "scene": "D2_S",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0346e976dc6166eb016b32023cba5087d0a7bffa31f99af0f3",
+      "magpie_request_id": "7d33fabf-3ee4-4edb-bd11-8045bb6f5e6c",
+      "magpie_cost_usd": 0.024664,
+      "status": "200"
+    },
+    {
+      "seq": 344,
+      "scene": "D2_S",
+      "t": 120,
+      "response_id": "chatcmpl-resp_0c4d846248e176f2016b320243509887d0a4bb8b4372bccb8a",
+      "magpie_request_id": "ba2c59af-aab5-44c2-bf3f-11621394939e",
+      "magpie_cost_usd": 0.02276,
+      "status": "200"
+    },
+    {
+      "seq": 345,
+      "scene": "D2_S",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0de3945d13faa51b016b3202504da087d0a1346b7989447043",
+      "magpie_request_id": "6bd5b344-669d-4fae-9d9a-1b007a2689df",
+      "magpie_cost_usd": 0.182696,
+      "status": "200"
+    },
+    {
+      "seq": 346,
+      "scene": "D2_S",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0df11757b9712490016b3202ab186087d08bbbb6505044870a",
+      "magpie_request_id": "42cbf89c-8c13-42db-9809-00fda666234f",
+      "magpie_cost_usd": 0.0218,
+      "status": "200"
+    },
+    {
+      "seq": 347,
+      "scene": "D2_S",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0d096d08f6c82b5f016b3202b34d6c87d0a0ac85a80f0e5cee",
+      "magpie_request_id": "4ccd13bf-972a-43f4-aec3-52ecb3c5e1a8",
+      "magpie_cost_usd": 0.02156,
+      "status": "200"
+    },
+    {
+      "seq": 348,
+      "scene": "D2_S",
+      "t": 140,
+      "response_id": "chatcmpl-resp_055ea0dd61603faa016b3202bf1f2c87d0999d798324e8726b",
+      "magpie_request_id": "d3e100eb-2832-4a11-b5f4-b14e49f2c4d5",
+      "magpie_cost_usd": 0.020712,
+      "status": "200"
+    },
+    {
+      "seq": 349,
+      "scene": "D2_S",
+      "t": 145,
+      "response_id": "chatcmpl-resp_04feeba1afa31e9e016b3202cb23a887d0bdfb1ca102771414",
+      "magpie_request_id": "34782f02-ee31-44bf-9ce4-dee0db93758c",
+      "magpie_cost_usd": 0.02172,
+      "status": "200"
+    },
+    {
+      "seq": 350,
+      "scene": "D2_S",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0c65591f94064e95016b3202d37b6087d0b26462babb9c14ab",
+      "magpie_request_id": "603579a4-f187-46d4-a89d-b34ada2d5f08",
+      "magpie_cost_usd": 0.020984,
+      "status": "200"
+    },
+    {
+      "seq": 351,
+      "scene": "D2_S",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0f384483cb848bf0016b3202dc4c4087d08b16e94a3315bce7",
+      "magpie_request_id": "3afed9ab-1863-4b76-9128-9fc66046f392",
+      "magpie_cost_usd": 0.020256,
+      "status": "200"
+    },
+    {
+      "seq": 352,
+      "scene": "D2_S",
+      "t": 160,
+      "response_id": "chatcmpl-resp_08ce4f59b9f75f10016b3202e74a4887d0a23e1b4dc1b73857",
+      "magpie_request_id": "48e8e59a-d2d8-41aa-8b71-44e4adda0376",
+      "magpie_cost_usd": 0.021064,
+      "status": "200"
+    },
+    {
+      "seq": 353,
+      "scene": "D2_S",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0c4c5f208e42563e016b3202f4fa2887d08737fb9e9950deb8",
+      "magpie_request_id": "7aea572e-5fbe-47a9-904c-2e72065974a8",
+      "magpie_cost_usd": 0.021472,
+      "status": "200"
+    },
+    {
+      "seq": 354,
+      "scene": "D2_S",
+      "t": 170,
+      "response_id": "chatcmpl-resp_03cc224141bc6439016b3202fcb9a887d095333538114291ee",
+      "magpie_request_id": "777aa7d8-b3b6-40db-960f-b607718ff2d9",
+      "magpie_cost_usd": 0.021608,
+      "status": "200"
+    },
+    {
+      "seq": 355,
+      "scene": "D2_S",
+      "t": 175,
+      "response_id": "chatcmpl-resp_02a18ac981b6f66a016b320308043c87d0b5d893e1818e6175",
+      "magpie_request_id": "03ca2b73-7932-445e-9888-05cab2064fa2",
+      "magpie_cost_usd": 0.022752,
+      "status": "200"
+    },
+    {
+      "seq": 356,
+      "scene": "D2_S",
+      "t": 180,
+      "response_id": "chatcmpl-resp_096ee185874262f5016b320315e1e487d0a551462649df5cfb",
+      "magpie_request_id": "ea796ff6-ce55-40e0-a8d1-210558b16a02",
+      "magpie_cost_usd": 0.039952,
+      "status": "200"
+    },
+    {
+      "seq": 357,
+      "scene": "D2_S",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0557e9853f6ef228016b3203232dfc87d0bdb32e87139d7d55",
+      "magpie_request_id": "fc1cdfe1-aa0b-4c97-ac72-863e4aeb16ed",
+      "magpie_cost_usd": 0.021808,
+      "status": "200"
+    },
+    {
+      "seq": 358,
+      "scene": "D2_S",
+      "t": 190,
+      "response_id": "chatcmpl-resp_00c0cb1e8ece0b85016b32032bcc1c87d09c69044d331d5d42",
+      "magpie_request_id": "57e21518-ef01-4679-a806-001992217214",
+      "magpie_cost_usd": 0.180808,
+      "status": "200"
+    },
+    {
+      "seq": 359,
+      "scene": "D2_S",
+      "t": 195,
+      "response_id": "chatcmpl-resp_00e20e5616250c48016b320383186c87d0b2518e8f9db52592",
+      "magpie_request_id": "df53a21f-9595-4a23-8faa-f05f86fd77db",
+      "magpie_cost_usd": 0.022344,
+      "status": "200"
+    },
+    {
+      "seq": 360,
+      "scene": "D2_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_020f98361823efe8016b32018f08ec87d0b5dbcacc95367172",
+      "magpie_request_id": "3263b6d9-4658-4678-be70-1423bdafce07",
+      "magpie_cost_usd": 0.020136,
+      "status": "200"
+    },
+    {
+      "seq": 361,
+      "scene": "D2_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_00f3c9ab6ff9147d016b32019f299c87d0b61f3a3b4f1fb0ea",
+      "magpie_request_id": "bf48b8e8-3b32-4725-a2b0-5b8513bddb9e",
+      "magpie_cost_usd": 0.021168,
+      "status": "200"
+    },
+    {
+      "seq": 362,
+      "scene": "D2_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0e44ac9da87213c6016b3201a9243c87d0a25e2bb28df1e3e4",
+      "magpie_request_id": "a93a9b6a-dada-470b-945e-4aa263dc7c1a",
+      "magpie_cost_usd": 0.06864,
+      "status": "200"
+    },
+    {
+      "seq": 363,
+      "scene": "D2_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_062450bc9322ab73016b3201c62ba487d0a403ab54b930ed8d",
+      "magpie_request_id": "86580e23-0c7c-4e05-a075-8a70400de6e8",
+      "magpie_cost_usd": 0.019808,
+      "status": "200"
+    },
+    {
+      "seq": 364,
+      "scene": "D2_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0616cb658703da65016b3201cfd50487d09fa9e98c0d368daa",
+      "magpie_request_id": "e983950d-081e-415d-9ed8-25e4237ec4ca",
+      "magpie_cost_usd": 0.019608,
+      "status": "200"
+    },
+    {
+      "seq": 365,
+      "scene": "D2_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0530a73427a5db2d016b3201e50d4c87d092388fc485237a41",
+      "magpie_request_id": "27f8d465-13cf-4e95-a6b3-bbf779912251",
+      "magpie_cost_usd": 0.017624,
+      "status": "200"
+    },
+    {
+      "seq": 366,
+      "scene": "D2_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_045113680349df34016b3201ed1ca887d0afa4d9445a4c8554",
+      "magpie_request_id": "c275a9de-ba4b-4821-8b0d-3cb47099ea14",
+      "magpie_cost_usd": 0.017824,
+      "status": "200"
+    },
+    {
+      "seq": 367,
+      "scene": "D2_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0e897b528835d7e9016b3201fd947c87d08fe485bf0ea09b5e",
+      "magpie_request_id": "f8f60188-2d10-4069-8244-c79ceab9dac5",
+      "magpie_cost_usd": 0.018856,
+      "status": "200"
+    },
+    {
+      "seq": 368,
+      "scene": "D2_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0a9a9e8ed066b3c9016b32020f259487d0852381bab0400802",
+      "magpie_request_id": "a90471f0-3396-4d6e-ae3a-a423d9c26160",
+      "magpie_cost_usd": 0.017688,
+      "status": "200"
+    },
+    {
+      "seq": 369,
+      "scene": "D2_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0941bc485faaa266016b3202168d8887d08d5c6ea5a163f206",
+      "magpie_request_id": "866a0dee-2d19-46f0-a9c4-e95b5c08f851",
+      "magpie_cost_usd": 0.018768,
+      "status": "200"
+    },
+    {
+      "seq": 370,
+      "scene": "D2_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0e74edceecbf6454016b32021ee3d487d0a5803a372896b132",
+      "magpie_request_id": "16d8c66b-820e-4f96-919d-6c2c54358c0e",
+      "magpie_cost_usd": 0.02004,
+      "status": "200"
+    },
+    {
+      "seq": 371,
+      "scene": "D2_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0042eae847c42f45016b32022cbdcc87d0bf81a96cd255c1b3",
+      "magpie_request_id": "9f23f4b1-627d-450a-bcb1-c0468a1236c5",
+      "magpie_cost_usd": 0.020208,
+      "status": "200"
+    },
+    {
+      "seq": 372,
+      "scene": "D2_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_02d206a9a6e24f8a016b320236f19087d0abf6056439a4dea4",
+      "magpie_request_id": "3fcfce8d-8a36-438c-8a6d-c49599b76da7",
+      "magpie_cost_usd": 0.021,
+      "status": "200"
+    },
+    {
+      "seq": 373,
+      "scene": "D2_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0817d1ee14a2b346016b32023fbc8887d0afc4a3ad4fd7057e",
+      "magpie_request_id": "db95486f-2765-4d11-8616-7cd7577fb655",
+      "magpie_cost_usd": 0.020776,
+      "status": "200"
+    },
+    {
+      "seq": 374,
+      "scene": "D2_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_044b93bd1fb310b2016b3202492d3087d09211a6c082227404",
+      "magpie_request_id": "ee753a68-14a3-401f-a8ca-81d8e43002f0",
+      "magpie_cost_usd": 0.023312,
+      "status": "200"
+    },
+    {
+      "seq": 375,
+      "scene": "D2_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0320da410dfe2673016b320254537487d0b595b0304f0ab452",
+      "magpie_request_id": "48c4a101-acf6-43af-a7a3-c91a8bfeb5c2",
+      "magpie_cost_usd": 0.021568,
+      "status": "200"
+    },
+    {
+      "seq": 376,
+      "scene": "D2_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0141ff00105502f9016b3202618f2887d0b9a6683fbb9d0bc0",
+      "magpie_request_id": "a68a18ab-7e06-4eb5-8943-d4cff19f0306",
+      "magpie_cost_usd": 0.02488,
+      "status": "200"
+    },
+    {
+      "seq": 377,
+      "scene": "D2_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0e8b6a0a59324524016b32026b8e8887d090fb2a9269626d1f",
+      "magpie_request_id": "0f7c18bf-7e0b-4f09-a06e-7b8496e9b55a",
+      "magpie_cost_usd": 0.024144,
+      "status": "200"
+    },
+    {
+      "seq": 378,
+      "scene": "D2_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0c20be9fc4400069016b3202834d1487d0bc2f7b3825371800",
+      "magpie_request_id": "d4d4a212-535f-4f2e-9abb-c239afccd17c",
+      "magpie_cost_usd": 0.02568,
+      "status": "200"
+    },
+    {
+      "seq": 379,
+      "scene": "D2_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0914e5259ad7db14016b32029a6b4487d0bf1988a69d840f8c",
+      "magpie_request_id": "56674afb-9ba6-4867-b6f9-38e7fc8421df",
+      "magpie_cost_usd": 0.182152,
+      "status": "200"
+    },
+    {
+      "seq": 380,
+      "scene": "D2_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0653d5ed8dc34aaa016b3202f0681487d0a2128b5cf958c697",
+      "magpie_request_id": "d9716076-9325-4529-80d5-159cb9f34596",
+      "magpie_cost_usd": 0.026696,
+      "status": "200"
+    },
+    {
+      "seq": 381,
+      "scene": "D2_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0fa6956f903fcf30016b3202fed61087d0aedaf5a0c8633ee9",
+      "magpie_request_id": "3e890d8c-1e49-42bb-a17c-6e5fc2dd1526",
+      "magpie_cost_usd": 0.026352,
+      "status": "200"
+    },
+    {
+      "seq": 382,
+      "scene": "D2_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0d0b1508de7675ec016b32030c2a8887d0a605499fbae62f36",
+      "magpie_request_id": "bc2cb2eb-0398-4132-82d8-16f143a794ba",
+      "magpie_cost_usd": 0.02532,
+      "status": "200"
+    },
+    {
+      "seq": 383,
+      "scene": "D2_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_011e5c902f98af39016b320317e26887d0a5cfb617adae7c9a",
+      "magpie_request_id": "10ba630e-375f-492c-bff0-f700aa53bb69",
+      "magpie_cost_usd": 0.02976,
+      "status": "200"
+    },
+    {
+      "seq": 384,
+      "scene": "D2_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_035cd8245c879a2b016b32032b0bf887d0af5449861334d83b",
+      "magpie_request_id": "69aa5302-55bd-4134-8ff3-2da1669bc839",
+      "magpie_cost_usd": 0.028112,
+      "status": "200"
+    },
+    {
+      "seq": 385,
+      "scene": "D2_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0f6d999e73c5f7c0016b320336a0bc87d0bf55bfc63444219b",
+      "magpie_request_id": "0c268a62-9ecb-4ba0-88cc-f69c3ceaa167",
+      "magpie_cost_usd": 0.024376,
+      "status": "200"
+    },
+    {
+      "seq": 386,
+      "scene": "D2_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0455dc50b50a179d016b32034048f487d0b3a7e17b22730045",
+      "magpie_request_id": "8ef6ec90-228f-412a-8762-5b7c73c09519",
+      "magpie_cost_usd": 0.02588,
+      "status": "200"
+    },
+    {
+      "seq": 387,
+      "scene": "D2_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0dd26e5cd41f2448016b3203526d1087d085e103870187d778",
+      "magpie_request_id": "b290b6cc-9b30-4d3b-9b8a-09805aabec4a",
+      "magpie_cost_usd": 0.022288,
+      "status": "200"
+    },
+    {
+      "seq": 388,
+      "scene": "D2_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_06492e68623ae850016b32035a5a7c87d08fc4e09d84ecd97b",
+      "magpie_request_id": "056e52c9-06cf-4bc6-8b3a-e4d24583de38",
+      "magpie_cost_usd": 0.023928,
+      "status": "200"
+    },
+    {
+      "seq": 389,
+      "scene": "D2_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0f5bff9083ab1fa1016b320363a4c487d0807e9b029a3aa334",
+      "magpie_request_id": "0167bcad-df06-48b2-818f-cd5ca85a066e",
+      "magpie_cost_usd": 0.023544,
+      "status": "200"
+    },
+    {
+      "seq": 390,
+      "scene": "D2_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_041cb261b4779f3f016b32036f7b6c87d0972b5fb126972c78",
+      "magpie_request_id": "47c9d180-a492-4ce0-a275-ffd5cf03131f",
+      "magpie_cost_usd": 0.023824,
+      "status": "200"
+    },
+    {
+      "seq": 391,
+      "scene": "D2_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_04c46405c3bd226e016b320380d06887d0afb38aad9a83d3ce",
+      "magpie_request_id": "0d3856f8-e768-44ac-a77d-e25d13347a70",
+      "magpie_cost_usd": 0.164984,
+      "status": "200"
+    },
+    {
+      "seq": 392,
+      "scene": "D2_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0eac65e9181c9cd6016b3203da699087d0b97071350c56d73d",
+      "magpie_request_id": "c315d803-b75d-4836-a21b-dc27f28c0955",
+      "magpie_cost_usd": 0.18216,
+      "status": "200"
+    },
+    {
+      "seq": 393,
+      "scene": "D2_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_00fbe666cd2b6edb016b32042f33d887d09b5d9276f4ab289d",
+      "magpie_request_id": "6a920b39-e107-49f4-82a7-235ee09b2a0f",
+      "magpie_cost_usd": 0.029856,
+      "status": "200"
+    },
+    {
+      "seq": 394,
+      "scene": "D2_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0d587292e124b6a4016b32044c4edc87d09af2d403604a233d",
+      "magpie_request_id": "3aaec11e-d57a-4eb4-ab72-849dc3e52666",
+      "magpie_cost_usd": 0.044592,
+      "status": "200"
+    },
+    {
+      "seq": 395,
+      "scene": "D2_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_0b8c5e640256ff66016b320463762c87d08a088bbe2d0e25bf",
+      "magpie_request_id": "3fe7b773-55fe-4631-8cc3-e0cb0470c6a2",
+      "magpie_cost_usd": 0.125512,
+      "status": "200"
+    },
+    {
+      "seq": 396,
+      "scene": "D2_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0db68dc1d3ce30a5016b32049ce03087d0a663f8245349bd50",
+      "magpie_request_id": "8abf0f3a-e81b-4e63-9c8d-dbcc2cf78e43",
+      "magpie_cost_usd": 0.182816,
+      "status": "200"
+    },
+    {
+      "seq": 397,
+      "scene": "D2_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_068c5410982ea850016b3204f359c887d2a102793c80eb43ae",
+      "magpie_request_id": "1b18e6ee-ef7d-4a50-a1c7-bc453eeaf1b0",
+      "magpie_cost_usd": 0.051312,
+      "status": "200"
+    },
+    {
+      "seq": 398,
+      "scene": "D2_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0f458ed1cb803df4016b3205118e4887d29a7645c3842e25e1",
+      "magpie_request_id": "fba7d378-797e-41ac-9c5b-bbf89be18f8c",
+      "magpie_cost_usd": 0.056672,
+      "status": "200"
+    },
+    {
+      "seq": 399,
+      "scene": "D2_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0c21c5bf2ec7cfad016b3205345ed887d0970c6c4f7667282d",
+      "magpie_request_id": "8a690215-26da-47f9-9afe-105402d6af3f",
+      "magpie_cost_usd": 0.046056,
+      "status": "200"
+    },
+    {
+      "seq": 400,
+      "scene": "E1_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0efec67a7521fe27016b32026c326c87d08935eed3e502458a",
+      "magpie_request_id": "17828f28-1831-4786-a451-a223ec43c02d",
+      "magpie_cost_usd": 0.042,
+      "status": "200"
+    },
+    {
+      "seq": 401,
+      "scene": "E1_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0a8f06172bc92da9016b32028aeb0487d0ac99804a5a28a20d",
+      "magpie_request_id": "4f058d3c-550d-4da0-a816-70896b9385b7",
+      "magpie_cost_usd": 0.03108,
+      "status": "200"
+    },
+    {
+      "seq": 402,
+      "scene": "E1_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0d78b52a4c6ad4a1016b3202a2176087d096e1425cfcb7d068",
+      "magpie_request_id": "1d5a0795-3554-4739-aada-cfce231d3e10",
+      "magpie_cost_usd": 0.03344,
+      "status": "200"
+    },
+    {
+      "seq": 403,
+      "scene": "E1_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_074e216c8950b228016b3202b2e0c887d09a3cd88023a23ee5",
+      "magpie_request_id": "37e3dd69-6280-4b12-8285-ac10fe08e287",
+      "magpie_cost_usd": 0.029424,
+      "status": "200"
+    },
+    {
+      "seq": 404,
+      "scene": "E1_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0f47cc8e034d4d76016b3202c0795887d092742e73467b3849",
+      "magpie_request_id": "ac0d50f5-284d-405d-afa6-5914ef9fe571",
+      "magpie_cost_usd": 0.030368,
+      "status": "200"
+    },
+    {
+      "seq": 405,
+      "scene": "E1_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_08d0044f577ddc27016b3202db059c87d0a78c124b1e1f6184",
+      "magpie_request_id": "dab85259-c4ed-4967-9cfb-cd4822f09852",
+      "magpie_cost_usd": 0.030848,
+      "status": "200"
+    },
+    {
+      "seq": 406,
+      "scene": "E1_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_04d9be519ab29e8a016b3202eb301c87d087935c61147215e6",
+      "magpie_request_id": "3f1a0d01-2b08-458b-89d5-621126358b51",
+      "magpie_cost_usd": 0.029336,
+      "status": "200"
+    },
+    {
+      "seq": 407,
+      "scene": "E1_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_04f3e6fb61fbacc7016b3202f921c487d0b32dedf0cc14f262",
+      "magpie_request_id": "b8a0b971-5660-4d08-8eca-42263996eef0",
+      "magpie_cost_usd": 0.026296,
+      "status": "200"
+    },
+    {
+      "seq": 408,
+      "scene": "E1_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_05fea7c5ba474bf5016b32030116b087d09ef98f1401aae4ef",
+      "magpie_request_id": "13b34514-356e-46db-b4a3-a7a0772d38fc",
+      "magpie_cost_usd": 0.029096,
+      "status": "200"
+    },
+    {
+      "seq": 409,
+      "scene": "E1_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_08e3d736f25d4f85016b32030dab3487d0beeba737e67fac7b",
+      "magpie_request_id": "b217a2fe-e073-4bff-8eb3-9b53a19c3119",
+      "magpie_cost_usd": 0.036616,
+      "status": "200"
+    },
+    {
+      "seq": 410,
+      "scene": "E1_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0d43f7807ea07c47016b320322ee8887d0bc4fb8d2749808f7",
+      "magpie_request_id": "dbb98b32-e4be-4189-b0c0-d2e7dd8bc100",
+      "magpie_cost_usd": 0.031376,
+      "status": "200"
+    },
+    {
+      "seq": 411,
+      "scene": "E1_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0bab3d3332b86d90016b320346fd0887d0a2122503a4d2f391",
+      "magpie_request_id": "f91d9925-f210-4044-9ad2-83b3b8bd876e",
+      "magpie_cost_usd": 0.031576,
+      "status": "200"
+    },
+    {
+      "seq": 412,
+      "scene": "E1_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0fb23bd948fd7803016b320352b73887d0a85d531ccf01c6b1",
+      "magpie_request_id": "86c7a9a0-6430-47b4-bc8f-ad6f9a8a30c2",
+      "magpie_cost_usd": 0.034736,
+      "status": "200"
+    },
+    {
+      "seq": 413,
+      "scene": "E1_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_01ff315f77539195016b32035efcc087d09f01e368c06102c9",
+      "magpie_request_id": "011b921b-d114-4349-884a-5c881aa06243",
+      "magpie_cost_usd": 0.026696,
+      "status": "200"
+    },
+    {
+      "seq": 414,
+      "scene": "E1_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_04fc7f773b8fd751016b32036ffb9487d0a7e8b713e74061fe",
+      "magpie_request_id": "de85568d-108d-4153-9eeb-2096ce2c9e09",
+      "magpie_cost_usd": 0.027896,
+      "status": "200"
+    },
+    {
+      "seq": 415,
+      "scene": "E1_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_08a1c20bc0a3f366016b32037ca61087d09ab48fc1b010ab48",
+      "magpie_request_id": "249618d7-9772-4c6c-ad82-fbcd8be67f42",
+      "magpie_cost_usd": 0.029696,
+      "status": "200"
+    },
+    {
+      "seq": 416,
+      "scene": "E1_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0d9330f9983ecda3016b32038a047087d0887e711883616066",
+      "magpie_request_id": "8345f3ae-f337-4104-9e0b-6e4bf4abb675",
+      "magpie_cost_usd": 0.028256,
+      "status": "200"
+    },
+    {
+      "seq": 417,
+      "scene": "E1_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0f36653e95625ca0016b32039a9fe887d0b3e38effcea16775",
+      "magpie_request_id": "9d8ff078-5264-4b63-b3d1-26992ab42abe",
+      "magpie_cost_usd": 0.026856,
+      "status": "200"
+    },
+    {
+      "seq": 418,
+      "scene": "E1_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_01aeaf34d2c190be016b3203a345c887d09b728781150a35a1",
+      "magpie_request_id": "6c468a12-6d26-45e8-ab00-9ad282c59965",
+      "magpie_cost_usd": 0.025736,
+      "status": "200"
+    },
+    {
+      "seq": 419,
+      "scene": "E1_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_00def12d4e13accf016b3203aa260887d09f30f66bcd73a0f2",
+      "magpie_request_id": "3e92bd78-844d-4cb8-8c81-bfb73bc58fab",
+      "magpie_cost_usd": 0.042496,
+      "status": "200"
+    },
+    {
+      "seq": 420,
+      "scene": "E1_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_02ad557e58c7908a016b3203c7008887d08fdb8a7fcb9ae361",
+      "magpie_request_id": "0594952d-cab8-4e58-9051-12917b5df34d",
+      "magpie_cost_usd": 0.024896,
+      "status": "200"
+    },
+    {
+      "seq": 421,
+      "scene": "E1_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0e4fe37ec655cdf4016b3203cfcf2487d0adc1ad6b6ee5ba31",
+      "magpie_request_id": "a317754c-3d4b-484c-a016-c5327cca9a6f",
+      "magpie_cost_usd": 0.024616,
+      "status": "200"
+    },
+    {
+      "seq": 422,
+      "scene": "E1_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_07ca61a0efce83f5016b3203d9ede887d0a97eb9dd5d29cdb7",
+      "magpie_request_id": "c0befaa5-6b2f-4dcf-a537-f7be4864a0c5",
+      "magpie_cost_usd": 0.099104,
+      "status": "200"
+    },
+    {
+      "seq": 423,
+      "scene": "E1_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0e869169247fc130016b3204048ff887d09be7ee243033fc03",
+      "magpie_request_id": "69f22d11-7ac8-42a3-8b77-7b4437fb57ec",
+      "magpie_cost_usd": 0.024064,
+      "status": "200"
+    },
+    {
+      "seq": 424,
+      "scene": "E1_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_035b57ebaa39595c016b32040be77087d28fb96e4e3abed838",
+      "magpie_request_id": "35b21728-f3fe-4b02-863b-c4e796d47a3e",
+      "magpie_cost_usd": 0.024784,
+      "status": "200"
+    },
+    {
+      "seq": 425,
+      "scene": "E1_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0dad6402d617de4e016b320414c90487d0b7f369d2913b758e",
+      "magpie_request_id": "76523796-18c2-48a5-ae78-6fa945525e1e",
+      "magpie_cost_usd": 0.023496,
+      "status": "200"
+    },
+    {
+      "seq": 426,
+      "scene": "E1_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_058fe3963a2d9db7016b32041e3ff887d0a6fe8147427f9850",
+      "magpie_request_id": "6c065a81-4306-469e-b400-61a8edd55158",
+      "magpie_cost_usd": 0.023976,
+      "status": "200"
+    },
+    {
+      "seq": 427,
+      "scene": "E1_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0643ca533bdfc1ef016b320427e2f487d0ab383c814828fdb4",
+      "magpie_request_id": "d774ec53-4599-4928-919f-d943ffce51a3",
+      "magpie_cost_usd": 0.021792,
+      "status": "200"
+    },
+    {
+      "seq": 428,
+      "scene": "E1_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_07be0eb7df27e984016b32042f251487d08aa3afdeda6886ec",
+      "magpie_request_id": "3014f79d-67bd-4972-a067-89ae5017549a",
+      "magpie_cost_usd": 0.021016,
+      "status": "200"
+    },
+    {
+      "seq": 429,
+      "scene": "E1_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_038567397b13614e016b3204363d8087d19d1af71eef8cdfe1",
+      "magpie_request_id": "81210678-504d-47a0-841f-94ac583157e5",
+      "magpie_cost_usd": 0.020776,
+      "status": "200"
+    },
+    {
+      "seq": 430,
+      "scene": "E1_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0f0825b31aa6082f016b32043c661c87d2901d32d62df9bbc1",
+      "magpie_request_id": "26b964b8-e76f-4bbc-b55c-cc3c84701878",
+      "magpie_cost_usd": 0.021584,
+      "status": "200"
+    },
+    {
+      "seq": 431,
+      "scene": "E1_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0d022991786046ad016b320444420087d28124b6f836c41e62",
+      "magpie_request_id": "120008d2-08cc-47ff-bda4-85da9047b2b3",
+      "magpie_cost_usd": 0.020936,
+      "status": "200"
+    },
+    {
+      "seq": 432,
+      "scene": "E1_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_093d59079fa3d29c016b3204581d8487d2816307909044f622",
+      "magpie_request_id": "4bd9d49e-266d-49e8-886c-8df6e50e90f6",
+      "magpie_cost_usd": 0.021216,
+      "status": "200"
+    },
+    {
+      "seq": 433,
+      "scene": "E1_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0c7c9076193fa776016b320460296887d2a688860b367a0974",
+      "magpie_request_id": "6227d701-e5a9-4f2d-9d30-9e885b0fe030",
+      "magpie_cost_usd": 0.019928,
+      "status": "200"
+    },
+    {
+      "seq": 434,
+      "scene": "E1_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0a8decb98bdbc9ce016b32046cf8dc87d2a0cba428fb04d46e",
+      "magpie_request_id": "ca365316-8597-4614-8a5c-44a27dd94ba5",
+      "magpie_cost_usd": 0.019528,
+      "status": "200"
+    },
+    {
+      "seq": 435,
+      "scene": "E1_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_02964768bf9d58fa016b320476422887d1b6eff2e3cca3eef3",
+      "magpie_request_id": "df2b4df4-1f53-4e25-916f-291333c3422e",
+      "magpie_cost_usd": 0.018952,
+      "status": "200"
+    },
+    {
+      "seq": 436,
+      "scene": "E1_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0f84a710368b4c3b016b32047edf0087d1bfa8c3fccfb2497a",
+      "magpie_request_id": "bdf95638-ed9b-474b-9860-19645a49a418",
+      "magpie_cost_usd": 0.017704,
+      "status": "200"
+    },
+    {
+      "seq": 437,
+      "scene": "E1_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_089858c43de0f7cc016b320496999887d08c721bd8757f40d7",
+      "magpie_request_id": "0b19855a-4cb6-4805-a28d-320f226ef4b4",
+      "magpie_cost_usd": 0.016248,
+      "status": "200"
+    },
+    {
+      "seq": 438,
+      "scene": "E1_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_005b24dd8085d172016b32049f38e887d0aade15e38ee1f305",
+      "magpie_request_id": "5c8ff46d-ab1e-4a6c-ae97-965d62467b72",
+      "magpie_cost_usd": 0.015752,
+      "status": "200"
+    },
+    {
+      "seq": 439,
+      "scene": "E1_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_085da78f89e1e015016b3204a7466887d0a4b3dffed53b0b98",
+      "magpie_request_id": "3e415e60-b6a3-4ae7-a00c-a0fe1ab06ab6",
+      "magpie_cost_usd": 0.014904,
+      "status": "200"
+    },
+    {
+      "seq": 440,
+      "scene": "E1_L",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0700581daec00784016b32026cbd4487d0a9d849baa72339d2",
+      "magpie_request_id": "c0503648-1ab2-449e-b4b8-c56b61bd40da",
+      "magpie_cost_usd": 0.034456,
+      "status": "200"
+    },
+    {
+      "seq": 441,
+      "scene": "E1_L",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0c0509690621b274016b32027cca2087d09d4b0eb6a42f21f1",
+      "magpie_request_id": "fff5ab3d-7299-4cfe-8663-16b373446c1d",
+      "magpie_cost_usd": 0.044416,
+      "status": "200"
+    },
+    {
+      "seq": 442,
+      "scene": "E1_L",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0a62ccc5f56269a9016b320296025c87d0b06b62161da95daa",
+      "magpie_request_id": "0df0e61f-9268-4612-ba9e-9719869544c9",
+      "magpie_cost_usd": 0.04236,
+      "status": "200"
+    },
+    {
+      "seq": 443,
+      "scene": "E1_L",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0232dac29a7d0893016b3202b0395087d081fd00040941165a",
+      "magpie_request_id": "d73d9a7f-81b1-4d7f-b49d-514684cd5c53",
+      "magpie_cost_usd": 0.037008,
+      "status": "200"
+    },
+    {
+      "seq": 444,
+      "scene": "E1_L",
+      "t": 20,
+      "response_id": "chatcmpl-resp_03c294e6566ecb91016b3202c6575487d090c19e05f0564088",
+      "magpie_request_id": "cf1d27a1-d54b-474f-9406-94878d90f2e8",
+      "magpie_cost_usd": 0.180776,
+      "status": "200"
+    },
+    {
+      "seq": 445,
+      "scene": "E1_L",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0f8ab2b09584aa26016b32031e361887d086c85ab0d4a6bb3b",
+      "magpie_request_id": "ab375acf-a4b1-47a2-b903-2eb5fd4164f6",
+      "magpie_cost_usd": 0.033,
+      "status": "200"
+    },
+    {
+      "seq": 446,
+      "scene": "E1_L",
+      "t": 30,
+      "response_id": "chatcmpl-resp_06c354eeb971cf6e016b32032ed40887d096c01eeb18651b34",
+      "magpie_request_id": "9d9cff43-8261-4844-9f7b-2e5865f61844",
+      "magpie_cost_usd": 0.032152,
+      "status": "200"
+    },
+    {
+      "seq": 447,
+      "scene": "E1_L",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0039ca246b36e735016b32033c80a487d09bb2dbfa5fa97fa3",
+      "magpie_request_id": "34c56717-4095-4861-9275-e777a31bddb2",
+      "magpie_cost_usd": 0.026992,
+      "status": "200"
+    },
+    {
+      "seq": 448,
+      "scene": "E1_L",
+      "t": 40,
+      "response_id": "chatcmpl-resp_00de0fc7cb4626ed016b320348074c87d08192d4707cbe138a",
+      "magpie_request_id": "2925b46b-7a8f-4a5a-a8eb-5af507270212",
+      "magpie_cost_usd": 0.180776,
+      "status": "200"
+    },
+    {
+      "seq": 449,
+      "scene": "E1_L",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0ecdf544d95279df016b32039cf51c87d0be47fc0e2bb7a983",
+      "magpie_request_id": "5200ebb8-fccf-4542-9c21-488796d291fd",
+      "magpie_cost_usd": 0.042704,
+      "status": "200"
+    },
+    {
+      "seq": 450,
+      "scene": "E1_L",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0096d44a886aa184016b3203b5449087d08a900c9a71689e07",
+      "magpie_request_id": "55084d01-0ba8-4523-af5d-ca9b7bf61b4e",
+      "magpie_cost_usd": 0.054464,
+      "status": "200"
+    },
+    {
+      "seq": 451,
+      "scene": "E1_L",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0147cb85df71e29f016b3203d30f6487d0b093ac5e1ddd6ae9",
+      "magpie_request_id": "c8ba3e9d-3d8b-4716-8872-038a225488d5",
+      "magpie_cost_usd": 0.044816,
+      "status": "200"
+    },
+    {
+      "seq": 452,
+      "scene": "E1_L",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0038f3ab73ecb8e4016b3203e8f99087d0af90ecbb8bc8214a",
+      "magpie_request_id": "c1bcd6a7-5187-4ace-bf49-4edf0daeff9a",
+      "magpie_cost_usd": 0.0416,
+      "status": "200"
+    },
+    {
+      "seq": 453,
+      "scene": "E1_L",
+      "t": 65,
+      "response_id": "chatcmpl-resp_013cae26b58720a5016b3203fff43887d09d525a52cb5d822e",
+      "magpie_request_id": "8672bcc1-3d35-443b-a78a-884bce77e800",
+      "magpie_cost_usd": 0.032048,
+      "status": "200"
+    },
+    {
+      "seq": 454,
+      "scene": "E1_L",
+      "t": 70,
+      "response_id": "chatcmpl-resp_03c9931b1de3c0cb016b32042a732c87d0ae8e9645f4bf9bf8",
+      "magpie_request_id": "e7ac257e-6489-4c7d-bd68-cef03f8b902d",
+      "magpie_cost_usd": 0.180752,
+      "status": "200"
+    },
+    {
+      "seq": 455,
+      "scene": "E1_L",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0f4728fa2685d572016b320481956c87d0b14ffb7d8dd118f0",
+      "magpie_request_id": "37acd584-ece7-4919-bea8-e8a5468807d3",
+      "magpie_cost_usd": 0.025336,
+      "status": "200"
+    },
+    {
+      "seq": 456,
+      "scene": "E1_L",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0a8e63a395afccc4016b32048b300487d09cd9423ff4b362cd",
+      "magpie_request_id": "a9e21e5c-4b15-4834-832c-e9830c62d030",
+      "magpie_cost_usd": 0.04556,
+      "status": "200"
+    },
+    {
+      "seq": 457,
+      "scene": "E1_L",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0d16994fd6cb5646016b3204a88bfc87d19b6469de72aeea87",
+      "magpie_request_id": "f7eff6a4-73f4-4fbd-8ee5-824704dd1572",
+      "magpie_cost_usd": 0.02864,
+      "status": "200"
+    },
+    {
+      "seq": 458,
+      "scene": "E1_L",
+      "t": 90,
+      "response_id": "chatcmpl-resp_05ffe8abc2f8e4eb016b3204b9690c87d2a7b53527597c6b5b",
+      "magpie_request_id": "5563abea-946f-4da9-8c13-21d1634a170a",
+      "magpie_cost_usd": 0.034344,
+      "status": "200"
+    },
+    {
+      "seq": 459,
+      "scene": "E1_L",
+      "t": 95,
+      "response_id": "chatcmpl-resp_058a68f6325bdc2a016b3204c9b52087d188523f361ffc9bd6",
+      "magpie_request_id": "f153ba99-7377-4d9c-b62d-80100d848427",
+      "magpie_cost_usd": 0.030664,
+      "status": "200"
+    },
+    {
+      "seq": 460,
+      "scene": "E1_L",
+      "t": 100,
+      "response_id": "chatcmpl-resp_005f3a0a22484a14016b3204f1b96487d0942ddeac5f365e68",
+      "magpie_request_id": "ac73af47-bf9d-4036-bd19-becb294228f5",
+      "magpie_cost_usd": 0.04988,
+      "status": "200"
+    },
+    {
+      "seq": 461,
+      "scene": "E1_L",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0e2583f098ca92c8016b32050ac9c087d09fa67a403f8e1add",
+      "magpie_request_id": "e46d0dda-ff72-47b0-ae60-1a1db5eeaf5f",
+      "magpie_cost_usd": 0.03392,
+      "status": "200"
+    },
+    {
+      "seq": 462,
+      "scene": "E1_L",
+      "t": 110,
+      "response_id": "chatcmpl-resp_08e8c15900e06b35016b320569d78c87d09a1461ea187a48ec",
+      "magpie_request_id": "06c08611-cef6-45de-9e52-1ca4d60e9e5f",
+      "magpie_cost_usd": 0.164742,
+      "status": "200"
+    },
+    {
+      "seq": 463,
+      "scene": "E1_L",
+      "t": 115,
+      "response_id": "chatcmpl-resp_00ee2e69bcde682c016b3205c04c2487d0944b50dc887f5565",
+      "magpie_request_id": "46b265cd-7d5a-4eb8-926b-756fe32177a4",
+      "magpie_cost_usd": 0.032232,
+      "status": "200"
+    },
+    {
+      "seq": 464,
+      "scene": "E1_L",
+      "t": 120,
+      "response_id": "chatcmpl-resp_018341a0f5eccbfa016b3205ce9b7487d08553629a75b01320",
+      "magpie_request_id": "85e56bad-4638-43ea-8442-5f2d8ac61b2c",
+      "magpie_cost_usd": 0.033248,
+      "status": "200"
+    },
+    {
+      "seq": 465,
+      "scene": "E1_L",
+      "t": 125,
+      "response_id": "chatcmpl-resp_00053e2d0510087c016b3205de295087d2aad5ddadfa88513b",
+      "magpie_request_id": "daec828d-04d8-4e93-a6b1-66031f8be71e",
+      "magpie_cost_usd": 0.025208,
+      "status": "200"
+    },
+    {
+      "seq": 466,
+      "scene": "E1_L",
+      "t": 130,
+      "response_id": "chatcmpl-resp_08fca557941a78d2016b3205e737f887d2a6a4069fd1c67ca2",
+      "magpie_request_id": "c45b5a02-a27b-4724-a441-e8d959c80d2a",
+      "magpie_cost_usd": 0.023936,
+      "status": "200"
+    },
+    {
+      "seq": 467,
+      "scene": "E1_L",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0617eee8b7338d54016b3205ef980087d2a8d8b600d4e90df8",
+      "magpie_request_id": "f4f50f6a-8e52-4a93-9e6d-1e9331eb5743",
+      "magpie_cost_usd": 0.022696,
+      "status": "200"
+    },
+    {
+      "seq": 468,
+      "scene": "E1_L",
+      "t": 140,
+      "response_id": "chatcmpl-resp_04225d0a95305277016b3205f9a3ec87d081f2f9a54bedfc51",
+      "magpie_request_id": "d777b926-bdad-4245-b931-540dc3d36748",
+      "magpie_cost_usd": 0.026576,
+      "status": "200"
+    },
+    {
+      "seq": 469,
+      "scene": "E1_L",
+      "t": 145,
+      "response_id": "chatcmpl-resp_03dcbcff01684c3d016b3206088de087d0bc21860bd3939b1c",
+      "magpie_request_id": "6569f829-5908-4a80-9b96-869ddef9ee99",
+      "magpie_cost_usd": 0.030624,
+      "status": "200"
+    },
+    {
+      "seq": 470,
+      "scene": "E1_L",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0bea0ad496659599016b320625097487d08305213483483700",
+      "magpie_request_id": "5068b81e-18bc-471a-92de-2c9caf12d00d",
+      "magpie_cost_usd": 0.180136,
+      "status": "200"
+    },
+    {
+      "seq": 471,
+      "scene": "E1_L",
+      "t": 155,
+      "response_id": "chatcmpl-resp_039a18a3e555f482016b3206829b8c87d083f2551f541c08b6",
+      "magpie_request_id": "b7481bbf-c7f3-4eb3-a5c4-a17c966f2994",
+      "magpie_cost_usd": 0.033312,
+      "status": "200"
+    },
+    {
+      "seq": 472,
+      "scene": "E1_L",
+      "t": 160,
+      "response_id": "chatcmpl-resp_07839dc2776bf603016b320696364487d0b3ac7476cc331192",
+      "magpie_request_id": "903beb2c-eb35-48c3-a62a-ae2644d0bea6",
+      "magpie_cost_usd": 0.025952,
+      "status": "200"
+    },
+    {
+      "seq": 473,
+      "scene": "E1_L",
+      "t": 165,
+      "response_id": "chatcmpl-resp_021db54c71f81f9e016b3206a49a5c87d0bc6d0d57745c0cfe",
+      "magpie_request_id": "aa44037f-c8e3-4f5b-a0dc-b0490122d3d5",
+      "magpie_cost_usd": 0.025312,
+      "status": "200"
+    },
+    {
+      "seq": 474,
+      "scene": "E1_L",
+      "t": 170,
+      "response_id": "chatcmpl-resp_01a45d19f5e21441016b3206ba580087d29f25177ec2b81139",
+      "magpie_request_id": "87b87213-bc5b-4828-92c1-98caa92992b4",
+      "magpie_cost_usd": 0.030248,
+      "status": "200"
+    },
+    {
+      "seq": 475,
+      "scene": "E1_L",
+      "t": 175,
+      "response_id": "chatcmpl-resp_055ce6f45a45d397016b3206cea5dc87d183ff06506d707003",
+      "magpie_request_id": "bfe17953-94a4-499c-a41d-48dbbb0f456d",
+      "magpie_cost_usd": 0.021592,
+      "status": "200"
+    },
+    {
+      "seq": 476,
+      "scene": "E1_L",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0c304a6c6cdae70a016b3206daf01c87d0b9c93ec3bc29e98c",
+      "magpie_request_id": "47e1b7e1-f1a7-4f9f-ae3f-4ffe71b6d137",
+      "magpie_cost_usd": 0.021712,
+      "status": "200"
+    },
+    {
+      "seq": 477,
+      "scene": "E1_L",
+      "t": 185,
+      "response_id": "chatcmpl-resp_005cc247af5fe9f5016b3206ea2b5087d18dda6f16231d61fe",
+      "magpie_request_id": "c734952c-0074-494a-9479-5db19d9d7f47",
+      "magpie_cost_usd": 0.024312,
+      "status": "200"
+    },
+    {
+      "seq": 478,
+      "scene": "E1_L",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0d7de5df9feb9431016b3206f5868c87d0bc6d1c1a2833c4c0",
+      "magpie_request_id": "02113831-9028-4328-aebd-c074353d2a2f",
+      "magpie_cost_usd": 0.019952,
+      "status": "200"
+    },
+    {
+      "seq": 479,
+      "scene": "E1_L",
+      "t": 195,
+      "response_id": "chatcmpl-resp_05db22346910e9b8016b3206fe728087d09bfca3c050e89d1c",
+      "magpie_request_id": "78980c09-b44e-4f66-8b66-a3e6947692ac",
+      "magpie_cost_usd": 0.019632,
+      "status": "200"
+    },
+    {
+      "seq": 480,
+      "scene": "E2_S",
+      "t": 0,
+      "response_id": "chatcmpl-resp_02213f61df7da5e4016b320376674087d0888d95b510b52f96",
+      "magpie_request_id": "6f193894-c5e4-48d9-b624-3e65b0cb438f",
+      "magpie_cost_usd": 0.025176,
+      "status": "200"
+    },
+    {
+      "seq": 481,
+      "scene": "E2_S",
+      "t": 5,
+      "response_id": "chatcmpl-resp_025c95c7603107e5016b32037e68e887d09b2dde70d53ed3c6",
+      "magpie_request_id": "f7cbc16c-9190-4727-ac79-082060bce60c",
+      "magpie_cost_usd": 0.024376,
+      "status": "200"
+    },
+    {
+      "seq": 482,
+      "scene": "E2_S",
+      "t": 10,
+      "response_id": "chatcmpl-resp_09b3e9452aaa1588016b3203881b4887d0ab0fd3bee5f43be1",
+      "magpie_request_id": "6489bc1a-bec0-4971-bbd2-7486f6129b80",
+      "magpie_cost_usd": 0.025536,
+      "status": "200"
+    },
+    {
+      "seq": 483,
+      "scene": "E2_S",
+      "t": 15,
+      "response_id": "chatcmpl-resp_05b2ffff830ee29d016b320390808487d0bd0fb0161b1f5c7e",
+      "magpie_request_id": "232c576b-5b7f-4856-9a6d-c925f837d559",
+      "magpie_cost_usd": 0.023616,
+      "status": "200"
+    },
+    {
+      "seq": 484,
+      "scene": "E2_S",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0363c9a2c373772f016b32039b7cbc87d0b248498d26b9a973",
+      "magpie_request_id": "7042e155-3658-42c4-b21b-77c4cb4d1541",
+      "magpie_cost_usd": 0.124696,
+      "status": "200"
+    },
+    {
+      "seq": 485,
+      "scene": "E2_S",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0c5edb772464c8c4016b3203d2dd0c87d0aff8a3be692f9fa3",
+      "magpie_request_id": "558be6d3-331c-4279-a61c-14b02394b713",
+      "magpie_cost_usd": 0.024736,
+      "status": "200"
+    },
+    {
+      "seq": 486,
+      "scene": "E2_S",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0739707de27bd7b5016b3203e3a9e887d1a4d5024d6319a039",
+      "magpie_request_id": "d3f1c896-d0ed-45db-98b6-2ba36d6f8f8e",
+      "magpie_cost_usd": 0.024496,
+      "status": "200"
+    },
+    {
+      "seq": 487,
+      "scene": "E2_S",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0a1ec918f5c1649c016b3203fd75a087d0b7cd3c6844639691",
+      "magpie_request_id": "b86d273c-9348-4dc7-883f-183a8ebf1dc6",
+      "magpie_cost_usd": 0.024496,
+      "status": "200"
+    },
+    {
+      "seq": 488,
+      "scene": "E2_S",
+      "t": 40,
+      "response_id": "chatcmpl-resp_03a20c1fce1a3a94016b32040ed55887d2bdf2aefbd828b1e8",
+      "magpie_request_id": "959b660a-e4c6-4d5f-aca4-d0ffe57224b6",
+      "magpie_cost_usd": 0.024696,
+      "status": "200"
+    },
+    {
+      "seq": 489,
+      "scene": "E2_S",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0e5cde20b753cf96016b3204178d7c87d1a1d10eb5037319f2",
+      "magpie_request_id": "97bd4ecf-eceb-4b75-898a-d07c686368c2",
+      "magpie_cost_usd": 0.023976,
+      "status": "200"
+    },
+    {
+      "seq": 490,
+      "scene": "E2_S",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0d1e40829ae511f3016b32042079b887d28ac9a1c69d29fc5f",
+      "magpie_request_id": "80700596-c54f-4dd6-aa82-67444db8577d",
+      "magpie_cost_usd": 0.026096,
+      "status": "200"
+    },
+    {
+      "seq": 491,
+      "scene": "E2_S",
+      "t": 55,
+      "response_id": "chatcmpl-resp_01c8cfef5194732f016b320439741887d0809ee189c381218c",
+      "magpie_request_id": "90422728-5dda-41ce-a5e5-10151cd3d956",
+      "magpie_cost_usd": 0.024056,
+      "status": "200"
+    },
+    {
+      "seq": 492,
+      "scene": "E2_S",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0c7245ccd44a30b9016b32044120dc87d0855ed024f9e315f7",
+      "magpie_request_id": "9790c760-acec-4d8c-a065-2340c0eeddff",
+      "magpie_cost_usd": 0.025256,
+      "status": "200"
+    },
+    {
+      "seq": 493,
+      "scene": "E2_S",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0b0650d4eacf9680016b320449755487d0ae8400d3e0d146ff",
+      "magpie_request_id": "c6d2a0c2-8b12-48ba-80b2-18fe45aae29c",
+      "magpie_cost_usd": 0.024256,
+      "status": "200"
+    },
+    {
+      "seq": 494,
+      "scene": "E2_S",
+      "t": 70,
+      "response_id": "chatcmpl-resp_02faa07f0cdfdb4d016b3204516d6487d09ffd9f85ac45948e",
+      "magpie_request_id": "18f06760-0487-46d6-98db-d7ed761b8f94",
+      "magpie_cost_usd": 0.025056,
+      "status": "200"
+    },
+    {
+      "seq": 495,
+      "scene": "E2_S",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0a3ad7fc7c278047016b3204789ba487d0b3ffbc5a527fc1ef",
+      "magpie_request_id": "ecd4a1bc-5488-424e-9bc2-ac089168c1ed",
+      "magpie_cost_usd": 0.025056,
+      "status": "200"
+    },
+    {
+      "seq": 496,
+      "scene": "E2_S",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0235de1fbb777a26016b320485311c87d2986c7d459b6c29a6",
+      "magpie_request_id": "fb4471fc-9ee5-4086-b335-5d61f1dc1918",
+      "magpie_cost_usd": 0.023376,
+      "status": "200"
+    },
+    {
+      "seq": 497,
+      "scene": "E2_S",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0d9cd54b4158a39f016b32048d95d887d08829195e9f70b15e",
+      "magpie_request_id": "d97630a8-99be-4449-8c67-3fac0babebb2",
+      "magpie_cost_usd": 0.025496,
+      "status": "200"
+    },
+    {
+      "seq": 498,
+      "scene": "E2_S",
+      "t": 90,
+      "response_id": "chatcmpl-resp_081c24348af0161f016b32049991dc87d09c3c94846922abd6",
+      "magpie_request_id": "36f1a022-2199-47da-8878-f4f07a10635f",
+      "magpie_cost_usd": 0.095456,
+      "status": "200"
+    },
+    {
+      "seq": 499,
+      "scene": "E2_S",
+      "t": 95,
+      "response_id": "chatcmpl-resp_03fc46fa129d4bb8016b3204da97c887d0ba0340c30cebaf56",
+      "magpie_request_id": "1c1290a1-07ff-44e2-9e8d-b78b7b107ff9",
+      "magpie_cost_usd": 0.023536,
+      "status": "200"
+    },
+    {
+      "seq": 500,
+      "scene": "E2_S",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0d44610be5ff258a016b3204e2977487d1a7dbd1d01972054d",
+      "magpie_request_id": "0c6b1162-72bf-49cf-9f3f-639dc1279eb3",
+      "magpie_cost_usd": 0.024296,
+      "status": "200"
+    },
+    {
+      "seq": 501,
+      "scene": "E2_S",
+      "t": 105,
+      "response_id": "chatcmpl-resp_0f552063c17b3703016b3204ea605887d1a6ed63b51a1047b4",
+      "magpie_request_id": "ad597849-6d89-46f6-8d28-85c3c05e94ef",
+      "magpie_cost_usd": 0.023496,
+      "status": "200"
+    },
+    {
+      "seq": 502,
+      "scene": "E2_S",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0079ed07b84d4209016b3205198b2887d0a28b62b5b33ffdcb",
+      "magpie_request_id": "5a0f8397-cd0b-4fee-8801-f3f2647771d5",
+      "magpie_cost_usd": 0.025936,
+      "status": "200"
+    },
+    {
+      "seq": 503,
+      "scene": "E2_S",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0077d99b7aa1d9d2016b3205225ef487d1a0928001217e51d3",
+      "magpie_request_id": "c4094e66-4836-46ee-b82c-d6c91a4ecf55",
+      "magpie_cost_usd": 0.026336,
+      "status": "200"
+    },
+    {
+      "seq": 504,
+      "scene": "E2_S",
+      "t": 120,
+      "response_id": "chatcmpl-resp_090364a89bae11a5016b320547169887d29df750eaaf33dd55",
+      "magpie_request_id": "56e6fba5-e64c-4c7e-9a46-fbdf5d6d7dde",
+      "magpie_cost_usd": 0.025896,
+      "status": "200"
+    },
+    {
+      "seq": 505,
+      "scene": "E2_S",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0e2b839dff75f6e2016b32055b351487d09fca5603dcd65eea",
+      "magpie_request_id": "313ba7fd-68ac-4c6f-ade1-f505789465b9",
+      "magpie_cost_usd": 0.023456,
+      "status": "200"
+    },
+    {
+      "seq": 506,
+      "scene": "E2_S",
+      "t": 130,
+      "response_id": "chatcmpl-resp_09ca9bc032b74e24016b3205635c4487d0abb3caf790c9b647",
+      "magpie_request_id": "c7bae49e-d3c4-4980-bb9f-e81b7f8bb514",
+      "magpie_cost_usd": 0.024816,
+      "status": "200"
+    },
+    {
+      "seq": 507,
+      "scene": "E2_S",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0ec742a2aa162bca016b32056c065087d099146806f665006d",
+      "magpie_request_id": "5980b4ab-9eab-4bf9-b527-04d0f47022d9",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 508,
+      "scene": "E2_S",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0b263e82b00a4411016b3205c2628c87d08fc1a2d42528be63",
+      "magpie_request_id": "af57d380-4564-45e0-abd9-fd4404a684ff",
+      "magpie_cost_usd": 0.159464,
+      "status": "200"
+    },
+    {
+      "seq": 509,
+      "scene": "E2_S",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0b76eb843cc41dda016b32060e5b0887d1b7709b0506589b0f",
+      "magpie_request_id": "2d45580c-5205-4a2f-9795-a86d6b2f56e5",
+      "magpie_cost_usd": 0.044344,
+      "status": "200"
+    },
+    {
+      "seq": 510,
+      "scene": "E2_S",
+      "t": 150,
+      "response_id": "chatcmpl-resp_00917d117921fa5a016b32062d1aa087d2beb2a2ac5c452c29",
+      "magpie_request_id": "1cb9aeab-9b7b-49fa-a701-26f2ddb564ce",
+      "magpie_cost_usd": 0.034704,
+      "status": "200"
+    },
+    {
+      "seq": 511,
+      "scene": "E2_S",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0a2be46e377ab2c2016b320642c4d087d084eee50dfdb32d20",
+      "magpie_request_id": "f797bcae-d46b-4224-8ff3-c1aaaaa5496e",
+      "magpie_cost_usd": 0.034944,
+      "status": "200"
+    },
+    {
+      "seq": 512,
+      "scene": "E2_S",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0a8b51582cbf4ab9016b3206564aa887d28b0ffefdfceef86d",
+      "magpie_request_id": "bf190b2f-cbdf-4ebe-9611-6468559599a7",
+      "magpie_cost_usd": 0.027384,
+      "status": "200"
+    },
+    {
+      "seq": 513,
+      "scene": "E2_S",
+      "t": 165,
+      "response_id": "chatcmpl-resp_08f9a4e96cf2cd7b016b320664310c87d1acda6d77c75a0d5d",
+      "magpie_request_id": "ea1bee07-dcaa-4c81-9519-0cb6642bf593",
+      "magpie_cost_usd": 0.025224,
+      "status": "200"
+    },
+    {
+      "seq": 514,
+      "scene": "E2_S",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0a8b665195d09569016b32066de74c87d1bf8ca4e57f94cdd2",
+      "magpie_request_id": "562f53c8-4d71-48f7-ae23-f393919e4f42",
+      "magpie_cost_usd": 0.026904,
+      "status": "200"
+    },
+    {
+      "seq": 515,
+      "scene": "E2_S",
+      "t": 175,
+      "response_id": "chatcmpl-resp_002e73ee081f1175016b320678c23487d095d48ca52fc05a30",
+      "magpie_request_id": "75970b10-feec-41d3-b3d8-93315bcdfa02",
+      "magpie_cost_usd": 0.146104,
+      "status": "200"
+    },
+    {
+      "seq": 516,
+      "scene": "E2_S",
+      "t": 180,
+      "response_id": "chatcmpl-resp_04501254115ca3af016b3206bc5e3087d0b3bff3dd1b452fa3",
+      "magpie_request_id": "426810fd-43f2-4f70-88d2-b3c8c7a6c45c",
+      "magpie_cost_usd": 0.024424,
+      "status": "200"
+    },
+    {
+      "seq": 517,
+      "scene": "E2_S",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0c1140a7185b89b0016b3206c3b97887d0ae925a0058f3e96c",
+      "magpie_request_id": "6b04e587-6fb0-4ae0-b5b2-4f2528256789",
+      "magpie_cost_usd": 0.025904,
+      "status": "200"
+    },
+    {
+      "seq": 518,
+      "scene": "E2_S",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0348a33e8998026e016b3206cda69487d0a02f572dbd64e97f",
+      "magpie_request_id": "7e52b4ea-b78e-4a0b-aabc-f75d88159683",
+      "magpie_cost_usd": 0.116144,
+      "status": "200"
+    },
+    {
+      "seq": 519,
+      "scene": "E2_S",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0fe1e2c561d68f37016b3207008c8c87d2bbbe90af7d20c652",
+      "magpie_request_id": "dc409c70-6b57-4930-b622-6620da7ac771",
+      "magpie_cost_usd": 0.023248,
+      "status": "200"
+    },
+    {
+      "seq": 520,
+      "scene": "E2_L",
+      "t": 0,
+      "response_id": "chatcmpl-resp_032d21e04b2ee99d016b320392936c87d0a08d4ea0f9e99903",
+      "magpie_request_id": "8f1a781f-8f1b-4fab-ab62-fec675df0a31",
+      "magpie_cost_usd": 0.026496,
+      "status": "200"
+    },
+    {
+      "seq": 521,
+      "scene": "E2_L",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0bbbb1fae2da600e016b3203b4a83087d087e19f5fa941dafd",
+      "magpie_request_id": "3193310f-3f9a-4097-bbd9-8c8addce3174",
+      "magpie_cost_usd": 0.025616,
+      "status": "200"
+    },
+    {
+      "seq": 522,
+      "scene": "E2_L",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0f558032b8083fb0016b3203bd816087d0a48181b90ac64c04",
+      "magpie_request_id": "5365e7c0-64cc-4d3c-840a-7b407b910fb1",
+      "magpie_cost_usd": 0.028096,
+      "status": "200"
+    },
+    {
+      "seq": 523,
+      "scene": "E2_L",
+      "t": 15,
+      "response_id": "chatcmpl-resp_05c025519bb2f530016b3203c6b12487d0850f802d492839bd",
+      "magpie_request_id": "bc647774-70e1-4903-9eaf-e1b2bd66d456",
+      "magpie_cost_usd": 0.028376,
+      "status": "200"
+    },
+    {
+      "seq": 524,
+      "scene": "E2_L",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0364fbce9b876647016b3203d20ff087d0b4d4ad8a74e7cdf1",
+      "magpie_request_id": "d731d99a-e12d-439f-bab9-a0c1211c4721",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 525,
+      "scene": "E2_L",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0495ec3d90703225016b3204269cd487d09cc0799a503a0461",
+      "magpie_request_id": "4824995f-d27c-488e-94e5-d36f5bc725a3",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 526,
+      "scene": "E2_L",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0c62514970cca3df016b32047e595887d09218f3306e48832f",
+      "magpie_request_id": "e87cf0a6-88d2-412a-9c39-7f147e3a6022",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 527,
+      "scene": "E2_L",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0af136afd0bfc4c6016b3204d37d0087d09243927809b07038",
+      "magpie_request_id": "cb591be0-e5dc-4fd7-8962-9066e74f0c37",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 528,
+      "scene": "E2_L",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0dfd3896a91ed103016b32057dba1487d0999a7e1e3a3f4696",
+      "magpie_request_id": "5d3e72cf-d75e-45ab-ba50-82691755a727",
+      "magpie_cost_usd": 0.164838,
+      "status": "200"
+    },
+    {
+      "seq": 529,
+      "scene": "E2_L",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0315a0f68c7c79d4016b3205d498e087d08f693d71693572dc",
+      "magpie_request_id": "04c1d8c7-50e5-4120-9bfc-1811f1a63529",
+      "magpie_cost_usd": 0.028096,
+      "status": "200"
+    },
+    {
+      "seq": 530,
+      "scene": "E2_L",
+      "t": 50,
+      "response_id": "chatcmpl-resp_071f646757b18fb9016b3205e7411087d2b4dbbddb605210ea",
+      "magpie_request_id": "13052255-a2d9-490d-a5ec-8265db36fe04",
+      "magpie_cost_usd": 0.024576,
+      "status": "200"
+    },
+    {
+      "seq": 531,
+      "scene": "E2_L",
+      "t": 55,
+      "response_id": "chatcmpl-resp_03f9dee2cc803d33016b3205efd67c87d190cba1f5a984c6f0",
+      "magpie_request_id": "a86694cc-ea87-4146-9ebb-fd63be07e4b8",
+      "magpie_cost_usd": 0.028576,
+      "status": "200"
+    },
+    {
+      "seq": 532,
+      "scene": "E2_L",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0f059cafd6308472016b3205fb1d0887d2be82a13c5b26cb92",
+      "magpie_request_id": "2be0ea72-3ece-4645-b35c-b042463c32a9",
+      "magpie_cost_usd": 0.026776,
+      "status": "200"
+    },
+    {
+      "seq": 533,
+      "scene": "E2_L",
+      "t": 65,
+      "response_id": "chatcmpl-resp_002dc6704cdbee1d016b32060b1fa487d0b620403ee94c7073",
+      "magpie_request_id": "64a0a71c-7724-46ca-a843-a9d7d6dd86e5",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 534,
+      "scene": "E2_L",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0ee4fca8a4372f25016b320665efc087d1b568385aaffe69c1",
+      "magpie_request_id": "c848269d-9ec6-4265-a8af-7d073161cfb1",
+      "magpie_cost_usd": 0.025136,
+      "status": "200"
+    },
+    {
+      "seq": 535,
+      "scene": "E2_L",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0167c511d3cad98f016b320670bcd087d0ac058f14b8502dbd",
+      "magpie_request_id": "5121edeb-d45a-4167-9222-ed3ba400af0f",
+      "magpie_cost_usd": 0.030216,
+      "status": "200"
+    },
+    {
+      "seq": 536,
+      "scene": "E2_L",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0df0ace4c6ecb37e016b32067fcbe087d0958ce6e601ff6bf2",
+      "magpie_request_id": "34348596-600e-4dca-8d7d-03095bde1922",
+      "magpie_cost_usd": 0.027736,
+      "status": "200"
+    },
+    {
+      "seq": 537,
+      "scene": "E2_L",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0814b9540ddab058016b32068d37a887d081b47aa58487a6f3",
+      "magpie_request_id": "ab4e920f-7da7-4721-a9b7-59afc67937bb",
+      "magpie_cost_usd": 0.027136,
+      "status": "200"
+    },
+    {
+      "seq": 538,
+      "scene": "E2_L",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0ef226cbbb03d666016b3206a4032487d0a4dc6b3a199571be",
+      "magpie_request_id": "afedf4ac-2655-4e1d-a55e-cead496abf34",
+      "magpie_cost_usd": 0.028256,
+      "status": "200"
+    },
+    {
+      "seq": 539,
+      "scene": "E2_L",
+      "t": 95,
+      "response_id": "chatcmpl-resp_00cced5ed25802fd016b3206ae0e5c87d0be659295cdd9da75",
+      "magpie_request_id": "d504b8fa-7a2d-4a7e-bb86-97b041d69a9d",
+      "magpie_cost_usd": 0.026536,
+      "status": "200"
+    },
+    {
+      "seq": 540,
+      "scene": "E2_L",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0a2165277b784b98016b3206b8312087d09f7a7c179aa9491e",
+      "magpie_request_id": "ef66bb67-2d4a-46f4-acee-0f174bd4ad5a",
+      "magpie_cost_usd": 0.026096,
+      "status": "200"
+    },
+    {
+      "seq": 541,
+      "scene": "E2_L",
+      "t": 105,
+      "response_id": "chatcmpl-resp_085e7111410f9aa3016b3206c079f487d09692bd66bf3213e0",
+      "magpie_request_id": "656b136f-ca25-4c02-94b6-93aa26b6f5cc",
+      "magpie_cost_usd": 0.026816,
+      "status": "200"
+    },
+    {
+      "seq": 542,
+      "scene": "E2_L",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0e5f285e2b2a4c5e016b3206cab20c87d08010cadcb84b8440",
+      "magpie_request_id": "d2879402-c307-4a6a-a4c8-99dbfc01c90e",
+      "magpie_cost_usd": 0.026656,
+      "status": "200"
+    },
+    {
+      "seq": 543,
+      "scene": "E2_L",
+      "t": 115,
+      "response_id": "chatcmpl-resp_042f393be068fcf7016b3206d341f087d083505e1d1ef34a92",
+      "magpie_request_id": "2ef70d6e-a2b0-4474-bf6c-f03e54030a21",
+      "magpie_cost_usd": 0.025096,
+      "status": "200"
+    },
+    {
+      "seq": 544,
+      "scene": "E2_L",
+      "t": 120,
+      "response_id": "chatcmpl-resp_086f898529611614016b3206e3652087d28e16fc1109d9d8ae",
+      "magpie_request_id": "1b431151-38b3-44a6-8276-35e9b302e897",
+      "magpie_cost_usd": 0.024976,
+      "status": "200"
+    },
+    {
+      "seq": 545,
+      "scene": "E2_L",
+      "t": 125,
+      "response_id": "chatcmpl-resp_01cd186a344a2b58016b3206ed301887d0b88f022bbf8b20bd",
+      "magpie_request_id": "1d25f727-d9cf-4f99-a227-13eb599b3575",
+      "magpie_cost_usd": 0.104656,
+      "status": "200"
+    },
+    {
+      "seq": 546,
+      "scene": "E2_L",
+      "t": 130,
+      "response_id": "chatcmpl-resp_04017c9897e111e7016b320719c01c87d0b0515301be075b61",
+      "magpie_request_id": "466c89dc-026f-44e7-a839-9ced7a737eee",
+      "magpie_cost_usd": 0.181576,
+      "status": "200"
+    },
+    {
+      "seq": 547,
+      "scene": "E2_L",
+      "t": 135,
+      "response_id": "chatcmpl-resp_09cfd03e9656c894016b32076de35c87d0bb638637e22921a6",
+      "magpie_request_id": "5d1ba6e5-1d47-41e6-bc03-ae94d3a02949",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 548,
+      "scene": "E2_L",
+      "t": 140,
+      "response_id": "chatcmpl-resp_080a4d54f853c742016b3207c2491087d08f629cd955784d4b",
+      "magpie_request_id": "3ce99606-eca7-4f28-bf8b-508d8dd0419c",
+      "magpie_cost_usd": 0.139736,
+      "status": "200"
+    },
+    {
+      "seq": 549,
+      "scene": "E2_L",
+      "t": 145,
+      "response_id": "chatcmpl-resp_058347cdd7ff0817016b3208008a6487d085918080d400c615",
+      "magpie_request_id": "c21c44ec-3cf2-41c6-8b0a-372a45ef04a9",
+      "magpie_cost_usd": 0.027816,
+      "status": "200"
+    },
+    {
+      "seq": 550,
+      "scene": "E2_L",
+      "t": 150,
+      "response_id": "chatcmpl-resp_00871d6097492a39016b32080b324087d09dec598fcbdc88c5",
+      "magpie_request_id": "a6c29a6a-72a1-4edb-bbb7-da0c00a0ebea",
+      "magpie_cost_usd": 0.028056,
+      "status": "200"
+    },
+    {
+      "seq": 551,
+      "scene": "E2_L",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0dfa9f8d929fc91a016b3208161bd887d1a54ceaf55c4eaff8",
+      "magpie_request_id": "89ba1e14-e00d-4067-9c5e-096521e82022",
+      "magpie_cost_usd": 0.024936,
+      "status": "200"
+    },
+    {
+      "seq": 552,
+      "scene": "E2_L",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0af79256d2163780016b32081f3fe487d2925c685ca7e99a03",
+      "magpie_request_id": "d3b81c42-986b-414d-a11a-674c5163b22c",
+      "magpie_cost_usd": 0.025136,
+      "status": "200"
+    },
+    {
+      "seq": 553,
+      "scene": "E2_L",
+      "t": 165,
+      "response_id": "chatcmpl-resp_067dd0427c93abf5016b320828450c87d2bc028b8fdb2fbeb7",
+      "magpie_request_id": "05272625-fa98-457c-95a8-ce4ce3a18713",
+      "magpie_cost_usd": 0.025736,
+      "status": "200"
+    },
+    {
+      "seq": 554,
+      "scene": "E2_L",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0f4f614ffcd50cc6016b320830701887d2b3d206321e32d3e7",
+      "magpie_request_id": "2feaed2e-965f-4e36-b3bd-d51ee2d7fd57",
+      "magpie_cost_usd": 0.026296,
+      "status": "200"
+    },
+    {
+      "seq": 555,
+      "scene": "E2_L",
+      "t": 175,
+      "response_id": "chatcmpl-resp_0065a8c1afca303d016b32083f164087d28103c3a3cc97f282",
+      "magpie_request_id": "0d48c9a1-1614-467d-9096-1b08b03537f0",
+      "magpie_cost_usd": 0.025896,
+      "status": "200"
+    },
+    {
+      "seq": 556,
+      "scene": "E2_L",
+      "t": 180,
+      "response_id": "chatcmpl-resp_0b1dc134cb54097b016b320849361887d2b6909c1b63886537",
+      "magpie_request_id": "be968160-b4f2-4250-8572-84922825527d",
+      "magpie_cost_usd": 0.025104,
+      "status": "200"
+    },
+    {
+      "seq": 557,
+      "scene": "E2_L",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0dd8bd8f114cf76a016b320852f80c87d1a648bc5042423ab5",
+      "magpie_request_id": "8f3a4f10-15a4-42aa-a382-424d37ad0781",
+      "magpie_cost_usd": 0.029304,
+      "status": "200"
+    },
+    {
+      "seq": 558,
+      "scene": "E2_L",
+      "t": 190,
+      "response_id": "chatcmpl-resp_024b98ed9d137728016b32085eb5e087d1a4234686710f6fa4",
+      "magpie_request_id": "b0f71bc4-5237-4f6d-88a3-81b0032c3028",
+      "magpie_cost_usd": 0.063224,
+      "status": "200"
+    },
+    {
+      "seq": 559,
+      "scene": "E2_L",
+      "t": 195,
+      "response_id": "chatcmpl-resp_06577432a3b5a5a4016b3208844a7c87d19a935c88fd24a8f9",
+      "magpie_request_id": "396073ec-aed6-4ec7-af45-fefd5f1b3328",
+      "magpie_cost_usd": 0.038944,
+      "status": "200"
+    },
+    {
+      "seq": 560,
+      "scene": "E2_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_017979d8377e4ce7016b3203b6c3ec87d0bcceaf83c84282b6",
+      "magpie_request_id": "d9c581f6-1593-43fd-8dfe-4d377a2aaa74",
+      "magpie_cost_usd": 0.048176,
+      "status": "200"
+    },
+    {
+      "seq": 561,
+      "scene": "E2_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_0747ed4b8cee577b016b3203cc18b087d0acbed95a163250ea",
+      "magpie_request_id": "728c6283-a2d7-4f45-817e-3e75215654ee",
+      "magpie_cost_usd": 0.024176,
+      "status": "200"
+    },
+    {
+      "seq": 562,
+      "scene": "E2_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0cce48cdc044d9d2016b3203d2d37887d08d4863412ebf1010",
+      "magpie_request_id": "4d878708-4a1c-4618-b949-20a8a6cf0d17",
+      "magpie_cost_usd": 0.025376,
+      "status": "200"
+    },
+    {
+      "seq": 563,
+      "scene": "E2_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_079d18d04396a00c016b3203db6ae887d2a92638e59906bbb6",
+      "magpie_request_id": "50c086af-c322-454c-8dec-4ab599220ebd",
+      "magpie_cost_usd": 0.026136,
+      "status": "200"
+    },
+    {
+      "seq": 564,
+      "scene": "E2_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0f6710e8aceafa71016b3203eac1c487d181ff205882cb013f",
+      "magpie_request_id": "4a4d0307-ae60-4f58-b6be-245848ae64ad",
+      "magpie_cost_usd": 0.027936,
+      "status": "200"
+    },
+    {
+      "seq": 565,
+      "scene": "E2_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_09796ba4d4b7a475016b3203f691d087d2bd99c226e7afd65f",
+      "magpie_request_id": "8531b70b-42d7-4c90-85ab-c25305e1af45",
+      "magpie_cost_usd": 0.024776,
+      "status": "200"
+    },
+    {
+      "seq": 566,
+      "scene": "E2_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0fde8ebbaed5c745016b320403494c87d0a1b48ad4cee6b34f",
+      "magpie_request_id": "a4e3277d-a040-4d24-9605-02a67e9ea4b3",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 567,
+      "scene": "E2_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_05fc53dc6d4b9d18016b320457fca087d2a1dfe6d71541402e",
+      "magpie_request_id": "0e4fa835-5aac-4d98-9d21-36f88e92647e",
+      "magpie_cost_usd": 0.025056,
+      "status": "200"
+    },
+    {
+      "seq": 568,
+      "scene": "E2_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0e6db0a57519a65e016b3204601abc87d1b49590c88ede63ca",
+      "magpie_request_id": "6abd6b01-109e-4ab3-b812-4150fca73461",
+      "magpie_cost_usd": 0.024256,
+      "status": "200"
+    },
+    {
+      "seq": 569,
+      "scene": "E2_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0c63808a6f6d1b3a016b320468f0b487d0829d49fc656fbcc2",
+      "magpie_request_id": "85c49ffb-62b0-4edf-a4e7-5439dc80aa25",
+      "magpie_cost_usd": 0.025616,
+      "status": "200"
+    },
+    {
+      "seq": 570,
+      "scene": "E2_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_096699fc2f34d3e3016b32047123b087d09c4be463beb4233d",
+      "magpie_request_id": "f7977204-6781-4cb3-b776-70c0e32c73ee",
+      "magpie_cost_usd": 0.027256,
+      "status": "200"
+    },
+    {
+      "seq": 571,
+      "scene": "E2_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_06f560f93ce23e66016b32047aa28c87d093b998d9ea045650",
+      "magpie_request_id": "3253da10-ed5b-42cd-ba8e-fb984560b05e",
+      "magpie_cost_usd": 0.027616,
+      "status": "200"
+    },
+    {
+      "seq": 572,
+      "scene": "E2_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0f928a6518448c8d016b320485f9b887d294565fd6331124cd",
+      "magpie_request_id": "4ce78fc2-7cea-4a29-9215-36e9523260e3",
+      "magpie_cost_usd": 0.026776,
+      "status": "200"
+    },
+    {
+      "seq": 573,
+      "scene": "E2_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0fb0d4bdc9fdd756016b32048eceb487d1a7284409f6de11bf",
+      "magpie_request_id": "e09ae40c-12c7-4794-bff4-607f9dc53faf",
+      "magpie_cost_usd": 0.031016,
+      "status": "200"
+    },
+    {
+      "seq": 574,
+      "scene": "E2_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_03681dbe7ce8da47016b32049f620887d2b469d176b66af07e",
+      "magpie_request_id": "b4f798c9-9039-469b-987f-7c7e8612e321",
+      "magpie_cost_usd": 0.026896,
+      "status": "200"
+    },
+    {
+      "seq": 575,
+      "scene": "E2_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_0e1188770a94bc11016b3204aea6e487d29a4fb909ce187456",
+      "magpie_request_id": "f592837e-0e80-47a4-8ade-1c543897f268",
+      "magpie_cost_usd": 0.027896,
+      "status": "200"
+    },
+    {
+      "seq": 576,
+      "scene": "E2_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_038cc6f4217567b3016b3204bc278c87d0a923d7679ffe7544",
+      "magpie_request_id": "9b9c6f48-1ff6-4d33-85d8-2bc9d60beb61",
+      "magpie_cost_usd": 0.028896,
+      "status": "200"
+    },
+    {
+      "seq": 577,
+      "scene": "E2_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_019208bdd12a9e18016b3204c82fd087d2bd759fcf19c728a7",
+      "magpie_request_id": "48643c0a-ef9a-491e-aa8e-592820c1eac6",
+      "magpie_cost_usd": 0.029856,
+      "status": "200"
+    },
+    {
+      "seq": 578,
+      "scene": "E2_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0b725b71a8359867016b3204d3b21887d09a1b89b1b369e409",
+      "magpie_request_id": "4be9136d-3352-4beb-8a5e-450277a120ab",
+      "magpie_cost_usd": 0.183336,
+      "status": "200"
+    },
+    {
+      "seq": 579,
+      "scene": "E2_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0051470d900a47ec016b32052d9ec087d2a7d6f065f912f97b",
+      "magpie_request_id": "6fb5d91f-420f-4b8a-ae29-caff6b64726b",
+      "magpie_cost_usd": 0.032736,
+      "status": "200"
+    },
+    {
+      "seq": 580,
+      "scene": "E2_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0cf2a547c4191e27016b32053ba54c87d1a45b62484b56d462",
+      "magpie_request_id": "bc6fe68a-1cf5-4423-a6a4-7327c403a819",
+      "magpie_cost_usd": 0.031096,
+      "status": "200"
+    },
+    {
+      "seq": 581,
+      "scene": "E2_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_09f2c22bc28e8c90016b320551246c87d1b48c2761e6548362",
+      "magpie_request_id": "58340009-3fd2-4191-8964-25f28cad7780",
+      "magpie_cost_usd": 0.024496,
+      "status": "200"
+    },
+    {
+      "seq": 582,
+      "scene": "E2_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0b442adf34da34b2016b320558da5c87d2a276d6c99154486f",
+      "magpie_request_id": "33a2fec6-cc28-48c4-adca-f5ab6e71c28d",
+      "magpie_cost_usd": 0.026376,
+      "status": "200"
+    },
+    {
+      "seq": 583,
+      "scene": "E2_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0024fb022e6445f5016b320561109087d1adba85d7f797e8d4",
+      "magpie_request_id": "873df4ed-ed78-4fce-8caf-aa23f32e8132",
+      "magpie_cost_usd": 0.024936,
+      "status": "200"
+    },
+    {
+      "seq": 584,
+      "scene": "E2_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_04f3eb65ab1672e0016b3205729c5c87d192766995d294ddf6",
+      "magpie_request_id": "6afc983f-723c-41ef-86e1-5b644fb238da",
+      "magpie_cost_usd": 0.024856,
+      "status": "200"
+    },
+    {
+      "seq": 585,
+      "scene": "E2_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0849db6ac66f8611016b3205bac30887d1af6970acb4d3d1d3",
+      "magpie_request_id": "3dda6253-90f4-4ec5-a8ba-aa5c827eac5a",
+      "magpie_cost_usd": 0.024384,
+      "status": "200"
+    },
+    {
+      "seq": 586,
+      "scene": "E2_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_02f95c8cd264cca7016b3205d18a6087d085b2dc3db25bced5",
+      "magpie_request_id": "0dd03915-f2c8-4eef-99fc-315184a324d0",
+      "magpie_cost_usd": 0.181344,
+      "status": "200"
+    },
+    {
+      "seq": 587,
+      "scene": "E2_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0bd6525448dc86a9016b320625ce3087d29abeaf619fb595e8",
+      "magpie_request_id": "dc88f98a-1ece-460f-bcbb-5cd8cd97d96b",
+      "magpie_cost_usd": 0.024224,
+      "status": "200"
+    },
+    {
+      "seq": 588,
+      "scene": "E2_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0ac9c602b04aecad016b32063ad4f487d19f388347aea8e573",
+      "magpie_request_id": "19bb269c-4366-4694-ac15-1596cad0bafe",
+      "magpie_cost_usd": 0.025304,
+      "status": "200"
+    },
+    {
+      "seq": 589,
+      "scene": "E2_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_082e8f36ebdccd03016b3206551b1887d0813d010f0f997ef8",
+      "magpie_request_id": "3c9d8c43-5136-4a53-b856-feb4a069b8fa",
+      "magpie_cost_usd": 0.024864,
+      "status": "200"
+    },
+    {
+      "seq": 590,
+      "scene": "E2_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0b230aed9b180b1e016b32065f4f5087d0b1dcefde15de4c37",
+      "magpie_request_id": "85c4ffc4-eed2-4bdd-9238-c464afaf6f64",
+      "magpie_cost_usd": 0.140384,
+      "status": "200"
+    },
+    {
+      "seq": 591,
+      "scene": "E2_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_0a3e3e48b8b7f6b3016b32069df35c87d08fb7e7b8641c64a2",
+      "magpie_request_id": "99e643a4-f3b9-4c42-9980-c78fb5164480",
+      "magpie_cost_usd": 0.059024,
+      "status": "200"
+    },
+    {
+      "seq": 592,
+      "scene": "E2_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_043d579757859aac016b3206b427c087d0819a57f296f3edf8",
+      "magpie_request_id": "9e12d7be-c623-47bd-93ac-191e2d4bcdb1",
+      "magpie_cost_usd": 0.104664,
+      "status": "200"
+    },
+    {
+      "seq": 593,
+      "scene": "E2_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_036d70eb5b8cc037016b3206e144f487d0bdc763977449a3a2",
+      "magpie_request_id": "b1ed677f-47ad-4465-86d9-aa38ef630e4e",
+      "magpie_cost_usd": 0.077984,
+      "status": "200"
+    },
+    {
+      "seq": 594,
+      "scene": "E2_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0d2740ece15a0398016b320701c71087d09439d630a9d58a96",
+      "magpie_request_id": "93afdc30-fc55-4023-b10a-33d67938b7d4",
+      "magpie_cost_usd": 0.024504,
+      "status": "200"
+    },
+    {
+      "seq": 595,
+      "scene": "E2_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_007604dac7eabf17016b320709b5e887d09cbd9d7da75bcf51",
+      "magpie_request_id": "c1036dea-cd5b-4fde-b022-041c10c089a3",
+      "magpie_cost_usd": 0.026984,
+      "status": "200"
+    },
+    {
+      "seq": 596,
+      "scene": "E2_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_054b11d1a737da91016b320714ce7887d0b92300cf77581262",
+      "magpie_request_id": "ecae9070-a0b5-4a58-ae9b-55883e77a3d8",
+      "magpie_cost_usd": 0.024944,
+      "status": "200"
+    },
+    {
+      "seq": 597,
+      "scene": "E2_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0078255a51531263016b32071e247c87d09a9a50135472b6da",
+      "magpie_request_id": "2524274c-cb57-4206-b91e-0264285ff875",
+      "magpie_cost_usd": 0.026704,
+      "status": "200"
+    },
+    {
+      "seq": 598,
+      "scene": "E2_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_05cd0e5ff0ff7c93016b3207283f0487d090e6ee7d6af07ffa",
+      "magpie_request_id": "9cd1b80a-032b-423c-9dbb-2f2995f33f56",
+      "magpie_cost_usd": 0.026064,
+      "status": "200"
+    },
+    {
+      "seq": 599,
+      "scene": "E2_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0692bd225500c00f016b320731f2a487d088c018d55d00fa8b",
+      "magpie_request_id": "37d5bb17-4a8e-452c-87c7-82d132b4f0f5",
+      "magpie_cost_usd": 0.024264,
+      "status": "200"
+    },
+    {
+      "seq": 600,
+      "scene": "E3_S",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0e3cd3b0cd990881016b3204b35a9487d0946fd8a6d702d5d8",
+      "magpie_request_id": "4b929d69-ba03-45a2-9288-cbd85cf0883b",
+      "magpie_cost_usd": 0.023376,
+      "status": "200"
+    },
+    {
+      "seq": 601,
+      "scene": "E3_S",
+      "t": 5,
+      "response_id": "chatcmpl-resp_07aac2e7c7ae4673016b3204c1ace087d1b17dd24183dc00c2",
+      "magpie_request_id": "cd51808a-d8f7-4ae3-a8b2-0b738d8d4727",
+      "magpie_cost_usd": 0.024456,
+      "status": "200"
+    },
+    {
+      "seq": 602,
+      "scene": "E3_S",
+      "t": 10,
+      "response_id": "chatcmpl-resp_033e035aee236141016b3204c8d25487d0aa20b9138e2c6342",
+      "magpie_request_id": "9740e74f-1c61-4bb0-80bf-e9e02d476b8f",
+      "magpie_cost_usd": 0.025256,
+      "status": "200"
+    },
+    {
+      "seq": 603,
+      "scene": "E3_S",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0529ea6f81f098a0016b3204d1083887d2b44c2b8389fafef5",
+      "magpie_request_id": "006aa45b-47ed-47c8-879e-465e906e887f",
+      "magpie_cost_usd": 0.023136,
+      "status": "200"
+    },
+    {
+      "seq": 604,
+      "scene": "E3_S",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0f275c9eb90d8d72016b3204da08e087d1a938eeb7bb9392ce",
+      "magpie_request_id": "71d98864-c421-4e31-a147-05e8fa2bcd96",
+      "magpie_cost_usd": 0.023216,
+      "status": "200"
+    },
+    {
+      "seq": 605,
+      "scene": "E3_S",
+      "t": 25,
+      "response_id": "chatcmpl-resp_0ef03d6ec2bf24e2016b3204e240f487d180175b8d0f9a08c6",
+      "magpie_request_id": "75f0e3dc-3163-40d8-9af4-ff2f6f550171",
+      "magpie_cost_usd": 0.023456,
+      "status": "200"
+    },
+    {
+      "seq": 606,
+      "scene": "E3_S",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0c3ca7bd5b140ca2016b3204e9f71c87d1a3718e0edf762867",
+      "magpie_request_id": "cda5b864-3b0c-4874-885b-b881bc1d8260",
+      "magpie_cost_usd": 0.025056,
+      "status": "200"
+    },
+    {
+      "seq": 607,
+      "scene": "E3_S",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0e079f8efa64cf90016b3204f2082487d0a81777ee3c14dd25",
+      "magpie_request_id": "eaf9fe05-6737-4fac-854a-3384a8e8ac83",
+      "magpie_cost_usd": 0.026576,
+      "status": "200"
+    },
+    {
+      "seq": 608,
+      "scene": "E3_S",
+      "t": 40,
+      "response_id": "chatcmpl-resp_05c2573a68b0ba28016b3204fa47a087d09e86b8605e6d83f8",
+      "magpie_request_id": "659a5a07-38d3-43cd-971e-fc119c5691d6",
+      "magpie_cost_usd": 0.024896,
+      "status": "200"
+    },
+    {
+      "seq": 609,
+      "scene": "E3_S",
+      "t": 45,
+      "response_id": "chatcmpl-resp_0e6b58630ee3b677016b3205be0d4c87d0b058ee87b8d6fd11",
+      "magpie_request_id": "49f961e1-5070-430c-a3df-386d83f4b2d2",
+      "magpie_cost_usd": 0.164838,
+      "status": "200"
+    },
+    {
+      "seq": 610,
+      "scene": "E3_S",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0815de2ed4ab099d016b32061a571c87d0b5f9aca3d2365af4",
+      "magpie_request_id": "13517f8f-9de6-4607-af32-d8faaa2c44df",
+      "magpie_cost_usd": 0.023176,
+      "status": "200"
+    },
+    {
+      "seq": 611,
+      "scene": "E3_S",
+      "t": 55,
+      "response_id": "chatcmpl-resp_0fbced6cbf76d18d016b320622cc2487d08a7292b25b21452d",
+      "magpie_request_id": "c89d6570-58f1-40f4-845d-3768b9eae444",
+      "magpie_cost_usd": 0.029056,
+      "status": "200"
+    },
+    {
+      "seq": 612,
+      "scene": "E3_S",
+      "t": 60,
+      "response_id": "chatcmpl-resp_076eaa75c012d7fd016b32062e6d8c87d09ca4b3f34b48d792",
+      "magpie_request_id": "fbedd1c7-c8d3-4767-8d4f-e9d7d68267af",
+      "magpie_cost_usd": 0.025216,
+      "status": "200"
+    },
+    {
+      "seq": 613,
+      "scene": "E3_S",
+      "t": 65,
+      "response_id": "chatcmpl-resp_0239981c004cb049016b32063712c487d087e847484788e1ae",
+      "magpie_request_id": "6f30ec2e-1c7e-44dc-b95b-38945c24122b",
+      "magpie_cost_usd": 0.025496,
+      "status": "200"
+    },
+    {
+      "seq": 614,
+      "scene": "E3_S",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0fc191d03c292671016b320644c71487d292938d88fd77271f",
+      "magpie_request_id": "c44977b9-c682-44e4-b920-6368ff64b5f1",
+      "magpie_cost_usd": 0.024736,
+      "status": "200"
+    },
+    {
+      "seq": 615,
+      "scene": "E3_S",
+      "t": 75,
+      "response_id": "chatcmpl-resp_05f20ad64865fe48016b32064f147887d2aad1a56c1136e6f2",
+      "magpie_request_id": "3d58aca5-cffa-4774-aff2-bd01920e855e",
+      "magpie_cost_usd": 0.024376,
+      "status": "200"
+    },
+    {
+      "seq": 616,
+      "scene": "E3_S",
+      "t": 80,
+      "response_id": "chatcmpl-resp_0a7a361bd1383b87016b32065d932487d18033bd208058b044",
+      "magpie_request_id": "d7c3e454-abfc-47f3-8945-d5e8daaee067",
+      "magpie_cost_usd": 0.024016,
+      "status": "200"
+    },
+    {
+      "seq": 617,
+      "scene": "E3_S",
+      "t": 85,
+      "response_id": "chatcmpl-resp_076d5b0a3c13118a016b32066bc38087d09c63b605ac25af74",
+      "magpie_request_id": "9ac660fa-d0e6-4a64-8078-4e3ad11d2cb7",
+      "magpie_cost_usd": 0.027456,
+      "status": "200"
+    },
+    {
+      "seq": 618,
+      "scene": "E3_S",
+      "t": 90,
+      "response_id": "chatcmpl-resp_0750faa01c9fe6ca016b320676db8487d1bb3ceb176d653c6e",
+      "magpie_request_id": "53cc0210-b6dc-43f9-8134-b4c12563a8f1",
+      "magpie_cost_usd": 0.028216,
+      "status": "200"
+    },
+    {
+      "seq": 619,
+      "scene": "E3_S",
+      "t": 95,
+      "response_id": "chatcmpl-resp_0a1e3d8385b3fccd016b320698bb8c87d2b885a6e45ba96e8f",
+      "magpie_request_id": "cc1172cb-8776-4715-9ba1-5c5d1a16b028",
+      "magpie_cost_usd": 0.024176,
+      "status": "200"
+    },
+    {
+      "seq": 620,
+      "scene": "E3_S",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0b0bc6574a8c4c8b016b3206a18c1087d0a54d4f0062be7c66",
+      "magpie_request_id": "008b03ec-3904-431a-9b29-c992ebc19e78",
+      "magpie_cost_usd": 0.167016,
+      "status": "200"
+    },
+    {
+      "seq": 621,
+      "scene": "E3_S",
+      "t": 105,
+      "response_id": "chatcmpl-resp_03e6b2ece98b9195016b3206f09ba087d08ab19c49a8f6d6af",
+      "magpie_request_id": "c1858614-35b2-43f2-b5f1-78670a9e942a",
+      "magpie_cost_usd": 0.036376,
+      "status": "200"
+    },
+    {
+      "seq": 622,
+      "scene": "E3_S",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0db6b03ea5dd348e016b32070922f887d0b8e2a39b0eeb9640",
+      "magpie_request_id": "108419bd-177d-4d1a-ab85-262d18befc08",
+      "magpie_cost_usd": 0.183352,
+      "status": "200"
+    },
+    {
+      "seq": 623,
+      "scene": "E3_S",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0055c76600725d33016b32075dd35c87d0ba371d824a91d005",
+      "magpie_request_id": "0d978077-d937-4928-b350-bfcbb8b6718d",
+      "magpie_cost_usd": 0.044504,
+      "status": "200"
+    },
+    {
+      "seq": 624,
+      "scene": "E3_S",
+      "t": 120,
+      "response_id": "chatcmpl-resp_086b533169776baa016b3207720b8487d0a02d1adfe10d4d33",
+      "magpie_request_id": "374e326b-1b14-433a-94d2-1a6921b4554d",
+      "magpie_cost_usd": 0.034144,
+      "status": "200"
+    },
+    {
+      "seq": 625,
+      "scene": "E3_S",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0fd0a54cbe160d81016b320782a25487d08de03867d068c250",
+      "magpie_request_id": "671bf6e9-73a2-4544-9897-b2992a53f2f1",
+      "magpie_cost_usd": 0.029824,
+      "status": "200"
+    },
+    {
+      "seq": 626,
+      "scene": "E3_S",
+      "t": 130,
+      "response_id": "chatcmpl-resp_03a89e7011189db0016b32078f6e1487d0aa1f033491e92030",
+      "magpie_request_id": "b0818e9b-89f4-472e-87ac-6c1aff0d35ab",
+      "magpie_cost_usd": 0.033304,
+      "status": "200"
+    },
+    {
+      "seq": 627,
+      "scene": "E3_S",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0603cda74001444e016b32079e28d487d0aa70783b83005396",
+      "magpie_request_id": "4060c062-682c-4525-a02b-86bffa3c6e89",
+      "magpie_cost_usd": 0.026688,
+      "status": "200"
+    },
+    {
+      "seq": 628,
+      "scene": "E3_S",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0e926543232e3173016b3207ab1ed887d1a210a015b2e792f2",
+      "magpie_request_id": "a88a273d-fcc8-446a-aad9-a252e32c8339",
+      "magpie_cost_usd": 0.021192,
+      "status": "200"
+    },
+    {
+      "seq": 629,
+      "scene": "E3_S",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0a648c6655ce096d016b3207b3a02c87d08b5a9314e11cb974",
+      "magpie_request_id": "4b8aa0e6-01b9-4e7c-9e14-e38751bd2756",
+      "magpie_cost_usd": 0.022976,
+      "status": "200"
+    },
+    {
+      "seq": 630,
+      "scene": "E3_S",
+      "t": 150,
+      "response_id": "chatcmpl-resp_0a9b978f090b933a016b3207bee65487d0a4620c407d5b54cf",
+      "magpie_request_id": "75f91dea-eb18-4430-8986-68c5f2ccf9b6",
+      "magpie_cost_usd": 0.021072,
+      "status": "200"
+    },
+    {
+      "seq": 631,
+      "scene": "E3_S",
+      "t": 155,
+      "response_id": "chatcmpl-resp_062af9376355dd5d016b3207c985ec87d0b1ef30fe73286f25",
+      "magpie_request_id": "bcb01e2b-eeb6-44db-ac81-fb30b8cb5d1b",
+      "magpie_cost_usd": 0.176864,
+      "status": "200"
+    },
+    {
+      "seq": 632,
+      "scene": "E3_S",
+      "t": 160,
+      "response_id": "chatcmpl-resp_0ecf44e0fbb27ee6016b32081e14bc87d0a064fc2e167ba29b",
+      "magpie_request_id": "0f4f7c5d-421b-455b-80b4-a26452f5c17f",
+      "magpie_cost_usd": 0.177512,
+      "status": "200"
+    },
+    {
+      "seq": 633,
+      "scene": "E3_S",
+      "t": 165,
+      "response_id": "chatcmpl-resp_08934531fd4fb4ab016b32087281ec87d0b3490c928995a670",
+      "magpie_request_id": "46a34fd9-660a-4fd5-b4b8-4720ee6aa429",
+      "magpie_cost_usd": 0.177512,
+      "status": "200"
+    },
+    {
+      "seq": 634,
+      "scene": "E3_S",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0bc9adb7bb0c8b5c016b3208c6f68087d089220bd0e33a43b4",
+      "magpie_request_id": "afc71f1b-2aae-40a5-aed2-9167013880cd",
+      "magpie_cost_usd": 0.160344,
+      "status": "200"
+    },
+    {
+      "seq": 635,
+      "scene": "E3_S",
+      "t": 175,
+      "response_id": "chatcmpl-resp_04fa730477974f54016b320916130c87d087f20011a3484e2a",
+      "magpie_request_id": "a4faefdf-2966-44c8-8b91-fbefcbbf81d1",
+      "magpie_cost_usd": 0.177512,
+      "status": "200"
+    },
+    {
+      "seq": 636,
+      "scene": "E3_S",
+      "t": 180,
+      "response_id": "chatcmpl-resp_031c653b80bc54c5016b32096e70c487d0ab572954fb34dbc6",
+      "magpie_request_id": "e02c299b-766e-4699-886a-a5e252b266ed",
+      "magpie_cost_usd": 0.17816,
+      "status": "200"
+    },
+    {
+      "seq": 637,
+      "scene": "E3_S",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0d611aceaae9960e016b3209c4019c87d095beae2f030b7ef1",
+      "magpie_request_id": "2f888b71-5bac-4e98-9730-b9d114d9c77d",
+      "magpie_cost_usd": 0.178808,
+      "status": "200"
+    },
+    {
+      "seq": 638,
+      "scene": "E3_S",
+      "t": 190,
+      "response_id": "chatcmpl-resp_018bd2a7e8854ef2016b320a19a05487d0a909550edb430f66",
+      "magpie_request_id": "37181e04-e1f1-4604-be61-c7a815c8b453",
+      "magpie_cost_usd": 0.178808,
+      "status": "200"
+    },
+    {
+      "seq": 639,
+      "scene": "E3_S",
+      "t": 195,
+      "response_id": "chatcmpl-resp_0a32a360fb4c7d77016b320a6e81bc87d1add652fbb20f69ca",
+      "magpie_request_id": "b9c4936e-7ddf-4639-bcbd-45208b54cb67",
+      "magpie_cost_usd": 0.02828,
+      "status": "200"
+    },
+    {
+      "seq": 640,
+      "scene": "E3_R",
+      "t": 0,
+      "response_id": "chatcmpl-resp_0d729db02c15b98c016b32054abf8887d09520bc9dd409cc70",
+      "magpie_request_id": "8bdfc8dc-994a-43f2-b712-3d2385adb516",
+      "magpie_cost_usd": 0.021576,
+      "status": "200"
+    },
+    {
+      "seq": 641,
+      "scene": "E3_R",
+      "t": 5,
+      "response_id": "chatcmpl-resp_09f3972098109d1a016b320553b96c87d0b68e0e0a55d42d4e",
+      "magpie_request_id": "a1bc09a9-14b1-44b5-b92a-bc7ff2ace23a",
+      "magpie_cost_usd": 0.020576,
+      "status": "200"
+    },
+    {
+      "seq": 642,
+      "scene": "E3_R",
+      "t": 10,
+      "response_id": "chatcmpl-resp_0e09fb0556dc8558016b320569cbd487d0b49d642516f400eb",
+      "magpie_request_id": "421438ee-993e-4fad-b0c4-10934d96a77b",
+      "magpie_cost_usd": 0.182088,
+      "status": "200"
+    },
+    {
+      "seq": 643,
+      "scene": "E3_R",
+      "t": 15,
+      "response_id": "chatcmpl-resp_0e92a4995d5e4d4a016b3205be1e6087d09e63b6c87a447bad",
+      "magpie_request_id": "e68a1da0-cd92-458e-8e04-9d7054dd48c4",
+      "magpie_cost_usd": 0.033424,
+      "status": "200"
+    },
+    {
+      "seq": 644,
+      "scene": "E3_R",
+      "t": 20,
+      "response_id": "chatcmpl-resp_0edffbd864f2539e016b3205cc251087d189061c676ad60525",
+      "magpie_request_id": "8c980826-0555-4265-ae93-3e2397784b33",
+      "magpie_cost_usd": 0.025616,
+      "status": "200"
+    },
+    {
+      "seq": 645,
+      "scene": "E3_R",
+      "t": 25,
+      "response_id": "chatcmpl-resp_02921e0de9b4fa2e016b3205dcaa2887d18a662721bf4917bd",
+      "magpie_request_id": "abde2e49-bb34-4f3b-990c-c5814539a42a",
+      "magpie_cost_usd": 0.027368,
+      "status": "200"
+    },
+    {
+      "seq": 646,
+      "scene": "E3_R",
+      "t": 30,
+      "response_id": "chatcmpl-resp_0875a8fdde85906b016b32060509fc87d1b3f6f6683910b1c0",
+      "magpie_request_id": "ec12dfd6-d2f8-4ae6-8f29-29fc2a2c1e1f",
+      "magpie_cost_usd": 0.026416,
+      "status": "200"
+    },
+    {
+      "seq": 647,
+      "scene": "E3_R",
+      "t": 35,
+      "response_id": "chatcmpl-resp_0bae0ff0e76df964016b320618523087d2a7331b85b7a6cb64",
+      "magpie_request_id": "5c64380d-8b9c-4778-89f4-6571bdf58667",
+      "magpie_cost_usd": 0.037216,
+      "status": "200"
+    },
+    {
+      "seq": 648,
+      "scene": "E3_R",
+      "t": 40,
+      "response_id": "chatcmpl-resp_0cfdea1446f559db016b32062f9bd087d09ab8ce334209e3e0",
+      "magpie_request_id": "efc2f3ca-cc36-4f14-979b-3aab26bc64de",
+      "magpie_cost_usd": 0.146136,
+      "status": "200"
+    },
+    {
+      "seq": 649,
+      "scene": "E3_R",
+      "t": 45,
+      "response_id": "chatcmpl-resp_002c102387069730016b320674b8ac87d1bd0d22a3605f062e",
+      "magpie_request_id": "f951e9e9-e57e-4e2a-97d1-164aba0e489f",
+      "magpie_cost_usd": 0.031776,
+      "status": "200"
+    },
+    {
+      "seq": 650,
+      "scene": "E3_R",
+      "t": 50,
+      "response_id": "chatcmpl-resp_0ed8e7c484e2ceb1016b320683062c87d1b77c6aa7a21dbe2b",
+      "magpie_request_id": "864e5560-789d-4d9a-8c41-140c8928550d",
+      "magpie_cost_usd": 0.030936,
+      "status": "200"
+    },
+    {
+      "seq": 651,
+      "scene": "E3_R",
+      "t": 55,
+      "response_id": "chatcmpl-resp_03d43ad94debcd2e016b32068ea8d487d1a10a77b23943f4cd",
+      "magpie_request_id": "29a549f5-a3e7-49cd-98b3-71f7aa5dc76f",
+      "magpie_cost_usd": 0.029568,
+      "status": "200"
+    },
+    {
+      "seq": 652,
+      "scene": "E3_R",
+      "t": 60,
+      "response_id": "chatcmpl-resp_0a523fe48eefb470016b32069978d887d28158d1786f6db1b3",
+      "magpie_request_id": "504947d6-c11c-4293-8f33-5ee9b33f525a",
+      "magpie_cost_usd": 0.028368,
+      "status": "200"
+    },
+    {
+      "seq": 653,
+      "scene": "E3_R",
+      "t": 65,
+      "response_id": "chatcmpl-resp_02f25e69004f5d0c016b3206b0eb7487d28ffdcca0ac6d1235",
+      "magpie_request_id": "68cd2208-46a0-4b7f-97d2-b8380374fcf5",
+      "magpie_cost_usd": 0.0276,
+      "status": "200"
+    },
+    {
+      "seq": 654,
+      "scene": "E3_R",
+      "t": 70,
+      "response_id": "chatcmpl-resp_0d4a474be89c8514016b3206d84b3887d29dc25989ffc50fcc",
+      "magpie_request_id": "8b30919e-bdaf-45e8-b328-9535bedeb51e",
+      "magpie_cost_usd": 0.02884,
+      "status": "200"
+    },
+    {
+      "seq": 655,
+      "scene": "E3_R",
+      "t": 75,
+      "response_id": "chatcmpl-resp_07d2a1e2cb5ad729016b3206e4053487d0a4c16c6fd27ae9c2",
+      "magpie_request_id": "f9ba680d-95ce-499b-a1f4-e6dbc8e49535",
+      "magpie_cost_usd": 0.02968,
+      "status": "200"
+    },
+    {
+      "seq": 656,
+      "scene": "E3_R",
+      "t": 80,
+      "response_id": "chatcmpl-resp_078ed5e5a4e2bb26016b320700e3e887d0902ef11d4bc536fb",
+      "magpie_request_id": "b8b06ea6-b824-4e5d-a238-cd718ebc03bb",
+      "magpie_cost_usd": 0.18336,
+      "status": "200"
+    },
+    {
+      "seq": 657,
+      "scene": "E3_R",
+      "t": 85,
+      "response_id": "chatcmpl-resp_0a9abf652bae5a1f016b320755b7b087d285a87c558362b785",
+      "magpie_request_id": "109e0efa-c8d0-4112-ab8f-4731180f6dff",
+      "magpie_cost_usd": 0.035888,
+      "status": "200"
+    },
+    {
+      "seq": 658,
+      "scene": "E3_R",
+      "t": 90,
+      "response_id": "chatcmpl-resp_02cd3cfb3d10e808016b320769055887d0b53452289e44a6c8",
+      "magpie_request_id": "a92ccb86-29b4-4ad4-b478-5af264d19ee8",
+      "magpie_cost_usd": 0.033776,
+      "status": "200"
+    },
+    {
+      "seq": 659,
+      "scene": "E3_R",
+      "t": 95,
+      "response_id": "chatcmpl-resp_08e37797f2fce93c016b3207791eb487d0a78944cff3ee2f1b",
+      "magpie_request_id": "8710f095-e7a2-4123-ade7-911c4d9558e7",
+      "magpie_cost_usd": 0.154136,
+      "status": "200"
+    },
+    {
+      "seq": 660,
+      "scene": "E3_R",
+      "t": 100,
+      "response_id": "chatcmpl-resp_0f8153c346347697016b3207be9ef487d0a7e2a900fae2621a",
+      "magpie_request_id": "ec20e0f3-caad-4d6f-87a4-028d9fad4620",
+      "magpie_cost_usd": 0.029336,
+      "status": "200"
+    },
+    {
+      "seq": 661,
+      "scene": "E3_R",
+      "t": 105,
+      "response_id": "chatcmpl-resp_03fccbdf5d20de2f016b3207c9e6a887d0a485e00087f10093",
+      "magpie_request_id": "1371d5a3-ef06-43de-9667-ee1c9eeb8ca6",
+      "magpie_cost_usd": 0.025616,
+      "status": "200"
+    },
+    {
+      "seq": 662,
+      "scene": "E3_R",
+      "t": 110,
+      "response_id": "chatcmpl-resp_0bdef8bfbc4a79b4016b3207d477d887d0bf3e73d09a266b1c",
+      "magpie_request_id": "03352685-4b5d-495a-8a8a-6e6ce302ba55",
+      "magpie_cost_usd": 0.025904,
+      "status": "200"
+    },
+    {
+      "seq": 663,
+      "scene": "E3_R",
+      "t": 115,
+      "response_id": "chatcmpl-resp_0463148d215b023f016b3207de3ce887d2b2d5e4ce7d5b80eb",
+      "magpie_request_id": "4e156ecf-759e-460b-a63f-e329199833f7",
+      "magpie_cost_usd": 0.024744,
+      "status": "200"
+    },
+    {
+      "seq": 664,
+      "scene": "E3_R",
+      "t": 120,
+      "response_id": "chatcmpl-resp_00b6821b3ec6700a016b3207e94c3c87d0b61723f8df1dcac9",
+      "magpie_request_id": "c5f7a4a7-9124-4e74-9ea5-aae011577bec",
+      "magpie_cost_usd": 0.145712,
+      "status": "200"
+    },
+    {
+      "seq": 665,
+      "scene": "E3_R",
+      "t": 125,
+      "response_id": "chatcmpl-resp_0e9c3af57c7bc9ee016b32082a10c487d08fee0c33589d258c",
+      "magpie_request_id": "6d82f1b3-9d35-4c28-8ce5-824d3f41aca6",
+      "magpie_cost_usd": 0.102024,
+      "status": "200"
+    },
+    {
+      "seq": 666,
+      "scene": "E3_R",
+      "t": 130,
+      "response_id": "chatcmpl-resp_0e62c9b436e39c82016b320855a0d887d098aea3dfe2cfea2c",
+      "magpie_request_id": "884f01f1-730c-4d26-be5c-bd7a66515007",
+      "magpie_cost_usd": 0.164944,
+      "status": "200"
+    },
+    {
+      "seq": 667,
+      "scene": "E3_R",
+      "t": 135,
+      "response_id": "chatcmpl-resp_0e8ac8b4f20d6331016b3208a0339887d1935cef68665afd39",
+      "magpie_request_id": "da3ccfd2-744d-415c-bf47-cd38f99516f5",
+      "magpie_cost_usd": 0.024208,
+      "status": "200"
+    },
+    {
+      "seq": 668,
+      "scene": "E3_R",
+      "t": 140,
+      "response_id": "chatcmpl-resp_0ccba48b18e7561f016b3208a9fea087d19bc48c29316095be",
+      "magpie_request_id": "922df768-6bb9-44d6-a99b-712cfa31ec8b",
+      "magpie_cost_usd": 0.022272,
+      "status": "200"
+    },
+    {
+      "seq": 669,
+      "scene": "E3_R",
+      "t": 145,
+      "response_id": "chatcmpl-resp_0421d1f3c55e8783016b3208b1cc4487d0a4b82cf55fd143eb",
+      "magpie_request_id": "1a14f01d-846c-4676-8b57-56194f741759",
+      "magpie_cost_usd": 0.068048,
+      "status": "200"
+    },
+    {
+      "seq": 670,
+      "scene": "E3_R",
+      "t": 150,
+      "response_id": "chatcmpl-resp_04aaa46922ea9877016b3208cbe87c87d09eebb9ea0daf4a1f",
+      "magpie_request_id": "556fa301-0805-4abe-b452-f9a0fced3b66",
+      "magpie_cost_usd": 0.086632,
+      "status": "200"
+    },
+    {
+      "seq": 671,
+      "scene": "E3_R",
+      "t": 155,
+      "response_id": "chatcmpl-resp_06539a771e49f0c1016b3208f0643087d1bd7d0671bbdac44e",
+      "magpie_request_id": "3a63dd53-4ea7-45d0-9dec-04cf9910ffcb",
+      "magpie_cost_usd": 0.021552,
+      "status": "200"
+    },
+    {
+      "seq": 672,
+      "scene": "E3_R",
+      "t": 160,
+      "response_id": "chatcmpl-resp_001a2babec4976d8016b3208f599f087d1b4cff62145178e38",
+      "magpie_request_id": "a8ef0474-a8a4-4fbc-87f4-a7980f7c6da5",
+      "magpie_cost_usd": 0.023712,
+      "status": "200"
+    },
+    {
+      "seq": 673,
+      "scene": "E3_R",
+      "t": 165,
+      "response_id": "chatcmpl-resp_0d72f3bca04e0288016b3208ff844487d19454333084f73b0f",
+      "magpie_request_id": "35f8b00c-b481-41b8-a83f-b9970727cae9",
+      "magpie_cost_usd": 0.023232,
+      "status": "200"
+    },
+    {
+      "seq": 674,
+      "scene": "E3_R",
+      "t": 170,
+      "response_id": "chatcmpl-resp_0d9ab335e966f240016b320908e7c087d1979a90af036a24d0",
+      "magpie_request_id": "90348457-b5ad-45a5-8803-88d8e9a0b3c8",
+      "magpie_cost_usd": 0.023312,
+      "status": "200"
+    },
+    {
+      "seq": 675,
+      "scene": "E3_R",
+      "t": 175,
+      "response_id": "chatcmpl-resp_06d7927e7ed55817016b320911b7cc87d0b97d7d9e10745992",
+      "magpie_request_id": "e65c9695-2382-4e83-a719-597b4e6697cf",
+      "magpie_cost_usd": 0.176752,
+      "status": "200"
+    },
+    {
+      "seq": 676,
+      "scene": "E3_R",
+      "t": 180,
+      "response_id": "chatcmpl-resp_02e176931b330199016b3209658a2887d18981421d3ab17977",
+      "magpie_request_id": "956ee171-7399-47c3-8fd6-ab7450baf732",
+      "magpie_cost_usd": 0.024672,
+      "status": "200"
+    },
+    {
+      "seq": 677,
+      "scene": "E3_R",
+      "t": 185,
+      "response_id": "chatcmpl-resp_0fa9699ac21e5082016b32096eb44887d1851df6352346c4e2",
+      "magpie_request_id": "dc18183f-4978-4bf7-a60f-6f7e2bb53a26",
+      "magpie_cost_usd": 0.023264,
+      "status": "200"
+    },
+    {
+      "seq": 678,
+      "scene": "E3_R",
+      "t": 190,
+      "response_id": "chatcmpl-resp_0aa7fdbd309e0aba016b320976450487d1901dbc629d19101d",
+      "magpie_request_id": "93929065-1e2a-4f43-947e-f3c2d87e50b7",
+      "magpie_cost_usd": 0.0228,
+      "status": "200"
+    },
+    {
+      "seq": 679,
+      "scene": "E3_R",
+      "t": 195,
+      "response_id": "chatcmpl-resp_09824b8f2a72a63c016b32097e49f087d1ac3da891f517b771",
+      "magpie_request_id": "0f3133eb-3c3e-418f-9e4a-043539535b57",
+      "magpie_cost_usd": 0.020744,
+      "status": "200"
+    }
+  ]
+}
