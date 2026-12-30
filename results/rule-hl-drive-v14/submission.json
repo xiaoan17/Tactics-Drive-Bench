@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "track": "hurong-20s-v2026.1228",
+  "run_id": "rule-hl-drive-v14",
+  "model": {
+    "name": "HL-Drive v14",
+    "family": "HL-Drive v14",
+    "kind": "rule"
+  },
+  "config": {
+    "label": "HL-Drive v14",
+    "protocol_group": "v2026.1228_C2_combined",
+    "tracker": "C2KinematicSmoothTracker",
+    "replan_period_s": 0.5,
+    "horizon_s": 20.0,
+    "filter_traffic": true
+  },
+  "cost": {
+    "basis": "zero_api_local",
+    "total_usd": 0.0,
+    "currency": "USD"
+  },
+  "episodes_file": "episodes.jsonl",
+  "traces_file": "traces.json.gz",
+  "source": {
+    "kind": "local_cli_run",
+    "notes": "Frozen HL-Drive v14 (9fd7473), NumPy 1.26.4, Python 3.10.19, Intel Xeon W-2255, single logical CPU. Wall time covers plan(obs) including coordinate conversion, excluding observation assembly, tracking and scoring. No predictor, neural inference or paid API calls. No tuning on Hurong-30."
+  },
+  "latency": {
+    "scope": "policy_call",
+    "samples": 1200,
+    "median_s": 0.000959594,
+    "mean_s": 0.001224423605,
+    "p95_s": 0.002879324
+  },
+  "cohorts": {
+    "permitted": {
+      "cls": 18.37581353717375,
+      "nc": 42.7,
+      "no": 13.666666666666666,
+      "ds": 103.86410043589352,
+      "jerk": 1.0145049196630938,
+      "cmin": 0.8149555284974911,
+      "ttc": 0.1715413493575974,
+      "speed": 5.496764962037888,
+      "stop": 4.586666666666667,
+      "collision_rate": 0.5333333333333333,
+      "off_corridor_rate": 0.3,
+      "collision_free_rate": 0.4666666666666667,
+      "event_free_rate": 0.26666666666666666,
+      "completed_rate": 0.5333333333333333,
+      "clean_completed_rate": 0.23333333333333334,
+      "n": 30,
+      "windows_3s_cls": 44.755308042271835,
+      "cv_fallback_episodes": 0,
+      "cv_fallbacks_total": 0
+    },
+    "all_in_run": {
+      "cls": 18.37581353717375,
+      "nc": 42.7,
+      "no": 13.666666666666666,
+      "ds": 103.86410043589352,
+      "jerk": 1.0145049196630938,
+      "cmin": 0.8149555284974911,
+      "ttc": 0.1715413493575974,
+      "speed": 5.496764962037888,
+      "stop": 4.586666666666667,
+      "collision_rate": 0.5333333333333333,
+      "off_corridor_rate": 0.3,
+      "collision_free_rate": 0.4666666666666667,
+      "event_free_rate": 0.26666666666666666,
+      "completed_rate": 0.5333333333333333,
+      "clean_completed_rate": 0.23333333333333334,
+      "n": 30,
+      "windows_3s_cls": 44.755308042271835,
+      "cv_fallback_episodes": 0,
+      "cv_fallbacks_total": 0
+    },
+    "medium_jitter": {
+      "cls": 13.528906871948816,
+      "nc": 46.8,
+      "no": 16.4,
+      "ds": 97.31327466875591,
+      "jerk": 1.0624659996730577,
+      "cmin": 0.8736286671212454,
+      "ttc": 0.18706605716412678,
+      "speed": 5.227856748152158,
+      "stop": 4.884,
+      "collision_rate": 0.56,
+      "off_corridor_rate": 0.36,
+      "collision_free_rate": 0.43999999999999995,
+      "event_free_rate": 0.2,
+      "completed_rate": 0.48,
+      "clean_completed_rate": 0.16,
+      "n": 25,
+      "windows_3s_cls": 39.94272122106144,
+      "cv_fallback_episodes": 0,
+      "cv_fallbacks_total": 0
+    }
+  },
+  "metrics": {
+    "cls": 18.37581353717375,
+    "nc": 42.7,
+    "no": 13.666666666666666,
+    "ds": 103.86410043589352,
+    "jerk": 1.0145049196630938,
+    "cmin": 0.8149555284974911,
+    "ttc": 0.1715413493575974,
+    "speed": 5.496764962037888,
+    "stop": 4.586666666666667,
+    "collision_rate": 0.5333333333333333,
+    "off_corridor_rate": 0.3,
+    "collision_free_rate": 0.4666666666666667,
+    "event_free_rate": 0.26666666666666666,
+    "completed_rate": 0.5333333333333333,
+    "clean_completed_rate": 0.23333333333333334,
+    "n": 30,
+    "windows_3s_cls": 44.755308042271835,
+    "cv_fallback_episodes": 0,
+    "cv_fallbacks_total": 0
+  }
+}

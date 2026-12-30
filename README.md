@@ -13,7 +13,15 @@
 
 > **中文简介**：本仓库是面向纯轨迹规划模型（含云端 LLM、本地规划模型与规则基线）的连续 20 秒交叉口闭环评测基准。当前主赛道已升级至 **`hurong-20s-v2026.1228`**（**30 个洁净、车号与时间窗互斥的交叉口任务：10 左转 + 10 直行 + 10 右转**，全部通过原始 SWIFTraj 四角零重叠、因果长轴航向对齐与缝隙闭合标注道路多边形核验；旧版 `hurong-19` 结果已冻结归档于 `archive/hurong-19/`）。评测协议固定重规划频率、跟踪器、参考引导线与非反应式交通回放，采用与第五章一致的 **CLS\*** 综合得分（并单列任务完成率、碰撞率、越界率、推进距离、jerk 与 3 秒滑窗 CLS\*），仓库同时修复了 LLM 提示词中将世界坐标速度误作自车系速度的缺陷。
 
-![Cost–CLS* Pareto frontier](docs/assets/pareto_preview.png)
+### [全部参赛方法的 API 费用与 CLS* 前沿](https://xiaoan17.github.io/Tactics-Drive-Bench/?scope=competitors&logx=1#pareto-card)
+
+各点按 30 景 API 总费用从低到高排列，依次给出方法、费用和 CLS*。只有当另一个参赛方法费用不高、得分不低，且至少一项更优时，该方法才会被排除。Human Log 仅供参考。零 API 费用仍有本地硬件、电力和开发成本。
+
+<!-- AUTO:COMPETITORS:START -->
+[HL-Drive v14](results/rule-hl-drive-v14/) · `$0.0000` · 18.38 → [Kimi K3.2 Flash (low)](results/llm-kimi-k3-2-flash-low/) · `$0.9766` · 18.81 → [Kimi K3.1 Pro (low)](results/llm-kimi-k3-1-pro-low/) · `$13.0005` · 20.19 → [GPT-6.3 Astra (low)](results/llm-gpt-6-3-astra-low/) · `$28.9668` · 40.43
+<!-- AUTO:COMPETITORS:END -->
+
+[![Cost–CLS* Pareto frontier](docs/assets/pareto_preview.png)](https://xiaoan17.github.io/Tactics-Drive-Bench/?scope=competitors&logx=1#pareto-card)
 
 ![Leaderboard preview](docs/assets/leaderboard_preview.png)
 
@@ -27,14 +35,21 @@
 | 1 | GPT-6.3 Astra (low) | Cloud LLM | 40.43 | 73.05 | 26.7% | 20.0% | 96.7% | 131.8 | 0.90 | 28.967 |
 | 2 | Kimi K3.1 Pro (low) | Cloud LLM | 20.19 | 52.22 | 53.3% | 20.0% | 93.3% | 117.1 | 1.02 | 13.000 |
 | 3 | Kimi K3.2 Flash (low) | Cloud LLM | 18.81 | 47.86 | 70.0% | 16.7% | 83.3% | 109.0 | 1.05 | 0.977 |
-| 4 | Step 5 (low) | Cloud LLM | 10.32 | 40.30 | 80.0% | 16.7% | 63.3% | 101.9 | 1.14 | 3.462 |
-| 5 | TextDrive v0.2.1 | Local LLM | 9.75 | 24.58 | 70.0% | 23.3% | 10.0% | 45.9 | 1.13 | 0 (local) |
-| 6 | 匀速外推 CV (C2 跟踪) | Rule | 6.19 | 34.22 | 70.0% | 56.7% | 3.3% | 77.2 | 0.23 | 0 (local) |
-| 7 | DeepSeek V4.1 Flash (none) | Cloud LLM | 2.97 | 41.31 | 90.0% | 26.7% | 90.0% | 124.1 | 0.99 | 0.421 |
+| 4 | HL-Drive v14 | Rule | 18.38 | 44.76 | 53.3% | 30.0% | 53.3% | 103.9 | 1.01 | 0 (local) |
+| 5 | Step 5 (low) | Cloud LLM | 10.32 | 40.30 | 80.0% | 16.7% | 63.3% | 101.9 | 1.14 | 3.462 |
+| 6 | TextDrive v0.2.1 | Local LLM | 9.75 | 24.58 | 70.0% | 23.3% | 10.0% | 45.9 | 1.13 | 0 (local) |
+| 7 | 匀速外推 CV (C2 跟踪) | Rule | 6.19 | 34.22 | 70.0% | 56.7% | 3.3% | 77.2 | 0.23 | 0 (local) |
+| 8 | DeepSeek V4.1 Flash (none) | Cloud LLM | 2.97 | 41.31 | 90.0% | 26.7% | 90.0% | 124.1 | 0.99 | 0.421 |
 | ref | Human Log Reference (non-competing) | Log | 58.27 | 72.24 | 0.0% | 0.0% | 100.0% | 145.4 | 55.09 | — |
 <!-- AUTO:LEADERBOARD:END -->
 
+[HL-Drive v14 源码和复跑方法](examples/hl_drive_v14/) · [30 景原始提交与轨迹](results/rule-hl-drive-v14/) · [展开线上详情](https://xiaoan17.github.io/Tactics-Drive-Bench/?scope=competitors&expand=rule-hl-drive-v14#leaderboard-card)
+
+HL-Drive 在 CPU 上运行冻结的 NumPy 规则。其延迟统计覆盖本地 `plan(obs)` 调用，云端延迟统计覆盖 API 请求。两者的计时范围不同。任务完成率允许途中发生碰撞或越界，展开榜单行可查看同时满足完成、无碰撞、无越界的场景数。
+
 ## 2. 云端 LLM 实测与成本—性能明细（主榜 30 景）
+
+下表的星号仅比较云端 LLM，与网站默认视图一致。使用 `python3 -m tactics_bench pareto` 可重放提交并计算全部参赛方法的前沿。
 
 成本提供两个透明口径：① **Formula Cost（统一横轴口径）**：token `usage` × 网关 `/v1/models` 公示 `pricing` 单价，任何模型都可按统一规则复算；② **Gateway-Recorded Cost（网关实计）**：逐请求响应 ID 与本地 Magpie 网关用量记录 1:1 匹配后的实际计费求和（回执存于各条目 `cost_receipt.json`）。两者差异来自网关内部计费单价与公示单价表的细微差别。单次请求延迟中位数、CV 回退次数和全部原始响应均公开可核查。
 
@@ -114,7 +129,7 @@ python3 tools/run_llm_arena.py \
 ## 5. 公开输入、输出与防篡改验证
 
 ```text
-benchmarks/hurong-19/
+benchmarks/hurong-30-v2026.1228/
   manifest.json          # 场景清单、准入分层、协议参数、全部文件 SHA-256
   inputs/<scene>.json    # 模型可见输入：矢量地图、任务断面、参考引导线、初始 10 帧自车历史（不含未来真值）
   referee/<scene>.json.gz# 本地裁判：完整背景回放与实测推进参考（规划器禁止读取）
@@ -141,7 +156,8 @@ CI（`.github/workflows/validate.yml`）对每个 PR 自动执行 `python3 tools
 tactics_bench/         # 纯 Python 标准库评测包（几何、C2 跟踪、因果滤波、CLS*、回放、成本与 Pareto）
 schemas/               # scenario_input / submission / episode JSON Schema
 tools/                 # 数据包导出、LLM 运行器、基线导入、README 同步与整仓核验脚本
-benchmarks/hurong-19/  # 公开场景输入包与本地裁判
+benchmarks/hurong-30-v2026.1228/  # 公开场景输入包与本地裁判
+examples/hl_drive_v14/ # 冻结规划器和观测适配器，单独依赖 NumPy
 results/               # 各模型标准提交（含 LLM 与本地基线）
 outputs/               # LLM 原始请求与响应回执（gzip JSONL）
 docs/                  # GitHub Pages 静态站点（无外部 CDN，支持 file:// 与在线部署）

@@ -48,8 +48,8 @@ If you run without API or offline local weights, use `--model-kind local_llm` wi
 
 ## 3. Rules for main leaderboard acceptance
 
-1. **Fixed protocol**: 20 s horizon, 0.5 s replan, C2KinematicSmoothTracker, `corridor_half_width = 3.5 m`, v0.2.1 causal traffic filtering, non-reactive background replay.
-2. **Admission cohorts**: all submitted runs must cover the 17 `permitted` scenes (`cohort = permitted` or `all`). Do not drop individual failure scenes.
+1. **Fixed protocol** uses a 20 s horizon, 0.5 s replanning, C2KinematicSmoothTracker, causal traffic filtering and non-reactive background replay. The observation includes a 3.5 m corridor half-width. The referee checks departures using road polygons.
+2. **Admission** requires all 30 `permitted` scenes in `hurong-30-v2026.1228` (`cohort = permitted` or `all`). Do not drop individual failure scenes.
 3. **No future leakage**: policies must only read `obs` passed by `arena.run_closed_loop` (ego history and past/current neighbor observations). Reading `referee/` inside a policy is disqualifying.
 4. **Reproducible scores**: CI runs `tools/verify_public_pack.py`, which replays `previews` through the public C2 executor, recomputes CLS* from trajectories with the referee pack, and checks `cost.total_usd` against `usage × pricing`.
 5. **Data attribution**: respect SWIFTraj CC BY 4.0 attribution (`DATA_LICENSE.md`).

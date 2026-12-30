@@ -16,12 +16,15 @@
 
 **与论文主仓的关系**：本仓库独立于 `xiaoan17/phd-thesis`，不走论文仓的 `dev` PR 流程，也不改动论文 `.tex`、锁定区块、模型权重或正式数据划分。日常维护直接在本仓库分支开发，推 `main` 或提本仓库 PR 均可。
 
-## 2. 当前榜单收录范围（作者 2026-12-28 拍板的口径，请勿擅自加回旧模型）
+## 2. 当前榜单收录范围（Hurong-30）
 
-主榜**只保留以下 6 个条目**：
+主榜目前有 8 个参赛条目和 1 个参考条目。
 
 | run_id | 模型 | 类别 |
 |---|---|---|
+| `llm-gpt-6-3-astra-low` | GPT-6.3 Astra (low) | 云端 LLM API |
+| `llm-kimi-k3-2-flash-low` | Kimi K3.2 Flash (low) | 云端 LLM API |
+| `rule-hl-drive-v14` | [HL-Drive v14](examples/hl_drive_v14/) | 本地规则策略 |
 | `textdrive-v021` | TextDrive (v0.2.1) | 本地 LLM |
 | `llm-step5-low` | Step 5 (low) | 云端 LLM API |
 | `llm-kimi-k3-1-pro-low` | Kimi K3.1 Pro (low) | 云端 LLM API |
@@ -31,7 +34,7 @@
 
 **明确不收录**：RiskPlan、GameFormer、沿线跟随 Follow、静止停车 Stop（这些目录已被作者要求移除，`tools/import_baselines.py` 也只保留 TextDrive / CV / Log）。后续若要新增上榜条目，优先新增 **LLM 模型**。
 
-**Pareto 图默认范围**：`llm_api`（云端 LLM API），这样云端模型成本都大于 $0，能形成多点前沿。本地 TextDrive（$0）和 CV（$0）作为榜单对比列保留，用户可在网页手动切换绘图范围。`Human Log` 仅在范围选 `all` 时进入散点图。
+Pareto 图默认选 `llm_api`（云端 LLM）。[全部参赛方法](https://xiaoan17.github.io/Tactics-Drive-Bench/?scope=competitors&logx=1#pareto-card) 用 `competitors`，含本地 TextDrive、HL-Drive 和 CV。横轴只计 API 费用。Human Log 和未核验的预览仅在 `all` 视图展示，不参与前沿计算。
 
 ## 3. 目录与生成物职责（最容易踩坑的地方）
 
@@ -43,7 +46,8 @@ tactics_bench/                # 核心包：纯 Python 标准库，严禁引入 
   pack.py / arena.py          # 输入包读取、20s 40 次重规划闭环、观测隔离
   prompt.py                   # LLM 文本编码（仅用当前/过去观测）、JSON 解析与 CV 回退
   scoring.py                  # 轨迹重放验证、成本与回执核验、cohorts 汇总、Pareto、build_leaderboard
-benchmarks/hurong-19/         # 19 景公开输入 + 本地裁判 gzip + manifest.json（含 SHA-256）
+benchmarks/hurong-30-v2026.1228/  # 30 景公开输入、道路边界、本地裁判和 manifest.json
+examples/hl_drive_v14/        # 冻结版本与适配器，复跑此示例需要 NumPy
 results/<run_id>/             # 正式提交：submission.json、episodes.jsonl、traces.json.gz（LLM 另有 cost_receipt.json）
 outputs/<run_id>/             # LLM 原始回执：calls.jsonl.gz（每次 prompt 原文 + 模型原始响应 + usage + ID）
 runs_local/                   # 本地断点续跑中间目录（已在 .gitignore，绝不提交）
@@ -58,7 +62,7 @@ docs/                         # GitHub Pages 静态站点（零外部 CDN）
 
 ### 4.1 新增一个云端 LLM 模型（最常见）
 
-统一用公开运行器跑 **17 个准入场景（`--cohort permitted`，17 × 40 = 680 次真实 API 调用）**。不跑 17 景全量会产生 `leaderboard_eligible=false`，不能上主榜排名。
+统一用公开运行器跑 **30 个准入场景（`--cohort permitted`，30 × 40 = 1,200 次规划）**。未覆盖全部场景的提交会产生 `leaderboard_eligible=false`，不能上主榜排名。
 
 ```bash
 cd /Users/anbc/All_in_AI/Tactics-Drive-Bench
@@ -75,7 +79,7 @@ python3 tools/run_llm_arena.py \
   - Step 5 `stepfun-cn/step-5`：平台并发硬上限约 5，客户端用 `--concurrency 4` 最稳；`low` 档延迟中位约 2.7s。`step-5` 不建议盲目上 `max`（每请求延迟可达百秒级）。
   - DeepSeek `deepseek/deepseek-flash`：`none` 档极快极稳（中位 0.6s）；`low` 档在 2026-12-28 实测上游 502 过半，接入前先用单请求确认上游健康。
   - MiniMax `minimax-cn/MiniMax-M4`：`low` 档仍大量推理（均值 20–55s/请求，且长推理空回复 502 多），本次因耗时与预算主动放弃；后续如重试请先小样本试跑。
-  - Kimi `volcengine/kimi-k3-1-pro-261024`：`low` 档稳定但单景可能约 6–20 分钟，并发 10 较合适，跑完前确认没有半途中断（runner 会等全部 17 景齐了才写 `submission.json`）。
+  - Kimi `volcengine/kimi-k3-1-pro-261024` 的 `low` 档单景可能约 6–20 分钟，并发 10 较合适，跑完前确认没有半途中断。
 - **算精确子集成本与网关实计回执**：
   ```bash
   python3 tools/update_cohort_costs.py        # 从 runs_local 写 cohort_cost_usd（core/permitted 精确值）
@@ -87,7 +91,7 @@ python3 tools/run_llm_arena.py \
 
 ```bash
 python3 -m tactics_bench build-leaderboard    # 生成 docs/data/leaderboard.json/.js 并清理孤立逐景文件
-python3 tools/generate_readme.py              # 更新 README.md 两张 AUTO 表格
+python3 tools/generate_readme.py              # 更新 README.md 榜单、全部参赛前沿和云端表格
 python3 tools/make_standalone.py              # 生成离线单文件 HTML
 python3 tools/verify_public_pack.py          # 全量轨迹重放 + 裁判 CLS* 重算 + 成本核对（本地必须通过再 push）
 python3 -m unittest discover -s tests -v     # 单元测试
@@ -108,20 +112,17 @@ python3 -m unittest discover -s tests -v     # 单元测试
 当榜单模型增删或图表样式大改后，重新生成 `docs/assets/pareto_preview.png` 和 `leaderboard_preview.png`（网页内置 `?embed=pareto` / `?embed=table` 纯卡片模式）：
 
 ```bash
-python3 -m http.server 8765 --directory docs &
-sleep 1
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1160,900 \
-  --screenshot=docs/assets/pareto_preview.png "http://127.0.0.1:8765/index.html?embed=pareto"
-"$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1400,760 \
-  --screenshot=docs/assets/leaderboard_preview.png "http://127.0.0.1:8765/index.html?embed=table"
-pkill -f "http.server 8765"
+"$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=2 --window-size=1220,740 \
+  --screenshot=docs/assets/pareto_preview.png "file://$PWD/docs/index.html?embed=pareto&scope=competitors&logx=1"
+"$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=2 --window-size=1380,680 \
+  --screenshot=docs/assets/leaderboard_preview.png "file://$PWD/docs/index.html?embed=table&scope=competitors"
 ```
 
 ## 5. 红线与数据许可
 
 1. **评分口径不可偷改**：`CLS*` 公式（接触或越廊整景清零；45/35/20 权重；`ds/max(2, ds_log)`、`cmin/1.5`、`jerk/4.1`）与 `v0.2.1` C2 执行器参数与主会话对齐。改公式等于另建赛道，必须换 `track` 名称并在 README 明示。
-2. **样本准入固定**：主榜 `permitted` 为 17 景（剔除起点重叠的 `D1_L`、`E1_S`），`core` 为 7 景（`eligibility == paired`）。严禁根据模型成绩删场景。
+2. 主榜 `permitted` 固定为 Hurong-30 全部 30 景。17 景准入组和 7 景核心组属于已归档的 Hurong-19。严禁根据模型成绩删场景。
 3. **禁止泄漏未来**：规划器只能读 `arena` 传入的 `obs`；公开 `inputs/` 不得写入 `background` / `logged` 未来字段（`verify_public_pack.py` 会检查）。LLM prompt 只用 `tactics_bench/prompt.py` 从当前观测生成。
 4. **许可与隐私**：代码 MIT；SWIFTraj 衍生局部矢量化数据 CC BY 4.0（须保留 `DATA_LICENSE.md` 与 `README` 署名）。不上传航拍原图/视频，不上传任何 API Key（CI 有正则扫描），`.gitignore` 中的 `runs_local/` 不提交。
 5. **论文隔离**：绝不为了修公开榜单去改 `xiaoan17/phd-thesis` 的 `.tex` 或锁定区块。
@@ -144,11 +145,11 @@ pkill -f "http.server 8765"
 先 cd 到本地仓库，依次阅读 MAINTAINING.md（维护与交接总纲，最重要）、README.md、CONTRIBUTING.md、DATA_LICENSE.md，然后执行 git fetch origin main 并确认与远端同步、git status 干净。
 
 【当前收录口径（作者已定）】
-榜单只放 LLM 模型（云端 DeepSeek V4.1 Flash (none)、Step 5 (low)、Kimi K3.1 Pro (low)，本地 LLM TextDrive v0.2.1）+ 匀速外推 CV (C2 跟踪) + 实测 Human Log Reference（非参赛参考行，放榜单底部）。不要重新加入 RiskPlan、GameFormer、Follow、Stop，除非我明确要求。帕累托图默认范围保持云端 LLM API（llm_api）。
+以第 2 节和 results/ 的正式提交为准。Human Log Reference 为非参赛参考行，放榜单底部。不要重新加入 RiskPlan、GameFormer、Follow、Stop，除非我明确要求。帕累托图默认范围保持云端 LLM API（llm_api），全部参赛方法选 competitors。
 
 【技术约束】
 1. 评测核心包 tactics_bench/ 只能用 Python 标准库，禁止引入 numpy/shapely/torch 强依赖。
-2. CLS* 公式、C2 跟踪器参数（20s、0.5s 重规划、执行前5步）和样本准入（主榜 permitted 17 景，剔除起点重叠 D1_L/E1_S；core 7 景）固定，不能按模型成绩挑场景，规划器严禁读取 referee/。
+2. CLS* 公式、C2 跟踪器参数（20s、0.5s 重规划、执行前5步）和样本准入（主榜 permitted 30 景）固定，不能按模型成绩挑场景，规划器严禁读取 referee/。
 3. docs/data/leaderboard.json(.js)、docs/TacticsDriveBench-Standalone.html、README 的 AUTO 表格都是生成物，严禁手工改数字；改完结果或代码后按顺序执行：
    python3 -m tactics_bench build-leaderboard
    python3 tools/generate_readme.py
@@ -156,11 +157,11 @@ pkill -f "http.server 8765"
    python3 tools/verify_public_pack.py
    python3 -m unittest discover -s tests -v
    全部本地通过后才能提交推送（注意把 README.md 和 docs/data/ 一起 git add）。
-4. 新增云端 LLM 用 tools/run_llm_arena.py，固定 --cohort permitted（17 景全跑完才有效），用固定 prompts/llm_system_v1.txt，原始响应会落在 outputs/ 公开。需要子集精确成本和网关对账时运行 tools/update_cohort_costs.py 与 tools/reconcile_gateway_costs.py。
+4. 新增云端 LLM 用 tools/run_llm_arena.py，固定 --cohort permitted（30 景全跑完才有效），用固定 prompts/llm_system_v1.txt，原始响应会落在 outputs/ 公开。需要子集精确成本和网关对账时运行 tools/update_cohort_costs.py 与 tools/reconcile_gateway_costs.py。
 5. 不要提交任何 API Key，不要提交 runs_local/；衍生场景数据为 SWIFTraj CC BY 4.0，必须保留 DATA_LICENSE.md 署名，不得上传航拍图片。
 6. 本仓库独立于论文仓 xiaoan17/phd-thesis，严禁改动论文 .tex、锁定区块、模型权重或正式数据划分。
 7. pages.yml 会自动向 main 提交一条 [skip ci] 更新生成物。push 前注意 git pull --rebase，遇到生成物冲突用重跑生成命令覆盖解决而非手改；含结果/代码改动推送后，确认 GitHub 上 Validate 与 Deploy Pages 两个 workflow 都 success，并 curl 检查 https://xiaoan17.github.io/Tactics-Drive-Bench/data/leaderboard.json 已更新。
 
 【本次具体任务】
-<在这里写你这次想做的事，例如：在 17 景准入场景上补测 XX 模型 low 档并上榜 / 给 Pareto 增加每千场景成本默认视图等>
+<在这里写本次任务，如在 30 景主榜补测 XX 模型 low 档并上榜>
 ```

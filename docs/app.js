@@ -14,6 +14,7 @@
     Kimi: "#5b5bd6",
     Step: "#15803d",
     TextDrive: "#c2410c",
+    HLDrive: "#a21caf",
     RiskPlan: "#0369a1",
     GameFormer: "#6d28d9",
     RuleBaseline: "#71717a",
@@ -65,6 +66,9 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   function num(v, d) { return v == null || !isFinite(Number(v)) ? "—" : Number(v).toFixed(d); }
+  function medianLatency(latency) {
+    return latency.scope === "policy_call" ? num(latency.median_s * 1000, 2) + " ms" : num(latency.median_s, 2) + " s";
+  }
   function fmtMetric(v, meta) {
     if (v == null || !isFinite(Number(v))) return "—";
     return meta.pct ? (Number(v) * 100).toFixed(meta.digits) + "%" : Number(v).toFixed(meta.digits) + (meta.unit || "");
@@ -91,6 +95,7 @@
     if (t.includes("gpt") || t.includes("astra")) return "GPT";
     if (t.includes("kimi") && t.includes("flash")) return "KimiFlash";
     if (t.includes("kimi") && t.includes("pro")) return "KimiPro";
+    if (t.includes("hl-drive")) return "HLDrive";
     for (const k of ["DeepSeek", "MiniMax", "Kimi", "Step", "TextDrive", "RiskPlan", "GameFormer", "RuleBaseline"]) {
       if (t.includes(k.toLowerCase())) return k;
     }
@@ -102,15 +107,15 @@
     return PALETTE[fam] || PALETTE.default;
   }
   function displayShort(e) {
+    if ((e.run_id || "").startsWith("rule-cv")) return "CV (C2)";
     if (e.config && e.config.short_label) return e.config.short_label;
     if (e.model.kind === "human_log") return "Human Log";
-    if ((e.run_id || "").startsWith("rule-cv")) return "CV (C2)";
     if ((e.model.name || "").includes("TextDrive")) return "TextDrive v0.2.1";
     return e.model.name || e.run_id;
   }
   function allEntries() { return (state.data.entries || []).concat(state.localEntries); }
   function cohortMetrics(e) { return (e.cohorts && e.cohorts[state.cohort]) || e.leaderboard_metrics || e.metrics || {}; }
-  function pointCost(e) {
+  function pointCost(e, unit = "total") {
     const m = cohortMetrics(e);
     const nPerm = Object.values((state.data && state.data.admission) || {}).filter((a) => a.permitted).length || 30;
     const nTotal = (e.verification && e.verification.scenes_present) || m.n || nPerm;
@@ -119,32 +124,28 @@
     let c = total;
     if (e.cohort_cost_usd && e.cohort_cost_usd[state.cohort] != null) c = Number(e.cohort_cost_usd[state.cohort]);
     else if (total > 0 && nC !== nTotal) c = total * (nC / nTotal);
-    return state.xCost === "per1k" ? (c / Math.max(1, nC)) * 1000 : c;
+    return unit === "per1k" ? (c / Math.max(1, nC)) * 1000 : c;
   }
   function entryPoint(e) {
     const m = cohortMetrics(e);
     const mv = state.yMetric === "ds" ? m.ds : m[state.yMetric];
     if (mv == null || !isFinite(Number(mv))) return null;
-    return { entry: e, id: (e.local ? "local:" : "") + e.run_id, shortLabel: displayShort(e), cost: pointCost(e), metric: Number(mv) };
+    return { entry: e, id: (e.local ? "local:" : "") + e.run_id, shortLabel: displayShort(e), cost: pointCost(e, state.xCost), metric: Number(mv) };
+  }
+  function isCompetitor(e) {
+    return !e.local && e.model.kind !== "human_log" && e.verification?.status === "verified" && e.verification.leaderboard_eligible;
   }
   function filteredForPareto() {
     return allEntries().filter((e) => {
-      if (e.model.kind === "human_log" && state.scope !== "all") return false;
-      if ((!e.verification || !e.verification.leaderboard_eligible) && !e.local) return false;
+      if (!isCompetitor(e)) return state.scope === "all" && (e.local || e.model.kind === "human_log");
       if (state.scope === "llm_api") return e.model.kind === "llm_api";
       if (state.scope === "llm_all") return e.model.kind === "llm_api" || e.model.kind === "local_llm";
-      if (state.scope === "with_cv") return e.model.kind !== "human_log" && (e.model.kind !== "rule" || (e.run_id || "").startsWith("rule-cv"));
+      if (state.scope === "with_cv") return ["llm_api", "local_llm"].includes(e.model.kind) || (e.run_id || "").startsWith("rule-cv");
       return true;
     });
   }
   function computePareto(pts) {
-    const byCost = new Map();
-    for (const p of pts) {
-      const k = p.cost.toFixed(7);
-      if (!byCost.has(k) || p.metric > byCost.get(k).metric) byCost.set(k, p);
-    }
-    const uniq = Array.from(byCost.values());
-    const front = uniq.filter((p) => !uniq.some((q) => q !== p && q.cost <= p.cost + 1e-12 && q.metric >= p.metric - 1e-12 && (q.cost < p.cost - 1e-12 || q.metric > p.metric + 1e-12)));
+    const front = pts.filter((p) => !pts.some((q) => q.cost <= p.cost + 1e-12 && q.metric >= p.metric - 1e-12 && (q.cost < p.cost - 1e-12 || q.metric > p.metric + 1e-12)));
     front.sort((a, b) => a.cost - b.cost);
     return { front, frontIds: new Set(front.map((f) => f.id)) };
   }
@@ -217,7 +218,7 @@
     const mutedDot = cssVar("--muted-2", "#a1a1aa");
     const inkDot = cssVar("--ink-2", "#3f3f46");
 
-    const comp = allEntries().filter((e) => !e.local && e.model.kind !== "human_log" && e.verification && e.verification.leaderboard_eligible);
+    const comp = allEntries().filter(isCompetitor);
     const cloud = comp.filter((e) => e.model.kind === "llm_api");
     const refEntry = allEntries().find((e) => e.model.kind === "human_log");
 
@@ -315,7 +316,9 @@
     const haloCol = cssVar("--chart-halo", "#ffffff");
 
     const rawPts = filteredForPareto().map(entryPoint).filter(Boolean);
-    const { front, frontIds } = computePareto(rawPts);
+    const competitors = rawPts.filter((p) => isCompetitor(p.entry));
+    const { front, frontIds } = computePareto(competitors);
+    $("compareAllLink").hidden = state.scope === "competitors";
     state.lastFrontierIds = frontIds;
     updateKPIs(front);
 
@@ -416,7 +419,11 @@
       (state.xCost === "per1k" ? "USD / 千景" : `API 花费 (USD · ${state.cohort === "core" ? "7景" : nAxis + "景"})`) + (state.logX ? " · 对数" : "") + " →";
     svgEl("text", { x: 18, y: mt + ph / 2, "text-anchor": "middle", fill: tickCol, "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 18 ${mt + ph / 2})` }, svg).textContent = meta.label + " ↑";
 
-    const sorted = [...rawPts].sort((a, b) => (frontIds.has(a.id) ? 1 : 0) - (frontIds.has(b.id) ? 1 : 0));
+    // Place the shared $0 column top down, before positioning nearby paid entries.
+    const sorted = [...rawPts].sort((a, b) => {
+      if (a.cost === 0 || b.cost === 0) return a.cost - b.cost || b.metric - a.metric;
+      return Number(frontIds.has(a.id)) - Number(frontIds.has(b.id));
+    });
     const coords = sorted.map((p) => ({ id: p.id, x: xPos(p.cost), y: yPos(p.metric) }));
     const placed = [{ x: gx - 4, y: mt + 6, x2: gx + 104, y2: mt + 36 }];
     const overlap = (a, b, pad) => !(a.x2 + pad < b.x || a.x - pad > b.x2 || a.y2 + pad < b.y || a.y - pad > b.y2);
@@ -426,7 +433,7 @@
 
     for (const p of sorted) {
       const e = p.entry, isF = frontIds.has(p.id), col = colorFor(e);
-      const cx = xPos(p.cost), cy = yPos(p.metric), dim = state.dimDominated && !isF;
+      const cx = xPos(p.cost), cy = yPos(p.metric), dim = state.dimDominated && isCompetitor(e) && !isF;
       const r = isF ? 7.5 : 6;
       const title = p.shortLabel;
       const sub = `${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}`;
@@ -492,11 +499,11 @@
             `<div class="tip-head"><span class="tip-dot" style="background:${col}"></span>${esc(e.model.name)}</div>` +
             `<div class="tip-grid">` +
             `<span class="tip-k">${esc(meta.short)}</span><span class="tip-v tip-v-acc">${fmtMetric(p.metric, meta)}</span>` +
-            `<span class="tip-k">Formula</span><span class="tip-v">${fmtDollar(p.cost, p.cost < 10 ? 3 : 2)}</span>` +
-            (state.cohort === "permitted" && e.cost.gateway_recorded_usd != null ? `<span class="tip-k">网关实计</span><span class="tip-v">$${num(e.cost.gateway_recorded_usd, 3)}</span>` : "") +
+            `<span class="tip-k">${state.xCost === "per1k" ? "每千景 API 费用" : "API 总费用"}</span><span class="tip-v">${fmtDollar(p.cost, p.cost < 10 ? 3 : 2)}</span>` +
+            (state.cohort === "permitted" && state.xCost === "total" && e.cost.gateway_recorded_usd != null ? `<span class="tip-k">网关实计</span><span class="tip-v">$${num(e.cost.gateway_recorded_usd, 3)}</span>` : "") +
             `<span class="tip-k">碰撞 / 越界</span><span class="tip-v">${num(m.collision_rate * 100, 1)}% / ${num(m.off_corridor_rate * 100, 1)}%</span>` +
             `<span class="tip-k">完成率</span><span class="tip-v">${num(m.completed_rate * 100, 1)}%</span>` +
-            (e.latency && e.latency.median_s != null ? `<span class="tip-k">延迟 P50</span><span class="tip-v">${num(e.latency.median_s, 2)} s</span>` : "") +
+            (e.latency?.median_s != null ? `<span class="tip-k">${e.latency.scope === "policy_call" ? "本地策略" : "API 请求"} P50</span><span class="tip-v">${medianLatency(e.latency)}</span>` : "") +
             `</div>` +
             `<div class="tip-foot">${isF ? "★ 前沿解 · " : ""}点击展开详情</div>`;
           tip.classList.remove("hidden");
@@ -523,15 +530,7 @@
       const arr = i > 0 ? `<span class="fr-arr">→</span>` : "";
       return `<span class="fr-step">${arr}<span class="fr-pill"><span class="fr-dot" style="background:${colorFor(p.entry)}"></span>${esc(short)} · ${fmtMetric(p.metric, meta)} · ${fmtDollar(p.cost, p.cost > 0 && p.cost < 10 ? 2 : null)}</span></span>`;
     }).join("");
-    const doms = rawPts.filter((p) => !frontIds.has(p.id));
-    let note = "";
-    if (doms.length) {
-      const d = doms[0];
-      const b = front.filter((f) => f.cost <= d.cost + 1e-9 && f.metric >= d.metric - 1e-9).sort((a, z) => z.metric - a.metric)[0];
-      if (b && b.cost > 0) note = `${d.shortLabel.replace(/\s*\([^)]*\)$/, "")} 成本 ${(d.cost / b.cost).toFixed(1)}× vs ${b.shortLabel.replace(/\s*\([^)]*\)$/, "")}`;
-      else if (b) note = `其余 ${doms.length} 个被 ${b.shortLabel.replace(/\s*\([^)]*\)$/, "")} 支配`;
-    }
-    fr.innerHTML = `<span class="fr-label">前沿</span>${chain}${note ? `<span class="fr-note">${esc(note)}</span>` : ""}`;
+    fr.innerHTML = `<span class="fr-label">前沿</span>${chain}<span class="fr-note">${front.length} / ${competitors.length} 个参赛方法位于前沿</span>`;
   }
 
   function moveTip(ev, tip, wrap) {
@@ -540,7 +539,7 @@
     let x = ev.clientX - r.left + 16, y = ev.clientY - r.top + 14;
     if (x + tw + 8 > r.width) x = ev.clientX - r.left - tw - 16;
     if (y + th + 8 > r.height) y = Math.max(8, ev.clientY - r.top - th - 12);
-    tip.style.left = Math.max(8, x) + "px";
+    tip.style.left = wrap.scrollLeft + Math.max(8, x) + "px";
     tip.style.top = Math.max(8, y) + "px";
   }
 
@@ -571,7 +570,7 @@
       if (!state.showRef && e.model.kind === "human_log") return false;
       if (state.kindFilter === "llm_api") return e.model.kind === "llm_api";
       if (state.kindFilter === "local_llm") return e.model.kind === "local_llm";
-      if (state.kindFilter === "cv") return (e.run_id || "").startsWith("rule-cv") || e.model.kind === "rule";
+      if (state.kindFilter === "rule") return e.model.kind === "rule";
       return true;
     }).filter((e) => !state.search || [e.model.name, e.model.api_model_id, e.config.short_label, e.model.family].join(" ").toLowerCase().includes(state.search.toLowerCase()));
   }
@@ -635,7 +634,7 @@
       const effort = e.config.reasoning_effort
         ? `<span class="tag-quiet">${esc(e.config.reasoning_effort)}</span>`
         : (e.model.kind === "local_llm" ? `<span class="tag-quiet">local</span>` : "");
-      const pChip = isP ? `<span class="tag-pareto">Pareto</span>` : "";
+      const pChip = isP ? `<span class="tag-pareto" title="${esc($("scopeSel").selectedOptions[0].textContent)} · API 费用与 ${METRICS_META[state.yMetric].label} 前沿">Pareto</span>` : "";
       const lChip = e.local ? `<span class="tag-local">预览</span>` : "";
 
       let costHtml = `<span class="mv-muted">—</span>`;
@@ -647,7 +646,7 @@
           costHtml = `<span class="cost-cell"><span class="mv-muted">$0</span><span class="cost-sub">本地</span></span>`;
         }
       }
-      const latHtml = e.latency && e.latency.median_s != null ? `<span class="mv">${num(e.latency.median_s, 2)} s</span>` : `<span class="mv-muted">—</span>`;
+      const latHtml = e.latency?.median_s != null ? `<span class="mv" title="${e.latency.scope === "policy_call" ? "本地 plan(obs)" : "API 请求"}">${medianLatency(e.latency)}</span>` : `<span class="mv-muted">—</span>`;
       const verHtml = e.local ? `<span class="verify-local">未验</span>` : `<span class="verify-ok" title="已通过轨迹重放校验">✓</span>`;
 
       const colCls = !isRef && m.collision_rate === minCol ? "mv-best" : (m.collision_rate >= 0.85 ? "mv-high-err" : "mv");
@@ -710,15 +709,18 @@
 
     let latCard = `<div class="drawer-card"><div class="dc-title">协议与回退</div><div class="kv"><span>周期 / 时域</span><b>0.5 s / 20 s</b></div><div class="kv"><span>CV 回退</span><b>${m.cv_fallbacks_total || 0}</b></div></div>`;
     if (e.latency && e.latency.median_s != null) {
-      const cap = Math.max(10, e.latency.p95_s || 10, 60);
-      latCard = `<div class="drawer-card"><div class="dc-title">延迟分布</div>
+      const local = e.latency.scope === "policy_call";
+      const cap = Math.max(local ? 0.001 : 60, e.latency.p95_s || 0);
+      const values = [e.latency.median_s, e.latency.mean_s, e.latency.p95_s].map(s => s == null ? "—" : num(local ? 1000 * s : s, local ? 3 : 2));
+      latCard = `<div class="drawer-card"><div class="dc-title">${local ? "本地 plan(obs) · " + num(e.latency.samples, 0) + " 次" : "API 请求延迟"}</div>
         <div class="lat-track"><div class="lat-range" style="left:0;width:${Math.min(100, e.latency.p95_s / cap * 100).toFixed(1)}%"></div><div class="lat-med" style="left:${Math.min(100, e.latency.median_s / cap * 100).toFixed(1)}%"></div><div class="lat-mean" style="left:${Math.min(100, e.latency.mean_s / cap * 100).toFixed(1)}%"></div></div>
-        <div class="kv"><span>P50 / Mean / P95</span><b>${num(e.latency.median_s, 2)} / ${num(e.latency.mean_s, 2)} / ${num(e.latency.p95_s, 2)} s</b></div>
-        <div class="kv"><span>错误 / 回退</span><b>${e.source.api_errors ?? 0} / ${m.cv_fallbacks_total || 0}</b></div>
+        <div class="kv"><span>P50 / 均值 / P95</span><b>${values.join(" / ")} ${local ? "ms" : "s"}</b></div>
+        ${local ? '<div class="kv">含坐标转换，排除观测构造、跟踪与评分</div>' : `<div class="kv"><span>错误 / 回退</span><b>${e.source.api_errors ?? 0} / ${m.cv_fallbacks_total || 0}</b></div>`}
       </div>`;
     }
 
     const safCard = `<div class="drawer-card"><div class="dc-title">安全补充</div>
+      ${m.clean_completed_rate != null ? `<div class="kv"><span>完成且无碰撞、越界</span><b>${Math.round(m.clean_completed_rate * m.n)} / ${m.n} 景</b></div>` : ""}
       <div class="kv"><span>cmin / TTC</span><b>${num(m.cmin, 3)} m / ${num(m.ttc, 3)} s</b></div>
       <div class="kv"><span>低速时长</span><b>${num(m.stop, 2)} s</b></div>
       <div class="kv"><span>碰 / 越帧</span><b>${num(m.nc, 1)} / ${num(m.no, 1)}</b></div>
@@ -728,7 +730,8 @@
     const eps = (e.episodes_compact || []).filter((ep) => adm[ep.scene] && adm[ep.scene].permitted)
       .sort((a, b) => a.scene.localeCompare(b.scene));
     const repo = "https://github.com/xiaoan17/Tactics-Drive-Bench/tree/main";
-    const links = e.local ? "" : `<span class="drawer-links"><a href="${repo}/results/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">results/</a>${e.model.kind === "llm_api" ? `<a href="${repo}/outputs/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">outputs/</a>` : ""}</span>`;
+    const sourceLink = e.run_id === "rule-hl-drive-v14" ? `<a href="${repo}/examples/hl_drive_v14" target="_blank" rel="noopener">策略源码</a>` : "";
+    const links = e.local ? "" : `<span class="drawer-links">${sourceLink}<a href="${repo}/results/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">results/</a>${e.model.kind === "llm_api" ? `<a href="${repo}/outputs/${encodeURIComponent(e.run_id)}" target="_blank" rel="noopener">outputs/</a>` : ""}</span>`;
     const tiles = eps.map((ep) => {
       const st = ep.col && ep.off ? "st-both" : (ep.col ? "st-col" : (ep.off ? "st-off" : "st-pass"));
       const tag = [ep.col ? "碰" : "", ep.off ? "越界" : "", ep.completed ? "✓完成" : ""].filter(Boolean).join("·") || "无事件";
@@ -894,6 +897,7 @@
     state.yMetric = v; $("yMetricSel").value = v;
     document.querySelectorAll("#yMetricPills .mpill").forEach((b) => b.classList.toggle("active", b.getAttribute("data-val") === v));
     renderPareto();
+    renderTable();
   }
   function setTab(v) {
     state.viewTab = v;
@@ -980,7 +984,7 @@
     const em = p.get("embed");
     if (em === "pareto" || em === "table") document.body.classList.add("embed-" + em);
     const sc = p.get("scope");
-    if (sc && ["llm_api", "llm_all", "with_cv", "all"].includes(sc)) { state.scope = sc; $("scopeSel").value = sc; }
+    if (sc && ["llm_api", "llm_all", "with_cv", "competitors", "all"].includes(sc)) { state.scope = sc; $("scopeSel").value = sc; }
     if (p.get("logx") === "1") { state.logX = true; $("logXChk").checked = true; }
     bindEvents();
     state.data = window.TDB_LEADERBOARD || await (await fetch("data/leaderboard.json")).json();

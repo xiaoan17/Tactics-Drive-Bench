@@ -131,14 +131,14 @@
         <div class="seg-track" id="kindSeg">
           <button type="button" class="seg-btn active" data-kind="all">全部</button>
           <button type="button" class="seg-btn" data-kind="llm_api">云端</button>
-          <button type="button" class="seg-btn" data-kind="local_llm">本地</button>
-          <button type="button" class="seg-btn" data-kind="cv">CV</button>
+          <button type="button" class="seg-btn" data-kind="local_llm">本地 LLM</button>
+          <button type="button" class="seg-btn" data-kind="rule">规则</button>
         </div>
         <select id="kindFilter" class="sr-select" aria-hidden="true" tabindex="-1">
           <option value="all">all</option>
           <option value="llm_api">llm_api</option>
           <option value="local_llm">local_llm</option>
-          <option value="cv">cv</option>
+          <option value="rule">rule</option>
         </select>
         <input type="search" id="searchInput" class="search-input" placeholder="搜索模型…" aria-label="搜索模型">
         <label class="mini-switch"><input type="checkbox" id="showRefChk" checked><span>Log</span></label>
@@ -160,7 +160,7 @@
             <th data-key="ds" class="col-num">推进 m</th>
             <th data-key="jerk" class="col-num">Jerk <span class="th-dir">↓</span></th>
             <th data-key="cost" class="col-num">API 成本</th>
-            <th data-key="latency" class="col-num">延迟</th>
+            <th data-key="latency" class="col-num" title="本地计时为策略调用，云端计时为 API 请求">延迟 P50</th>
             <th data-key="verify" class="col-verify">核验</th>
           </tr>
         </thead>
@@ -204,6 +204,7 @@
           <div class="pareto-right">
             <select id="scopeSel" class="slim-select" aria-label="方法范围">
               <option value="llm_api">云端 LLM</option>
+              <option value="competitors">全部参赛方法</option>
               <option value="llm_all">全部 LLM</option>
               <option value="with_cv">LLM + CV</option>
               <option value="all">全部含 Log</option>
@@ -225,7 +226,11 @@
           <div id="tooltip" class="tooltip hidden" role="status"></div>
         </div>
 
-        <div class="frontier-row" id="frontierStrip"></div>
+        <div class="frontier-row" id="frontierStrip" aria-live="polite"></div>
+        <div class="pareto-note">
+          <span>$0 表示无 API 费用。横轴不含本地硬件、电力和开发成本。Human Log 与未核验的预览不参与前沿计算。</span>
+          <a href="?scope=competitors&amp;logx=1#pareto-card" id="compareAllLink">查看全部参赛方法 ↗</a>
+        </div>
       </div>
 
       <div id="profilePane" class="hidden">

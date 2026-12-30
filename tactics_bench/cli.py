@@ -2,7 +2,10 @@
 import argparse
 import importlib.util
 import json
+import math
+import statistics
 import sys
+import time
 from pathlib import Path
 
 from .pack import BenchPack, ROOT
@@ -10,7 +13,7 @@ from .arena import run_closed_loop, score_trajectory
 from .baselines import POLICIES
 from .scoring import (
     build_leaderboard, verify_submission_dir, public_episode_record,
-    write_episodes_jsonl, cohorts_for_episodes, pareto_frontier,
+    write_episodes_jsonl, cohorts_for_episodes, competition_frontier,
 )
 
 
@@ -41,6 +44,16 @@ def load_policy(spec):
 def cmd_run(a):
     pack = BenchPack(a.pack)
     policy = load_policy(a.policy)
+    samples_ns = []
+    if a.time_policy:
+        planner = policy
+
+        def policy(obs):
+            start = time.perf_counter_ns()
+            result = planner(obs)
+            samples_ns.append(time.perf_counter_ns() - start)
+            return result
+
     scenes = pack.scenes if a.scene == "all" else [s.strip() for s in a.scene.split(",") if s.strip()]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -59,13 +72,20 @@ def cmd_run(a):
         track=pack.manifest["track"],
         run_id=a.run_id or out.name,
         model=dict(name=a.model_name or a.policy, family=a.model_name or a.policy, kind=a.model_kind),
-        config=dict(label=a.model_name or a.policy, protocol_group="v0.2.1_C2_combined", tracker="C2KinematicSmoothTracker",
+        config=dict(label=a.model_name or a.policy, protocol_group=pack.manifest["track"].removeprefix("hurong-20s-") + "_C2_combined", tracker="C2KinematicSmoothTracker",
                     replan_period_s=0.5, horizon_s=20.0, filter_traffic=not a.raw_traffic),
         cost=dict(basis="zero_api_local" if a.model_kind != "llm_api" else "not_applicable", total_usd=0.0, currency="USD"),
         episodes_file="episodes.jsonl",
         traces_file="traces.json.gz",
         source=dict(kind="local_cli_run", notes=a.note or "Generated via `python3 -m tactics_bench run`."),
     )
+    if samples_ns:
+        sub["latency"] = dict(
+            scope="policy_call", samples=len(samples_ns),
+            median_s=statistics.median(samples_ns) / 1e9,
+            mean_s=statistics.mean(samples_ns) / 1e9,
+            p95_s=sorted(samples_ns)[math.ceil(.95 * len(samples_ns)) - 1] / 1e9,
+        )
     sub["cohorts"] = cohorts
     sub["metrics"] = cohorts.get("permitted") or cohorts["all_in_run"]
     (out / "submission.json").write_text(json.dumps(sub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -86,19 +106,9 @@ def cmd_leaderboard(a):
 def cmd_pareto(a):
     pack = BenchPack(a.pack)
     results = Path(a.results)
-    points = []
-    for d in sorted(results.iterdir()):
-        if d.is_dir() and (d / "submission.json").exists():
-            v = verify_submission_dir(d, pack=pack)
-            if not v["verification"]["leaderboard_eligible"]:
-                continue
-            m = v["cohorts"].get(a.cohort) or v["leaderboard_metrics"]
-            pts = dict(run_id=v["run_id"], name=v["config"].get("short_label") or v["config"].get("label") or v["model"]["name"],
-                       cost_usd=float(v["cost"]["total_usd"]), kind=v["model"]["kind"])
-            if a.metric in m:
-                pts[a.metric] = m[a.metric]
-            points.append(pts)
-    front, line = pareto_frontier(points, metric_key=a.metric)
+    entries = (verify_submission_dir(d, pack=pack) for d in sorted(results.iterdir())
+               if (d / "submission.json").is_file())
+    front, line = competition_frontier(entries, a.cohort, a.metric)
     print(json.dumps(dict(frontier_run_ids=[p["run_id"] for p in front], line=line), ensure_ascii=False, indent=2))
 
 
@@ -115,6 +125,7 @@ def main(argv=None):
     r.add_argument("--model-name", default=None)
     r.add_argument("--model-kind", default="rule", choices=["rule", "local_llm", "local_nn", "llm_api"])
     r.add_argument("--raw-traffic", action="store_true", help="Use raw unfiltered neighbor history instead of v0.2.1 causal filter")
+    r.add_argument("--time-policy", action="store_true", help="Record plan(obs) wall time, excluding observation, tracking and scoring")
     r.add_argument("--note", default=None)
     r.set_defaults(func=cmd_run)
 

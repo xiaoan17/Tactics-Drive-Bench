@@ -6,7 +6,7 @@
   "required": ["schema_version", "track", "run_id", "model", "config", "cost", "episodes_file", "source"],
   "properties": {
     "schema_version": {"type": "string"},
-    "track": {"type": "string", "const": "hurong-20s-v0.2.1"},
+    "track": {"type": "string", "enum": ["hurong-20s-v0.2.1", "hurong-20s-v2026.1228"]},
     "run_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
     "model": {
       "type": "object",

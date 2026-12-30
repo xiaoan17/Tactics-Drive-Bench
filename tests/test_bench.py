@@ -4,7 +4,7 @@ from pathlib import Path
 
 from tactics_bench.geometry import obb_corners, obb_distance, obb_overlap, project_polyline, obb_in_corridor, poly_in_road_union
 from tactics_bench.metrics import rating, compute_series, mission_progress
-from tactics_bench.scoring import compute_cost_usd, pareto_frontier, verify_submission_dir
+from tactics_bench.scoring import compute_cost_usd, pareto_frontier, competition_frontier
 from tactics_bench.pack import BenchPack
 from tactics_bench.arena import track_c2
 
@@ -61,6 +61,31 @@ class TestGeometryAndMetrics(unittest.TestCase):
         front, line = pareto_frontier(pts)
         self.assertEqual([p["id"] for p in front], ["a", "b", "d"])
         self.assertEqual(line, [[1, 50], [2, 70], [5, 80]])
+
+    def test_pareto_preserves_ties_at_zero_cost(self):
+        points = [dict(id=i, cost_usd=c, cls=s) for i, (c, s) in enumerate([
+            (0, 8), (0, 10), (0, 10), (1, 10), (2, 15), (2, 15), (1, None),
+        ])]
+        front, line = pareto_frontier(points)
+        self.assertEqual([p["id"] for p in front], [1, 2, 4, 5])
+        self.assertEqual(line, [[0, 10], [2, 15]])
+
+    def test_competition_excludes_references_and_incomplete_runs(self):
+        def entry(name, score, cost=0, kind="rule", eligible=True, status="verified"):
+            return dict(run_id=name, model=dict(kind=kind), cost=dict(total_usd=cost),
+                        cohorts=dict(permitted=dict(cls=score)),
+                        verification=dict(status=status, leaderboard_eligible=eligible))
+
+        entries = [
+            entry("reference", 100, kind="human_log"),
+            entry("partial", 90, eligible=False), entry("preview", 80, status="unverified"),
+            entry("local", 20), entry("other", 10), entry("cloud", 30, cost=3, kind="llm_api"),
+        ]
+        entries[-1]["cohort_cost_usd"] = {"permitted": 2}
+        front, line = competition_frontier(entries)
+        self.assertEqual([p["run_id"] for p in front], ["local", "cloud"])
+        self.assertEqual(line, [[0, 20], [2, 30]])
+        self.assertEqual(competition_frontier(entries, cohort="missing"), ([], []))
 
 
 class TestPackAndExecutor(unittest.TestCase):

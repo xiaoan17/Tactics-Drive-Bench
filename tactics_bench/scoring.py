@@ -87,18 +87,13 @@ def pareto_frontier(points, metric_key="cls", cost_key="cost_usd"):
     """
     valid = [p for p in points if p.get(metric_key) is not None and p.get(cost_key) is not None
              and math.isfinite(float(p[metric_key])) and math.isfinite(float(p[cost_key]))]
-    # Best metric at each identical cost (keep all tied best points)
-    best_at_cost = {}
-    for p in valid:
-        c = round(float(p[cost_key]), 9)
-        m = float(p[metric_key])
-        if c not in best_at_cost or m > float(best_at_cost[c][metric_key]):
-            best_at_cost[c] = p
+    # Equal cost and equal performance are ties. Keep each method on the
+    # frontier, but emit just one vertex per location for the plotted line.
     front = []
-    for p in best_at_cost.values():
+    for p in valid:
         c, m = float(p[cost_key]), float(p[metric_key])
         dominated = False
-        for q in best_at_cost.values():
+        for q in valid:
             if q is p:
                 continue
             qc, qm = float(q[cost_key]), float(q[metric_key])
@@ -111,8 +106,24 @@ def pareto_frontier(points, metric_key="cls", cost_key="cost_usd"):
     line = []
     for p in front:
         pt = [float(p[cost_key]), float(p[metric_key])]
-        line.append(pt)
+        if not line or pt != line[-1]:
+            line.append(pt)
     return front, line
+
+
+def competition_frontier(entries, cohort="permitted", metric="cls"):
+    """Use verified competitors only. Reference logs have no planning cost."""
+    points = []
+    for e in entries:
+        check = e.get("verification", {})
+        if check.get("status") != "verified" or not check.get("leaderboard_eligible"):
+            continue
+        if e["model"]["kind"] == "human_log":
+            continue
+        m = e["cohorts"].get(cohort, {})
+        cost = e.get("cohort_cost_usd", {}).get(cohort, e["cost"]["total_usd"])
+        points.append(dict(run_id=e["run_id"], cost_usd=cost, score=m.get(metric)))
+    return pareto_frontier(points, metric_key="score")
 
 
 def load_episodes_jsonl(path):
@@ -229,7 +240,7 @@ def verify_submission_dir(run_dir, pack=None, tol=1e-9):
         k = e["scene"]
         assert sha256_bytes((pack.root / "inputs" / f"{k}.json").read_bytes()) == manifest_hashes[f"inputs/{k}.json"]
 
-    # Leaderboard eligibility: must include the 17 QC-permitted scenes
+    # Leaderboard eligibility requires every permitted scene in the chosen pack.
     permitted_ids = {k for k in pack.scenes if pack.manifest["admission"][k]["permitted"]}
     present_ids = {e["scene"] for e in eps}
     eligible = permitted_ids.issubset(present_ids)
